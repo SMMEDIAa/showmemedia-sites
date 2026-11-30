@@ -8,17 +8,14 @@ STORES:
 - Pizza Haus Jefferson City: 1508 E McCarty St, Jefferson City, MO 65101. Phone 573-632-4287. Instagram @pizzahaus_jeffersoncity.
 
 SPECIALS:
-Every day2 Single-Topping Pizzas
- 2 Medium $25.992 Large $29.99
- Order this special →
- Mon–Fri · 11–2 ● NowWeekday Lunch
+Mon–Fri · 11–2 ● NowWeekday Lunch
  9" 2-topping + soda $9.99Hoagie + soda $10.99
  Order pizza + sodaOrder hoagie + soda
 
 MENU (as shown on the website):
 Our menuWhat's cookin'
  ✕
- StartersOven Baked WingsSaladsHaus PizzaSpecialty PizzasHaus PastasOven Baked HoagiesDessertDrinks
+ StartersOven Baked WingsSaladsHaus PizzaSpecialty PizzasHaus PastasOven Baked HoagiesDessertExtrasDrinksMerch
  Starters
  Cheese Breadstix$6.19
  Toasted Garlicstix$4.79
@@ -30,7 +27,7 @@ Our menuWhat's cookin'
  Cheese breadstix, toasted garlic stix & ravioli (6 pc)
  Spinach Artichoke Dip$10.00
  Garlic Fingers
- X-Small $7.49Small $9.49Medium $11.49Oven Baked WingsAdditional dipping sauces: Small $0.59 · Large $0.89
+ X-Small $7.49Small $9.49Medium $11.49Gluten-free $11.99Cauliflower $11.99Oven Baked WingsAdditional dipping sauces: Small $0.59 · Large $0.89
  Oven Baked Hot Wings
  Pick your flavor:Hot · Mild · BBQ · Inferno · Tangy Garlic · Garlic Parmesan · BBQ Bacon · Hot Honey · Sweet Mustard · Mango Habanero6 pcs $8.9912 pcs $15.99SaladsHalf-size Chef, Grilled Chicken Club and Buffalo Chicken salads $5.99 · half Caesar $4.49
  Side House Salad$4.49
@@ -41,8 +38,8 @@ Our menuWhat's cookin'
  Lettuce, mozzarella, cheddar, pepperoni, Canadian bacon, bacon, tomato
  Grilled Chicken Club Salad$9.99
  Lettuce, mozzarella, cheddar, grilled chicken, bacon, green pepper, tomato
- Grilled Chicken Caesar$7.99
- Lettuce, grilled chicken, parmesan, croutons, Caesar dressing
+ Caesar Salad$7.99
+ Lettuce, parmesan, croutons, Caesar dressing
  Buffalo Chicken Salad$9.99
  Lettuce, buffalo chicken, mozzarella, cheddar, tomato
  Cheese pizza plus any toppings. Specialty sauces count as a topping.Build your own →
@@ -73,14 +70,17 @@ Our menuWhat's cookin'
  Buffalo Blou$19.49
  Buffalo sauce, grilled chicken, onion, blue cheese, cheddar & mozzarella
  Hot Chick NEW$19.49
- Buffalo sauce, grilled chicken, cheddar & mozzarella, ranch drizzle (or make it extra hot)Haus PastasAll pastas served with toasted garlicstix. Add veggies for $1.75 each, or a side salad for $3.49.
+ Buffalo sauce, grilled chicken, cheddar & mozzarella, ranch drizzle (or make it extra hot)
+ Grilled Chicken Club$19.49
+ Small, Medium or Large onlyHaus PastasAll pastas served with toasted garlicstix. Add veggies for $1.75 each, or a side salad for $3.49.
  Fettuccine Alfredo
  Classic $9.99+ Chicken, Shrimp or Bacon $11.99
  Spaghetti with Pasta Sauce
  Classic $8.99+ Italian Beef or Meatballs $10.99
  Baked Lasagna$11.99
  Available with meat or cheese
- Baked Manicotti or Cannelloni$11.99
+ Baked Manicotti$11.99
+ Baked Cannelloni$11.99
  Oven Baked HoagiesYour choice $9.99. All hoagies served with potato chips and a pickle spear.
  Meatball$9.99
  Meatballs, pasta sauce, mozzarella
@@ -107,16 +107,36 @@ Our menuWhat's cookin'
  Chicken Wrap$9.99
  Warmed pita, grilled chicken, tomato, lettuce, bacon, cheddar & mozzarella, ranch dressingDessert
  Dessert Pizza
- Cherry, apple or Bavarian cream, all topped with streuselX-Small $7.99Small $9.99Medium $11.99
+ Cherry, apple or Bavarian cream, all topped with streuselX-Small $7.99Small $9.99Medium $11.99Gluten-free $12.50Cauliflower $12.50
  Sticky-Cinnamon Stix$4.99
- Drinks
+ Extras
+ Chips$0.89
+ Pickles$0.89
+ Side of Sauce
+ Small $0.59Large $0.89
+ Extra Meat$3.50
+ Hoagie Buns (3-pack)$6.00
+ DrinksBeer, wine, seltzer and spirits are served in the store.
  Soda$2.50
  24 oz cup · free refills when dining in
  Draft Beer
- Pint or pitcher
- Bottled Beer
- Spirits & Wine
- Individual spirits and wine available
+ Domestic $3.25Premium $3.75
+ Pitcher
+ Domestic $9.25Premium $11.25
+ Wine$4.00
+ Seltzer$4.25
+ Spirits
+ $2.50 to $6.50, depending on the pourMerch
+ Classic T-Shirt$17.50
+ Specialty T-Shirt$22.50
+ Hoodie$35.00
+ Baseball Hat$25.00
+ Stocking Cap$15.00
+ Cup$25.00
+ Beer Mug$5.00
+ Golf Ball Sleeve$7.50
+ Sticker Pack$10.00
+ Sticker/Magnet$2.00
  Nothing matches that. Try "chicken" or "pepperoni".
  Substitutions may be extra. Gluten-free pizzas are not made in a gluten-free environment, but we do our best to limit contamination.
 
@@ -126,7 +146,7 @@ DIPPING SAUCES: Ranch, Blue Cheese, Marinara, BBQ, Hot, Mild, Inferno, Tangy Gar
 
 CATERING (call any store to book; prices per pan; a half pan serves about 8–12, a full pan about 18–24):
 - Entrées (All pasta served with our Garlic Breadstix. Extra full pan of Garlic Breadstix: $25.): Lasagna: half pan $60, full pan $120; Manicotti: half pan $60, full pan $120; Cannelloni: half pan $60, full pan $120; Fettuccine Alfredo: half pan $50, full pan $100; Spaghetti: half pan $48, full pan $96
-- Salads (Choice of dressing: House Sweet Red Wine Vinaigrette, Ranch, French or Blue Cheese.): House Salad (Lettuce, mozzarella, cheddar, tomato, croutons): half pan $35, full pan $60; Chef Salad (Lettuce, mozzarella, cheddar, pepperoni, Canadian bacon, bacon, tomato): half pan $45, full pan $80; Grilled Chicken Club Salad (Lettuce, mozzarella, cheddar, chicken, bacon, green pepper, tomato): half pan $45, full pan $80; Grilled Chicken Caesar (Lettuce, chicken, parmesan, croutons, Caesar dressing): half pan $45, full pan $80
+- Salads (Choice of dressing: House Sweet Red Wine Vinaigrette, Ranch, French or Blue Cheese.): House Salad (Lettuce, mozzarella, cheddar, tomato, croutons): half pan $35, full pan $60; Chef Salad (Lettuce, mozzarella, cheddar, pepperoni, Canadian bacon, bacon, tomato): half pan $45, full pan $80; Grilled Chicken Club Salad (Lettuce, mozzarella, cheddar, chicken, bacon, green pepper, tomato): half pan $45, full pan $80; Caesar Salad (Lettuce, parmesan, croutons, Caesar dressing): half pan $45, full pan $80
 - Appetizers: Meatballs (Marinara or BBQ): half pan $45, full pan $90; Wings (Hot, Mild, BBQ, BBQ Bacon, Hot Honey, Sweet Mustard or Inferno): half pan $50, full pan $100; Toasted Ravioli: half pan $40, full pan $80
 
 PARTY ROOMS: Downstairs Room at Pizza Haus Jefferson City, Upstairs Room at Pizza Haus Westphalia, The Porch at Pizza Haus St. Martins. $50 Sun–Thu or $100 Fri–Sat for 2 hours. Book online with the party room calendar on the Catering page (pick a room, day and start time), or call the store. Wardsville has no party room.

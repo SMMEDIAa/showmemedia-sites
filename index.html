@@ -81,6 +81,7 @@ nav.main a:hover,nav.main a.on{opacity:1;background:rgba(255,255,255,.08)}
 /* specials */
 .specials{background:var(--brick);color:#fff;padding:18px 0}
 .special-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.special-grid>.special:only-child{grid-column:1/-1}
 .special{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:rgba(0,0,0,.18);border-radius:12px;padding:14px 18px}
 .special .eyebrow{color:#ffd7a8;font-size:1rem}
 .special h3{font-size:1.3rem}
@@ -650,11 +651,6 @@ footer{background:var(--char);color:var(--cream);padding:28px 0 28px;border-top:
 
 <section class="specials">
   <div class="wrap special-grid">
-    <div class="special">
-      <div><div class="eyebrow">Every day</div><h3>2 Single-Topping Pizzas</h3></div>
-      <div class="sp-prices"><span>2 Medium <b>$25.99</b></span><span>2 Large <b>$29.99</b></span></div>
-      <button class="btn btn-light btn-sm sp-go" data-mi-name="Everyday Special: 2 Single-Topping Pizzas">Order this special →</button>
-    </div>
     <div class="special" id="lunchCard">
       <div><div class="eyebrow">Mon–Fri · 11–2 <span class="live-pill">● Now</span></div><h3>Weekday Lunch</h3></div>
       <div class="sp-prices"><span>9" 2-topping + soda <b>$9.99</b></span><span>Hoagie + soda <b>$10.99</b></span></div>
@@ -1047,19 +1043,11 @@ const SPEC = (n,d,isNew,more=[]) => ({n, d, cat:"specialty", tags:isNew?["NEW"]:
   {t:"one", n:"Crust", o:[["Hand-crimped thin"],["Gluten Free",2.5],["Cauliflower GF",2.5]], note:"Specialty crust is Small only"},
   REMOVE(d), ...more, BAKE, {t:"one", n:"Sauce amount", o:[["Regular"],["Light"],["Extra"]]}, {t:"tops", n:"Add toppings"}, DIP ]});
 
-const MORE_CATS = [["specials","Specials"],["starters","Starters"],["wings","Wings"],["salads","Salads"],["specialty","Specialty Pizzas"],["pastas","Pastas"],["hoagies","Hoagies & Wraps"],["dessert","Dessert"],["drinks","Drinks"]];
+const MORE_CATS = [["specials","Specials"],["starters","Starters"],["wings","Wings"],["salads","Salads"],["specialty","Specialty Pizzas"],["pastas","Pastas"],["hoagies","Hoagies & Wraps"],["dessert","Dessert"],["extras","Extras"],["drinks","Drinks"],["merch","Merch"]];
 /* ---------- Specials ---------- */
 const ONE_TOP = [...MEATS, ...VEGGIES].map(t=>[t]);          /* single-topping choices */
 const HOAGIE_NAMES = ["Meatball","Ham & Cheese","American","Veggie","Steak","Italian","Supreme","BBQ Chicken","Buffalo Chicken","Chicken Bacon Ranch"];
 const SPECIALS = [
-  { n:"Everyday Special: 2 Single-Topping Pizzas", d:"Two pizzas, one topping each. Extra toppings at the regular price.", cat:"specials",
-    sizeMap:[2,3],   /* option 0 = Medium, 1 = Large (for extra-topping prices) */
-    g:[ {t:"one", n:"Size", set:true, o:[["2 Medium 14\"",25.99],["2 Large 16\"",29.99]]},
-        {t:"one", n:"Pizza 1 topping", show:true, o:ONE_TOP},
-        {t:"one", n:"Pizza 2 topping", show:true, o:ONE_TOP, def:2},
-        BAKE,
-        {t:"tops", n:"Extra toppings on pizza 1"},
-        {t:"tops", n:"Extra toppings on pizza 2"} ]},
   { n:"Weekday Lunch: 9\" 2-Topping Pizza + Soda", d:"X-Small 9\" pizza with two toppings and a 24 oz soda. Mon–Fri, 11 AM–2 PM.", p:9.99, cat:"specials", lunch:true,
     fixedSize:0,
     g:[ {t:"one", n:"Topping 1", show:true, o:ONE_TOP, def:2},
@@ -1071,6 +1059,8 @@ const SPECIALS = [
         {t:"remove", n:"Remove toppings", list:["Onion","Mushroom","Green pepper","Black olive","Banana pepper","Bacon","Mozzarella","Cheddar","Blue cheese","Pasta sauce","BBQ sauce","Buffalo sauce","Creamy alfredo sauce","Ranch"]},
         TOAST,
         {t:"cups", n:"Extra sauce", list:["Ranch","BBQ","Marinara","Alfredo","Buffalo"]} ]},
+  { n:"Lent Cheese Hoagie/Soup", p:10.99, cat:"specials", g:[TOAST] },
+  { n:"Lent Soup & Salad", p:9.99, cat:"specials", g:[{t:"one", n:"Dressing", o:DRESSINGS.map(d=>[d])}] },
 ];
 const MORE = [
   ...SPECIALS,
@@ -1080,7 +1070,7 @@ const MORE = [
   {n:"Meatballs", d:"7 pieces", p:7.49, cat:"starters", g:[{t:"one", n:"Sauce", o:[["Marinara"],["BBQ"]]}, {t:"one", n:"Sauce amount", o:[["Regular"],["Extra sauce"]]}, DIP]},
   {n:"Appy Platter", d:"Cheese breadstix, toasted garlic stix & ravioli (6 pc)", p:8.99, cat:"starters", g:[BAKE, DIP]},
   {n:"Spinach Artichoke Dip", p:10.00, cat:"starters", g:[BAKE]},
-  {n:"Garlic Fingers", cat:"starters", g:[{t:"one", n:"Size", set:true, o:[["X-Small",7.49],["Small",9.49],["Medium",11.49]]}, BAKE, DIP]},
+  {n:"Garlic Fingers", cat:"starters", g:[{t:"one", n:"Size", set:true, o:[["X-Small",7.49],["Small",9.49],["Medium",11.49],["Gluten-free crust (Small)",11.99],["Cauliflower crust (Small)",11.99]]}, BAKE, DIP]},
   {n:"Oven Baked Hot Wings", d:"Oven baked, tossed in your flavor", cat:"wings", tags:["10 flavors"], g:[
     {t:"one", n:"How many?", set:true, o:[["6 pcs",8.99],["12 pcs",15.99]]},
     {t:"one", n:"Flavor", o:WING_FLAVORS.map(f=>[f])},
@@ -1091,7 +1081,7 @@ const MORE = [
   {n:"Large House Salad", d:"Lettuce, mozzarella, cheddar, tomato, croutons", p:7.99, cat:"salads", g:SALAD(7.99,{noHalf:true, ing:["Lettuce","Mozzarella","Cheddar","Tomato","Croutons"]})},
   {n:"Chef Salad", d:"Lettuce, mozzarella, cheddar, pepperoni, Canadian bacon, bacon, tomato", p:9.99, cat:"salads", g:SALAD(9.99,{ing:["Lettuce","Mozzarella","Cheddar","Pepperoni","Canadian Bacon","Bacon","Tomato"]})},
   {n:"Grilled Chicken Club Salad", d:"Lettuce, mozzarella, cheddar, grilled chicken, bacon, green pepper, tomato", p:9.99, cat:"salads", g:SALAD(9.99,{ing:["Lettuce","Mozzarella","Cheddar","Grilled Chicken","Bacon","Green Pepper","Tomato"]})},
-  {n:"Grilled Chicken Caesar", d:"Lettuce, grilled chicken, parmesan, croutons, Caesar dressing", p:7.99, cat:"salads", g:SALAD(7.99,{half:4.49, dressing:4, ing:["Lettuce","Grilled Chicken","Parmesan","Croutons"]})},
+  {n:"Caesar Salad", d:"Lettuce, parmesan, croutons, Caesar dressing", p:7.99, cat:"salads", g:SALAD(7.99,{half:4.49, dressing:4, ing:["Lettuce","Parmesan","Croutons"]})},
   {n:"Buffalo Chicken Salad", d:"Lettuce, buffalo chicken, mozzarella, cheddar, tomato", p:9.99, cat:"salads", g:SALAD(9.99,{dressing:3, ing:["Lettuce","Buffalo Chicken","Mozzarella","Cheddar","Tomato"]})},
   SPEC("Supreme","Beef, pepperoni, mushroom, onion, green pepper, sausage, mozzarella"),
   SPEC("The Meat","Beef, pepperoni, Canadian bacon, sausage, bacon, mozzarella"),
@@ -1105,10 +1095,14 @@ const MORE = [
   SPEC("Buffalo Blou","Buffalo sauce, grilled chicken, onion, blue cheese, cheddar & mozzarella"),
   SPEC("Hot Chick","Buffalo sauce, grilled chicken, cheddar & mozzarella, ranch drizzle (or make it extra hot)",true,
     [{t:"one", n:"Heat", skip0:true, o:[["Regular (ranch drizzle)"],["🌶 Extra hot: Inferno drizzle instead of ranch"]]}]),
+  {n:"Grilled Chicken Club", d:"Small, Medium or Large", cat:"specialty", sizeMap:[1,2,3], g:[
+    {t:"one", n:"Size", set:true, o:[['Small 12"',15.49],['Medium 14"',19.49],['Large 16"',23.49]], def:1},
+    BAKE, {t:"one", n:"Sauce amount", o:[["Regular"],["Light"],["Extra"]]}, {t:"tops", n:"Add toppings"}, DIP ]},
   {n:"Fettuccine Alfredo", d:"Served with toasted garlicstix", cat:"pastas", g:[{t:"one", n:"Make it", set:true, o:[["Classic",9.99],["+ Chicken",11.99],["+ Shrimp",11.99],["+ Bacon",11.99]]}, {t:"one", n:"Sauce amount", o:[["Regular"],["Extra alfredo"]]}, PASTA_VEGGIES, SIDE_SALAD]},
   {n:"Spaghetti with Pasta Sauce", d:"Served with toasted garlicstix", cat:"pastas", g:[{t:"one", n:"Make it", set:true, o:[["Classic",8.99],["+ Italian Beef",10.99],["+ Meatballs",10.99]]}, {t:"one", n:"Sauce amount", o:[["Regular"],["Extra sauce"]]}, PASTA_VEGGIES, SIDE_SALAD]},
   {n:"Baked Lasagna", d:"Served with toasted garlicstix", p:11.99, cat:"pastas", g:[{t:"one", n:"Style", o:[["Meat"],["Cheese"]]}, {t:"one", n:"Sauce amount", o:[["Regular"],["Extra sauce"]]}, {t:"one", n:"Bake", o:[["Regular"],["Extra crispy cheese on top"]]}, PASTA_VEGGIES, SIDE_SALAD]},
-  {n:"Baked Manicotti or Cannelloni", d:"Served with toasted garlicstix", p:11.99, cat:"pastas", g:[{t:"one", n:"Choose", o:[["Manicotti"],["Cannelloni"]]}, {t:"one", n:"Sauce amount", o:[["Regular"],["Extra sauce"]]}, {t:"one", n:"Bake", o:[["Regular"],["Extra crispy cheese on top"]]}, PASTA_VEGGIES, SIDE_SALAD]},
+  {n:"Baked Manicotti", d:"Served with toasted garlicstix", p:11.99, cat:"pastas", g:[{t:"one", n:"Sauce amount", o:[["Regular"],["Extra sauce"]]}, {t:"one", n:"Bake", o:[["Regular"],["Extra crispy cheese on top"]]}, PASTA_VEGGIES, SIDE_SALAD]},
+  {n:"Baked Cannelloni", d:"Served with toasted garlicstix", p:11.99, cat:"pastas", g:[{t:"one", n:"Sauce amount", o:[["Regular"],["Extra sauce"]]}, {t:"one", n:"Bake", o:[["Regular"],["Extra crispy cheese on top"]]}, PASTA_VEGGIES, SIDE_SALAD]},
   HOAGIE(["Meatball Hoagie","Meatballs, pasta sauce, mozzarella"]),
   HOAGIE(["Ham & Cheese Hoagie","Canadian bacon, cheddar & mozzarella"]),
   HOAGIE(["American Hoagie","Canadian bacon, pepperoni, onion, mushroom, creamy alfredo sauce, mozzarella"]),
@@ -1121,9 +1115,32 @@ const MORE = [
   HOAGIE(["Chicken Bacon Ranch Hoagie","Grilled chicken, onion, bacon, creamy alfredo sauce, ranch, mozzarella"]),
   {n:"Gyro", d:"Warmed pita, sliced gyro meat, onion, tomato, tzatziki sauce", p:9.99, cat:"hoagies", g:[{t:"remove", n:"Remove toppings", list:["Onion","Tomato","Tzatziki sauce"]}, {t:"one", n:"Pita", o:[["Regular"],["Extra toasted (crispy)"]]}, {t:"cups", n:"Extra sauce", list:["Tzatziki","Ranch"]}]},
   {n:"Chicken Wrap", d:"Warmed pita, grilled chicken, tomato, lettuce, bacon, cheddar & mozzarella, ranch", p:9.99, cat:"hoagies", g:[{t:"remove", n:"Remove toppings", list:["Tomato","Lettuce","Bacon","Cheddar","Mozzarella","Ranch"]}, {t:"one", n:"Pita", o:[["Regular"],["Extra toasted (crispy)"]]}, {t:"one", n:"Bacon", o:[["Regular"],["Extra crispy bacon"]]}, {t:"cups", n:"Extra sauce", list:["Ranch","BBQ","Buffalo"]}]},
-  {n:"Dessert Pizza", d:"Topped with streusel", cat:"dessert", g:[{t:"one", n:"Flavor", o:[["Cherry"],["Apple"],["Bavarian Cream"]]}, {t:"one", n:"Size", set:true, o:[["X-Small",7.99],["Small",9.99],["Medium",11.99]]}, BAKE]},
+  {n:"Dessert Pizza", d:"Topped with streusel", cat:"dessert", g:[{t:"one", n:"Flavor", o:[["Cherry"],["Apple"],["Bavarian Cream"]]}, {t:"one", n:"Size", set:true, o:[["X-Small",7.99],["Small",9.99],["Medium",11.99],["Gluten-free crust (Small)",12.50],["Cauliflower crust (Small)",12.50]]}, BAKE]},
   {n:"Sticky-Cinnamon Stix", p:4.99, cat:"dessert", g:[BAKE]},
   {n:"Soda", d:"24 oz fountain drink", p:2.50, cat:"drinks", g:[]},
+  /* extras */
+  {n:"Chips", p:0.89, cat:"extras", g:[]},
+  {n:"Pickles", p:0.89, cat:"extras", g:[]},
+  {n:"Side of Sauce", cat:"extras", g:[{t:"one", n:"Size", set:true, o:[["Small",CUP.s],["Large",CUP.l]]}, {t:"one", n:"Flavor", show:true, o:DIPS.map(d=>[d])}]},
+  {n:"Extra Meat", p:3.50, cat:"extras", g:[{t:"one", n:"Meat", show:true, o:MEATS.map(m=>[m])}]},
+  {n:"Hoagie Buns (3-pack)", p:6.00, cat:"extras", g:[]},
+  /* merch, seasonings & sauces */
+  {n:"Brodie's Seasoning", p:4.99, cat:"merch", g:[]},
+  {n:"Wild Bill's Seasoning", cat:"merch", g:[{t:"one", n:"Size", set:true, o:[["Small",4.99],["Large",15.99]]}]},
+  {n:"Sweet Vinaigrette (House Dressing)", cat:"merch", g:[{t:"one", n:"Size", set:true, o:[["Small",5.99],["Large",34.99]]}]},
+  {n:"Wild Bill's Sweet Mustard", p:4.99, cat:"merch", g:[]},
+  {n:"Wild Bill's BBQ Sauce", cat:"merch", g:[{t:"one", n:"Size", set:true, o:[["Small",4.99],["Large",19.99]]}]},
+  {n:"Wild Bill's Hot BBQ", p:4.99, cat:"merch", g:[]},
+  {n:"Classic T-Shirt", p:17.50, cat:"merch", g:[]},
+  {n:"Specialty T-Shirt", p:22.50, cat:"merch", g:[]},
+  {n:"Hoodie", p:35.00, cat:"merch", g:[]},
+  {n:"Baseball Hat", p:25.00, cat:"merch", g:[]},
+  {n:"Stocking Cap", p:15.00, cat:"merch", g:[]},
+  {n:"Cup", p:25.00, cat:"merch", g:[]},
+  {n:"Beer Mug", p:5.00, cat:"merch", g:[]},
+  {n:"Golf Ball Sleeve", p:7.50, cat:"merch", g:[]},
+  {n:"Sticker Pack", p:10.00, cat:"merch", g:[]},
+  {n:"Sticker/Magnet", p:2.00, cat:"merch", g:[]},
 ];
 
 /* ---------- Price increase on food ----------
@@ -1182,7 +1199,7 @@ function itemValidate(it, sel){ /* remove-group selections are plain name arrays
       Object.entries(v).forEach(([k,q])=>{ if (!grp.list.includes(k) || !q || typeof q!=="object") throw new Error("bad cup");
         ["s","l"].forEach(z=>{ if (q[z]!=null && (!Number.isInteger(q[z])||q[z]<0||q[z]>9)) throw new Error("bad cup count"); }); }); }
   });
-  if (it.cat==="specialty"){ const ci=g.findIndex(x=>x.n==="Crust"), si=g.findIndex(x=>x.n==="Size"); if (sel[ci]!==0 && sel[si]!==1) throw new Error("specialty crust is Small only"); }
+  if (it.cat==="specialty"){ const ci=g.findIndex(x=>x.n==="Crust"), si=g.findIndex(x=>x.n==="Size"); if (ci>=0 && sel[ci]!==0 && sel[si]!==1) throw new Error("specialty crust is Small only"); }
   return true;
 }
 
@@ -1291,7 +1308,7 @@ const MENU = [
     {n:"Meatballs", d:"7 pieces, marinara or BBQ", p:7.49},
     {n:"Appy Platter", d:"Cheese breadstix, toasted garlic stix & ravioli (6 pc)", p:8.99},
     {n:"Spinach Artichoke Dip", p:10.00},
-    {n:"Garlic Fingers", sizes:[["X-Small",7.49],["Small",9.49],["Medium",11.49]]},
+    {n:"Garlic Fingers", sizes:[["X-Small",7.49],["Small",9.49],["Medium",11.49],["Gluten-free",11.99],["Cauliflower",11.99]]},
   ]},
   { id:"wings", name:"Oven Baked Wings", note:"Additional dipping sauces: Small $0.59 · Large $0.89", items:[
     {n:"Oven Baked Hot Wings", d:"Pick your flavor:", sizes:[["6 pcs",8.99],["12 pcs",15.99]],
@@ -1302,7 +1319,7 @@ const MENU = [
     {n:"Large House Salad", d:"Lettuce, mozzarella, cheddar, tomato, croutons", p:7.99},
     {n:"Chef Salad", d:"Lettuce, mozzarella, cheddar, pepperoni, Canadian bacon, bacon, tomato", p:9.99},
     {n:"Grilled Chicken Club Salad", d:"Lettuce, mozzarella, cheddar, grilled chicken, bacon, green pepper, tomato", p:9.99},
-    {n:"Grilled Chicken Caesar", d:"Lettuce, grilled chicken, parmesan, croutons, Caesar dressing", p:7.99},
+    {n:"Caesar Salad", d:"Lettuce, parmesan, croutons, Caesar dressing", p:7.99},
     {n:"Buffalo Chicken Salad", d:"Lettuce, buffalo chicken, mozzarella, cheddar, tomato", p:9.99},
   ]},
   { id:"pizza", name:"Haus Pizza", special:"pizza" },
@@ -1318,12 +1335,14 @@ const MENU = [
     {n:"BBQ Chicken", d:"BBQ sauce, grilled chicken, onion, bacon, cheddar & mozzarella"},
     {n:"Buffalo Blou", d:"Buffalo sauce, grilled chicken, onion, blue cheese, cheddar & mozzarella"},
     {n:"Hot Chick", isNew:true, d:"Buffalo sauce, grilled chicken, cheddar & mozzarella, ranch drizzle (or make it extra hot)"},
+    {n:"Grilled Chicken Club", d:"Small, Medium or Large only", only:["s","m","l"]},
   ]},
   { id:"pastas", name:"Haus Pastas", note:"All pastas served with toasted garlicstix. Add veggies for $1.75 each, or a side salad for $3.49.", items:[
     {n:"Fettuccine Alfredo", sizes:[["Classic",9.99],["+ Chicken, Shrimp or Bacon",11.99]]},
     {n:"Spaghetti with Pasta Sauce", sizes:[["Classic",8.99],["+ Italian Beef or Meatballs",10.99]]},
     {n:"Baked Lasagna", d:"Available with meat or cheese", p:11.99},
-    {n:"Baked Manicotti or Cannelloni", p:11.99},
+    {n:"Baked Manicotti", p:11.99},
+    {n:"Baked Cannelloni", p:11.99},
   ]},
   { id:"hoagies", name:"Oven Baked Hoagies", note:"Your choice $9.99. All hoagies served with potato chips and a pickle spear.", items:[
     {n:"Meatball", d:"Meatballs, pasta sauce, mozzarella", p:9.99},
@@ -1340,19 +1359,31 @@ const MENU = [
     {n:"Chicken Wrap", d:"Warmed pita, grilled chicken, tomato, lettuce, bacon, cheddar & mozzarella, ranch dressing", p:9.99},
   ]},
   { id:"dessert", name:"Dessert", items:[
-    {n:"Dessert Pizza", d:"Cherry, apple or Bavarian cream, all topped with streusel", sizes:[["X-Small",7.99],["Small",9.99],["Medium",11.99]]},
+    {n:"Dessert Pizza", d:"Cherry, apple or Bavarian cream, all topped with streusel", sizes:[["X-Small",7.99],["Small",9.99],["Medium",11.99],["Gluten-free",12.50],["Cauliflower",12.50]]},
     {n:"Sticky-Cinnamon Stix", p:4.99},
   ]},
-  { id:"drinks", name:"Drinks", items:[
+  { id:"extras", name:"Extras", items:[
+    {n:"Chips", p:0.89}, {n:"Pickles", p:0.89},
+    {n:"Side of Sauce", sizes:[["Small",0.59],["Large",0.89]]},
+    {n:"Extra Meat", p:3.50}, {n:"Hoagie Buns (3-pack)", p:6.00},
+  ]},
+  { id:"drinks", name:"Drinks", note:"Beer, wine, seltzer and spirits are served in the store.", items:[
     {n:"Soda", d:"24 oz cup · free refills when dining in", p:2.50},
-    {n:"Draft Beer", d:"Pint or pitcher"},
-    {n:"Bottled Beer"},
-    {n:"Spirits & Wine", d:"Individual spirits and wine available"},
+    {n:"Draft Beer", sizes:[["Domestic",3.25],["Premium",3.75]]},
+    {n:"Pitcher", sizes:[["Domestic",9.25],["Premium",11.25]]},
+    {n:"Wine", p:4.00},
+    {n:"Seltzer", p:4.25},
+    {n:"Spirits", d:"$2.50 to $6.50, depending on the pour"},
+  ]},
+  { id:"merch", name:"Merch", items:[
+    {n:"Classic T-Shirt", p:17.50}, {n:"Specialty T-Shirt", p:22.50}, {n:"Hoodie", p:35.00},
+    {n:"Baseball Hat", p:25.00}, {n:"Stocking Cap", p:15.00}, {n:"Cup", p:25.00}, {n:"Beer Mug", p:5.00},
+    {n:"Golf Ball Sleeve", p:7.50}, {n:"Sticker Pack", p:10.00}, {n:"Sticker/Magnet", p:2.00},
   ]},
 ];
 
 /* the printed menu above gets the same food price increase as ordering (see FOOD_ADD in pricing.js) */
-MENU.forEach(c=>{ if (c.id==="drinks") return; (c.items||[]).forEach(it=>{ if (it.p!=null) it.p = PH.food(it.p); if (it.sizes) it.sizes = it.sizes.map(([l,v])=>[l, PH.food(v)]); }); });
+MENU.forEach(c=>{ if (["drinks","extras","merch"].includes(c.id)) return; (c.items||[]).forEach(it=>{ if (it.p!=null) it.p = PH.food(it.p); if (it.sizes) it.sizes = it.sizes.map(([l,v])=>[l, PH.food(v)]); }); });
 MENU.find(c=>c.id==="salads").note = `Half-size Chef, Grilled Chicken Club and Buffalo Chicken salads $${PH.food(5.99).toFixed(2)} · half Caesar $${PH.food(4.49).toFixed(2)}`;
 MENU.find(c=>c.id==="hoagies").note = `Your choice $${PH.food(9.99).toFixed(2)}. All hoagies served with potato chips and a pickle spear.`;
 
@@ -1419,7 +1450,7 @@ function renderMenu(){
       ? `<div class="cat-head"><span class="cat-note" style="margin:0">Price by size:</span><div class="sizebar" id="specBar">${SIZES.map(s=>`<button data-sz="${s.k}" class="${s.k===specSize?"on":""}">${s.inch} ${money(s.spec)}</button>`).join("")}</div></div>`
       : (c.note?`<p class="cat-note">${esc(c.note)}</p>`:"");
     const items = c.special==="specialty"
-      ? c.items.map(it=>itemHTML({...it,p:SIZES.find(s=>s.k===specSize).spec})).join("")
+      ? c.items.filter(it=>!it.only||it.only.includes(specSize)).map(it=>itemHTML({...it,p:SIZES.find(s=>s.k===specSize).spec})).join("")
       : c.items.map(itemHTML).join("");
     return `<div class="menu-cat" id="cat-${c.id}" data-cat-sec="${c.id}"><h3 class="cat-title">${esc(c.name)}</h3>${head}<div class="items">${items}</div></div>`;
   }).join("");
@@ -1940,7 +1971,7 @@ const CATERING = [
     ["House Salad","Lettuce, mozzarella, cheddar, tomato, croutons",35,60],
     ["Chef Salad","Lettuce, mozzarella, cheddar, pepperoni, Canadian bacon, bacon, tomato",45,80],
     ["Grilled Chicken Club Salad","Lettuce, mozzarella, cheddar, chicken, bacon, green pepper, tomato",45,80],
-    ["Grilled Chicken Caesar","Lettuce, chicken, parmesan, croutons, Caesar dressing",45,80] ]},
+    ["Caesar Salad","Lettuce, parmesan, croutons, Caesar dressing",45,80] ]},
   { cat:"Appetizers", note:"", items:[
     ["Meatballs","Marinara or BBQ",45,90],
     ["Wings","Hot, Mild, BBQ, BBQ Bacon, Hot Honey, Sweet Mustard or Inferno",50,100],

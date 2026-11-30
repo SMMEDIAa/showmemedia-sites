@@ -176,7 +176,7 @@ function item_validate(array $it, $sel): void {
   if (($it['cat'] ?? '') === 'specialty') {
     $ci = $si = -1;
     foreach ($g as $i => $x) { if ($x['n'] === 'Crust') $ci = $i; if ($x['n'] === 'Size') $si = $i; }
-    if ($sel[$ci] !== 0 && $sel[$si] !== 1) pfail('specialty crust is Small only');
+    if ($ci >= 0 && $sel[$ci] !== 0 && $sel[$si] !== 1) pfail('specialty crust is Small only');
   }
 }
 /* One cart line -> checked name, detail and unit price */
