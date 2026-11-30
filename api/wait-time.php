@@ -1,8 +1,20 @@
 <?php
-/* Pickup wait time. Online ordering is off, so this always returns the standard 25-30 minutes.
-   (The website falls back to the same numbers on its own if this isn't reachable.) */
+/* Pickup wait time: 25-30 minutes, plus 5 minutes for every paid pickup order still in the kitchen (from Square).
+   GET /api/wait-time?store=stmartins -> {min, max, active, canOrder, online} */
 declare(strict_types=1);
 require __DIR__ . '/_lib.php';
-[$open, $close] = PH_HOURS[(int)date('w')];
-$h = (int)date('G') + (int)date('i') / 60;
-ph_json(['min' => 25, 'max' => 30, 'canOrder' => $h >= $open && $h + 0.5 <= $close]);
+require __DIR__ . '/_pricing.php';
+require __DIR__ . '/_square.php';
+
+$store = (string)($_GET['store'] ?? '');
+$out = wait_range(0) + ['active' => 0];
+try {
+  if (sq_enabled() && isset(PH_STORES[$store])) {
+    $loc = sq_location_for($store);
+    if (!$loc) ph_json($out + ['canOrder' => false, 'online' => false]);
+    $active = sq_active_orders($loc);
+    $out = wait_range($active) + ['active' => $active];
+  }
+} catch (Throwable $e) { error_log('[wait-time] ' . $e->getMessage()); }
+$out['canOrder'] = can_order_now((int)$out['max']);
+ph_json($out);

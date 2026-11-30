@@ -12,28 +12,35 @@ const PH_DEFAULTS = [
   'anthropic_api_key' => '',                             // "Ask us" helper stays hidden until this is set
   'anthropic_model'   => 'claude-haiku-5-5',
   'instagram_tokens'  => [],                             // "latest post" pop-up (optional)
+  'square_access_token' => '',                           // website checkout stays off until this is set
+  'square_environment'  => 'production',
+  'online_stores'       => ['wardsville', 'stmartins', 'jeffcity'],  // stores that take website orders
+  'square_locations'    => [],                           // optional: store id => Square location ID (found by address otherwise)
 ];
 
-const PH_CONFIG_TEMPLATE = <<<'PHP'
-<?php
-/* Pizza Haus website settings.
-   This file lives OUTSIDE the public website folder, so nobody can open it from the web.
-   Paste a value between the quotes, save, and the website uses it right away. */
-return [
-  // Where party room bookings are emailed
-  'notify_email' => 'alex.cyberstacker@gmail.com',
-
-  // Where job applications are emailed
-  'jobs_email' => 'alex.cyberstacker@gmail.com',
-
-  // "Ask us" chat helper: paste an Anthropic API key here to turn it on (leave '' to keep it hidden)
-  'anthropic_api_key' => '',
-
-  // Instagram "latest post" pop-up (optional): one long-lived Instagram token per account, like ['token1', 'token2']
-  'instagram_tokens' => [],
-];
-
-PHP;
+function ph_config_template(array $v): string {
+  $ex = function ($val) use (&$ex) {   // short-array style, e.g. ['a', 'b']
+    if (!is_array($val)) return var_export($val, true);
+    $list = array_is_list($val);
+    return '[' . implode(', ', array_map(fn($k, $i) => ($list ? '' : var_export($k, true) . ' => ') . $ex($i), array_keys($val), $val)) . ']';
+  };
+  $x = fn($k) => $ex($v[$k] ?? PH_DEFAULTS[$k]);
+  return "<?php\n/* Pizza Haus website settings.\n"
+    . "   This file lives OUTSIDE the public website folder, so nobody can open it from the web.\n"
+    . "   Paste a value between the quotes, save, and the website uses it right away. */\n"
+    . "return [\n"
+    . "  // Where party room bookings are emailed\n  'notify_email' => " . $x('notify_email') . ",\n\n"
+    . "  // Where job applications are emailed\n  'jobs_email' => " . $x('jobs_email') . ",\n\n"
+    . "  // Online ordering: paste your Square production access token here to turn on website checkout\n"
+    . "  'square_access_token' => " . $x('square_access_token') . ",\n\n"
+    . "  // Stores that take website orders (wardsville, stmartins, westphalia, jeffcity)\n"
+    . "  'online_stores' => " . $x('online_stores') . ",\n\n"
+    . "  // \"Ask us\" chat helper: paste an Anthropic API key here to turn it on (leave '' to keep it hidden)\n"
+    . "  'anthropic_api_key' => " . $x('anthropic_api_key') . ",\n\n"
+    . "  // Instagram \"latest post\" pop-up (optional): one long-lived Instagram token per account, like ['token1', 'token2']\n"
+    . "  'instagram_tokens' => " . $x('instagram_tokens') . ",\n"
+    . "];\n";
+}
 
 /* ---------- Party rooms ---------- */
 const PH_ROOMS = [
@@ -73,8 +80,9 @@ function ph_config(): array {
   $user = [];
   try {
     $file = ph_private_dir() . '/config.php';
-    if (!is_file($file)) { @file_put_contents($file, PH_CONFIG_TEMPLATE); @chmod($file, 0640); }
     if (is_file($file)) { $u = include $file; if (is_array($u)) $user = $u; }
+    /* create the settings file, or add new settings to an older one (keeping what's already filled in) */
+    if (!is_file($file) || !array_key_exists('square_access_token', $user)) { @file_put_contents($file, ph_config_template($user)); @chmod($file, 0640); }
   } catch (Throwable $e) { /* fall back to defaults */ }
   $cfg = array_merge(PH_DEFAULTS, $user);
   return $cfg;

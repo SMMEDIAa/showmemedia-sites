@@ -652,12 +652,12 @@ footer{background:var(--char);color:var(--cream);padding:28px 0 28px;border-top:
   <div class="wrap special-grid">
     <div class="special">
       <div><div class="eyebrow">Every day</div><h3>2 Single-Topping Pizzas</h3></div>
-      <div class="sp-prices"><span>2 Medium <b>$26.69</b></span><span>2 Large <b>$30.69</b></span></div>
+      <div class="sp-prices"><span>2 Medium <b>$25.99</b></span><span>2 Large <b>$29.99</b></span></div>
       <button class="btn btn-light btn-sm sp-go" data-mi-name="Everyday Special: 2 Single-Topping Pizzas">Order this special →</button>
     </div>
     <div class="special" id="lunchCard">
       <div><div class="eyebrow">Mon–Fri · 11–2 <span class="live-pill">● Now</span></div><h3>Weekday Lunch</h3></div>
-      <div class="sp-prices"><span>9" 2-topping + soda <b>$10.69</b></span><span>Hoagie + soda <b>$11.69</b></span></div>
+      <div class="sp-prices"><span>9" 2-topping + soda <b>$9.99</b></span><span>Hoagie + soda <b>$10.99</b></span></div>
       <div class="sp-go-row"><button class="btn btn-light btn-sm sp-go" data-mi-name='Weekday Lunch: 9" 2-Topping Pizza + Soda'>Order pizza + soda</button><button class="btn btn-light btn-sm sp-go" data-mi-name="Weekday Lunch: Hoagie + Soda">Order hoagie + soda</button></div>
     </div>
   </div>
@@ -1033,7 +1033,7 @@ const PASTA_VEGGIES = {t:"many", n:"Add veggies", o:["Mushroom","Onion","Green P
 const SALAD_ADD_PRICE = 1.00;
 const SALAD_ADDS = ["Grilled Chicken","Bacon","Pepperoni","Canadian Bacon","Mozzarella","Cheddar","Parmesan","Tomato","Croutons","Green Pepper","Onion","Black Olives","Mushroom","Banana Pepper","Jalapeño"];
 const SALAD = (p,opts={}) => [
-  ...(opts.noHalf?[]:[{t:"one", n:"Size", set:true, o:[["Full",p],["Half",5.99]]}]),
+  ...(opts.noHalf?[]:[{t:"one", n:"Size", set:true, o:[["Full",p],["Half",opts.half||5.99]]}]),
   {t:"remove", n:"Remove toppings", list:opts.ing||[]},
   {t:"many", n:"Add toppings", o:SALAD_ADDS.filter(x=>!(opts.ing||[]).includes(x)).map(x=>[x, SALAD_ADD_PRICE])},
   {t:"one", n:"Dressing", o:DRESSINGS.map(d=>[d]), def:opts.dressing||0},
@@ -1077,9 +1077,9 @@ const MORE = [
   {n:"Cheese Breadstix", p:6.19, cat:"starters", g:[BAKE, DIP]},
   {n:"Toasted Garlicstix", p:4.79, cat:"starters", g:[BAKE, DIP]},
   {n:"Toasted Ravioli", d:"9 pieces", p:7.49, cat:"starters", g:[BAKE, DIP]},
-  {n:"Meatballs", d:"10 pieces", p:7.49, cat:"starters", g:[{t:"one", n:"Sauce", o:[["Marinara"],["BBQ"]]}, {t:"one", n:"Sauce amount", o:[["Regular"],["Extra sauce"]]}, DIP]},
+  {n:"Meatballs", d:"7 pieces", p:7.49, cat:"starters", g:[{t:"one", n:"Sauce", o:[["Marinara"],["BBQ"]]}, {t:"one", n:"Sauce amount", o:[["Regular"],["Extra sauce"]]}, DIP]},
   {n:"Appy Platter", d:"Cheese breadstix, toasted garlic stix & ravioli (6 pc)", p:8.99, cat:"starters", g:[BAKE, DIP]},
-  {n:"Spinach Artichoke Dip", p:9.99, cat:"starters", g:[BAKE]},
+  {n:"Spinach Artichoke Dip", p:10.00, cat:"starters", g:[BAKE]},
   {n:"Garlic Fingers", cat:"starters", g:[{t:"one", n:"Size", set:true, o:[["X-Small",7.49],["Small",9.49],["Medium",11.49]]}, BAKE, DIP]},
   {n:"Oven Baked Hot Wings", d:"Oven baked, tossed in your flavor", cat:"wings", tags:["10 flavors"], g:[
     {t:"one", n:"How many?", set:true, o:[["6 pcs",8.99],["12 pcs",15.99]]},
@@ -1088,10 +1088,10 @@ const MORE = [
     {t:"one", n:"How do you like them?", o:[["Regular"],["Extra crispy (well done)"]]},
     {t:"cups", n:"Extra sauce & dips", list:DIPS} ]},
   {n:"Side House Salad", d:"Lettuce, mozzarella, cheddar, tomato, croutons", p:4.49, cat:"salads", g:SALAD(4.49,{noHalf:true, ing:["Lettuce","Mozzarella","Cheddar","Tomato","Croutons"]})},
-  {n:"Large House Salad", d:"Lettuce, mozzarella, cheddar, tomato, croutons", p:7.99, cat:"salads", g:SALAD(7.99,{ing:["Lettuce","Mozzarella","Cheddar","Tomato","Croutons"]})},
-  {n:"Chef Salad", d:"Lettuce, mozzarella, cheddar, pepperoni, Canadian bacon, bacon, tomato", p:9.49, cat:"salads", g:SALAD(9.49,{ing:["Lettuce","Mozzarella","Cheddar","Pepperoni","Canadian Bacon","Bacon","Tomato"]})},
+  {n:"Large House Salad", d:"Lettuce, mozzarella, cheddar, tomato, croutons", p:7.99, cat:"salads", g:SALAD(7.99,{noHalf:true, ing:["Lettuce","Mozzarella","Cheddar","Tomato","Croutons"]})},
+  {n:"Chef Salad", d:"Lettuce, mozzarella, cheddar, pepperoni, Canadian bacon, bacon, tomato", p:9.99, cat:"salads", g:SALAD(9.99,{ing:["Lettuce","Mozzarella","Cheddar","Pepperoni","Canadian Bacon","Bacon","Tomato"]})},
   {n:"Grilled Chicken Club Salad", d:"Lettuce, mozzarella, cheddar, grilled chicken, bacon, green pepper, tomato", p:9.99, cat:"salads", g:SALAD(9.99,{ing:["Lettuce","Mozzarella","Cheddar","Grilled Chicken","Bacon","Green Pepper","Tomato"]})},
-  {n:"Grilled Chicken Caesar", d:"Lettuce, grilled chicken, parmesan, croutons, Caesar dressing", p:9.99, cat:"salads", g:SALAD(9.99,{dressing:4, ing:["Lettuce","Grilled Chicken","Parmesan","Croutons"]})},
+  {n:"Grilled Chicken Caesar", d:"Lettuce, grilled chicken, parmesan, croutons, Caesar dressing", p:7.99, cat:"salads", g:SALAD(7.99,{half:4.49, dressing:4, ing:["Lettuce","Grilled Chicken","Parmesan","Croutons"]})},
   {n:"Buffalo Chicken Salad", d:"Lettuce, buffalo chicken, mozzarella, cheddar, tomato", p:9.99, cat:"salads", g:SALAD(9.99,{dressing:3, ing:["Lettuce","Buffalo Chicken","Mozzarella","Cheddar","Tomato"]})},
   SPEC("Supreme","Beef, pepperoni, mushroom, onion, green pepper, sausage, mozzarella"),
   SPEC("The Meat","Beef, pepperoni, Canadian bacon, sausage, bacon, mozzarella"),
@@ -1130,7 +1130,7 @@ const MORE = [
    FOOD_ADD is added once to every food item's price: pizzas (cheese + specialty, every size),
    starters, wings, salads, pastas, hoagies, desserts. NOT added to: drinks, toppings/add-ons,
    sauce cups, specialty-crust charge, catering or seasonings. Set to 0 to undo. */
-const FOOD_ADD = 0.70;
+const FOOD_ADD = 0;   /* was 0.70. Set to 0 on Nov 30, 2026 so prices match Square online ordering */
 const food = n => Math.round((n + FOOD_ADD) * 100) / 100;
 (function applyFoodAdd(){
   const done = new WeakSet();
@@ -1230,7 +1230,14 @@ return { CARD_FEE, lunchOpen, LUNCH, FOOD_ADD, food, SPECIALTY_RECIPES, SPECIALT
    phone, email, pickup time) and the customer pays on Square's secure page.
    Turn it on only after the Square setup in SETUP-GUIDE.md is done.
    ===================================================================== */
-const ONLINE_ORDERING = false;
+let ONLINE_ORDERING = false;   /* switches itself on when Square is connected on the server (GET /api/checkout says enabled) */
+/* Square online ordering pages. The Order buttons use these until website checkout is switched on. */
+const SQUARE_ORDER_LINKS = {
+  stmartins:  "https://cash.app/$pizzahausus?a=OWG&rwg_token=ALcMQYYVt-FkzFsOvxUYVNfjfcPmyYAJUNCN9GOcKWiuqZJ4tIYbexfEYRLPgNio3vZXy8ZRBwzxPyAgDCStG5cNs4odrln1fw%3D%3D",
+  wardsville: "https://cash.app/$pizzahausus?a=OWG&rwg_token=ALcMQYYSxzM9MR8i7f3MimEad8JS1ylektFIfbOuryPC4u9B5E9yxzVMCdAvVWbgtRNy1TJtB5YGZIhKJrW_7UwetYy9UJ1bTg%3D%3D",
+  jeffcity:   "https://cash.app/$pizzahausus?a=OWG&rwg_token=ALcMQYYIK01T7j5sVpVRhNK4rFF6qqnuiXsxVBGUWkHYy_0KWwFPY_ct5H6EHJlAO9Zk_RFRa_CziAi5hP0WDSkKPcuttjbSbw%3D%3D",
+  /* westphalia: not set up on Square yet */
+};
 const API = { checkout:"/api/checkout", wait:"/api/wait-time", ask:"/api/ask", latestPost:"/api/latest-post" };
 
 /* EDIT HERE: "latest post" pop-up. It shows your newest Instagram post automatically once
@@ -1256,12 +1263,12 @@ const HOURS = PH.HOURS;
 /* EDIT HERE: seasonings. "stores" = which stores carry it (use the ids above).
    "sizes" = [label, price] for each size sold. */
 const SEASONINGS = [
-  { name:"Brodie's",                 type:"Seasoning", style:"jar",    color:"#b8452a", sizes:[["Small",6.99],["Large",15.99]], desc:"Our signature seasoning, bottled up so you can use it at home.", stores:["wardsville","stmartins","westphalia","jeffcity"] },
-  { name:"Wild Bill's Seasoning",    type:"Seasoning", style:"jar",    color:"#8a5a2b", sizes:[["Small",6.99],["Large",15.99]], desc:"All-purpose seasoning for meats, veggies and everyday cooking.", stores:["wardsville","stmartins","westphalia","jeffcity"] },
-  { name:"Sweet Vinaigrette",        type:"House Dressing", style:"bottle", color:"#d9a441", sizes:[["Small bottle",9.99],["Big jug",29.99]], desc:"Our house salad dressing, bottled to take home.", stores:["wardsville","stmartins","westphalia","jeffcity"] },
-  { name:"Wild Bill's Sweet Mustard",type:"Sauce",     style:"bottle", color:"#e0b21f", sizes:[["Small bottle",9.99],["Big jug",29.99]], desc:"Sweet and tangy mustard for dipping, wings and sandwiches.", stores:["wardsville","stmartins","westphalia","jeffcity"] },
-  { name:"Wild Bill's BBQ Sauce",    type:"Sauce",     style:"bottle", color:"#6e2a17", sizes:[["Small bottle",9.99],["Big jug",29.99]], desc:"A classic barbecue sauce for ribs, chicken, pulled pork or dipping.", stores:["wardsville","stmartins","westphalia","jeffcity"] },
-  { name:"Wild Bill's Hot BBQ",      type:"Sauce",     style:"bottle", color:"#a3200f", sizes:[["Small bottle",9.99],["Big jug",29.99]], desc:"The same BBQ sauce with extra heat.", stores:["wardsville","stmartins","westphalia","jeffcity"] },
+  { name:"Brodie's",                 type:"Seasoning", style:"jar",    color:"#b8452a", sizes:[["Jar",4.99]], desc:"Our signature seasoning, bottled up so you can use it at home.", stores:["wardsville","stmartins","westphalia","jeffcity"] },
+  { name:"Wild Bill's Seasoning",    type:"Seasoning", style:"jar",    color:"#8a5a2b", sizes:[["Small",4.99],["Large",15.99]], desc:"All-purpose seasoning for meats, veggies and everyday cooking.", stores:["wardsville","stmartins","westphalia","jeffcity"] },
+  { name:"Sweet Vinaigrette",        type:"House Dressing", style:"bottle", color:"#d9a441", sizes:[["Small",5.99],["Large",34.99]], desc:"Our house salad dressing, bottled to take home.", stores:["wardsville","stmartins","westphalia","jeffcity"] },
+  { name:"Wild Bill's Sweet Mustard",type:"Sauce",     style:"bottle", color:"#e0b21f", sizes:[["Small",4.99]], desc:"Sweet and tangy mustard for dipping, wings and sandwiches.", stores:["wardsville","stmartins","westphalia","jeffcity"] },
+  { name:"Wild Bill's BBQ Sauce",    type:"Sauce",     style:"bottle", color:"#6e2a17", sizes:[["Small",4.99],["Large",19.99]], desc:"A classic barbecue sauce for ribs, chicken, pulled pork or dipping.", stores:["wardsville","stmartins","westphalia","jeffcity"] },
+  { name:"Wild Bill's Hot BBQ",      type:"Sauce",     style:"bottle", color:"#a3200f", sizes:[["Small",4.99]], desc:"The same BBQ sauce with extra heat.", stores:["wardsville","stmartins","westphalia","jeffcity"] },
 ];
 
 /* EDIT HERE: other stores that sell our seasonings & sauces.
@@ -1281,9 +1288,9 @@ const MENU = [
     {n:"Cheese Breadstix", p:6.19},
     {n:"Toasted Garlicstix", p:4.79},
     {n:"Toasted Ravioli", d:"9 pieces", p:7.49},
-    {n:"Meatballs", d:"10 pieces, marinara or BBQ", p:7.49},
+    {n:"Meatballs", d:"7 pieces, marinara or BBQ", p:7.49},
     {n:"Appy Platter", d:"Cheese breadstix, toasted garlic stix & ravioli (6 pc)", p:8.99},
-    {n:"Spinach Artichoke Dip", p:9.99},
+    {n:"Spinach Artichoke Dip", p:10.00},
     {n:"Garlic Fingers", sizes:[["X-Small",7.49],["Small",9.49],["Medium",11.49]]},
   ]},
   { id:"wings", name:"Oven Baked Wings", note:"Additional dipping sauces: Small $0.59 · Large $0.89", items:[
@@ -1293,9 +1300,9 @@ const MENU = [
   { id:"salads", name:"Salads", note:"Half-size salads available for $5.99", items:[
     {n:"Side House Salad", d:"Lettuce, mozzarella, cheddar, tomato, croutons", p:4.49},
     {n:"Large House Salad", d:"Lettuce, mozzarella, cheddar, tomato, croutons", p:7.99},
-    {n:"Chef Salad", d:"Lettuce, mozzarella, cheddar, pepperoni, Canadian bacon, bacon, tomato", p:9.49},
+    {n:"Chef Salad", d:"Lettuce, mozzarella, cheddar, pepperoni, Canadian bacon, bacon, tomato", p:9.99},
     {n:"Grilled Chicken Club Salad", d:"Lettuce, mozzarella, cheddar, grilled chicken, bacon, green pepper, tomato", p:9.99},
-    {n:"Grilled Chicken Caesar", d:"Lettuce, grilled chicken, parmesan, croutons, Caesar dressing", p:9.99},
+    {n:"Grilled Chicken Caesar", d:"Lettuce, grilled chicken, parmesan, croutons, Caesar dressing", p:7.99},
     {n:"Buffalo Chicken Salad", d:"Lettuce, buffalo chicken, mozzarella, cheddar, tomato", p:9.99},
   ]},
   { id:"pizza", name:"Haus Pizza", special:"pizza" },
@@ -1346,7 +1353,7 @@ const MENU = [
 
 /* the printed menu above gets the same food price increase as ordering (see FOOD_ADD in pricing.js) */
 MENU.forEach(c=>{ if (c.id==="drinks") return; (c.items||[]).forEach(it=>{ if (it.p!=null) it.p = PH.food(it.p); if (it.sizes) it.sizes = it.sizes.map(([l,v])=>[l, PH.food(v)]); }); });
-MENU.find(c=>c.id==="salads").note = `Half-size salads available for $${PH.food(5.99).toFixed(2)}`;
+MENU.find(c=>c.id==="salads").note = `Half-size Chef, Grilled Chicken Club and Buffalo Chicken salads $${PH.food(5.99).toFixed(2)} · half Caesar $${PH.food(4.49).toFixed(2)}`;
 MENU.find(c=>c.id==="hoagies").note = `Your choice $${PH.food(9.99).toFixed(2)}. All hoagies served with potato chips and a pickle spear.`;
 
 /* ============================ HELPERS ============================ */
@@ -1840,9 +1847,12 @@ function showOrderModal(){ $("#orderModal").classList.add("show"); document.body
 function showStore(id){
   const s = store(id); ls.set("ph_store",id); curLoc=id;
   $("#omTitle").textContent = `Pizza Haus ${s.name}`;
-  $("#omSub").textContent = CART.length ? "Online ordering is coming soon. Call this store and read them your order below." : "Online ordering is coming soon. Call and we'll have it ready for pickup.";
+  const sq = SQUARE_ORDER_LINKS[id];
+  $("#omSub").textContent = sq ? (CART.length ? "Order online on our Square ordering page, or call this store and read them your order below." : "Order online for pickup, or give us a call.")
+    : (CART.length ? "Online ordering for this store is coming soon. Call this store and read them your order below." : "Online ordering for this store is coming soon. Call and we'll have it ready for pickup.");
   $("#omBody").innerHTML = (CART.length ? `<div class="order-sum">${esc(orderText())}</div><button class="btn btn-ghost btn-sm" style="color:var(--char);margin-bottom:10px" id="omCopy">Copy order</button>` : "") + `<div style="display:grid;gap:10px">
-      <a class="btn btn-fire" href="${telHref(s.phone)}">📞 Call ${esc(s.phone)}</a>
+      ${sq ? `<a class="btn btn-fire" href="${esc(sq)}" target="_blank" rel="noopener">🛒 Order online</a>` : ""}
+      <a class="btn ${sq?"btn-ghost":"btn-fire"}" ${sq?'style="color:var(--char)"':""} href="${telHref(s.phone)}">📞 Call ${esc(s.phone)}</a>
       <button class="btn btn-ghost" style="color:var(--char)" id="omBack">← Different store</button></div>`;
   $("#omBack").addEventListener("click",()=>openOrder());
   const cp=$("#omCopy"); if (cp) cp.addEventListener("click",()=>{ try{ navigator.clipboard.writeText(orderText()); cp.textContent="Copied ✓"; }catch(e){} });
@@ -1874,7 +1884,8 @@ function openCheckout(){
     </form>`;
   const loadWait = async ()=>{ const box=$("#coWait"); box.className="wait-box"; box.textContent="Checking the kitchen…";
     const w = await fetchWait(curLoc); if (!$("#coWait")) return;
-    if (w.canOrder===false){ box.classList.add("closed"); box.innerHTML = `<b>${esc(store(curLoc).name)} isn't taking online orders right now.</b><br>Online ordering runs during store hours, until about ${PH.WAIT.baseMax} minutes before close.`; $("#coGo").disabled=true; }
+    if (w.online===false){ box.classList.add("closed"); box.innerHTML = `<b>${esc(store(curLoc).name)} doesn't take online orders yet.</b><br>Call <a href="${telHref(store(curLoc).phone)}">${esc(store(curLoc).phone)}</a> to order, or pick another store.`; $("#coGo").disabled=true; }
+    else if (w.canOrder===false){ box.classList.add("closed"); box.innerHTML = `<b>${esc(store(curLoc).name)} isn't taking online orders right now.</b><br>Online ordering runs during store hours, until about ${PH.WAIT.baseMax} minutes before close.`; $("#coGo").disabled=true; }
     else { box.innerHTML = `⏱ Ready for pickup in about <b>${w.min}–${w.max} minutes</b>${w.active?` <small>(${w.active} order${w.active>1?"s":""} ahead of you)</small>`:""}`; $("#coGo").disabled=false; } };
   $$("#coStores [data-co-store]").forEach(b=>b.addEventListener("click",()=>{ curLoc=b.dataset.coStore; ls.set("ph_store",curLoc); $$("#coStores .opt").forEach(x=>x.classList.toggle("on",x===b)); loadWait(); }));
   $("#coBack").addEventListener("click",()=>{ closeOrder(); openCart(); });
@@ -1920,19 +1931,19 @@ function closeOrder(){ $("#orderModal").classList.remove("show"); document.body.
 
 /* ============================ CATERING PAGE ============================ */
 /* EDIT HERE: catering menu. Prices are the printed catering-sheet prices; CATERING_ADD is added to every one. */
-const CATERING_ADD = 12;
+const CATERING_ADD = 0;   /* was 12. Catering prices below are the Square online ordering prices (Nov 30, 2026) */
 const CATERING = [
-  { cat:"Entrées", note:"All pasta served with our Garlic Breadstix.", items:[
-    ["Lasagna","",45,90], ["Manicotti","",45,90], ["Fettuccine Alfredo","",40,80],
-    ["Fettuccine Alfredo with meat","Chicken, bacon or shrimp",45,90], ["Spaghetti","With meat sauce or meatballs",45,90] ]},
+  { cat:"Entrées", note:"All pasta served with our Garlic Breadstix. Extra full pan of Garlic Breadstix: $25.", items:[
+    ["Lasagna","",60,120], ["Manicotti","",60,120], ["Cannelloni","",60,120],
+    ["Fettuccine Alfredo","",50,100], ["Spaghetti","",48,96] ]},
   { cat:"Salads", note:"Choice of dressing: House Sweet Red Wine Vinaigrette, Ranch, French or Blue Cheese.", items:[
-    ["House Salad","Lettuce, mozzarella, cheddar, tomato, croutons",25,50],
-    ["Chef Salad","Lettuce, mozzarella, cheddar, pepperoni, Canadian bacon, bacon, tomato",30,60],
-    ["Grilled Chicken Club Salad","Lettuce, mozzarella, cheddar, chicken, bacon, green pepper, tomato",30,60],
-    ["Grilled Chicken Caesar","Lettuce, chicken, parmesan, croutons, Caesar dressing",30,60] ]},
+    ["House Salad","Lettuce, mozzarella, cheddar, tomato, croutons",35,60],
+    ["Chef Salad","Lettuce, mozzarella, cheddar, pepperoni, Canadian bacon, bacon, tomato",45,80],
+    ["Grilled Chicken Club Salad","Lettuce, mozzarella, cheddar, chicken, bacon, green pepper, tomato",45,80],
+    ["Grilled Chicken Caesar","Lettuce, chicken, parmesan, croutons, Caesar dressing",45,80] ]},
   { cat:"Appetizers", note:"", items:[
-    ["Meatballs","Marinara or BBQ",40,80],
-    ["Wings","Hot, Mild, BBQ, BBQ Bacon, Hot Honey, Sweet Mustard or Inferno",45,90],
+    ["Meatballs","Marinara or BBQ",45,90],
+    ["Wings","Hot, Mild, BBQ, BBQ Bacon, Hot Honey, Sweet Mustard or Inferno",50,100],
     ["Toasted Ravioli","",40,80] ]},
 ];
 const SERVES = { half:[8,12], full:[18,24] };
@@ -2282,6 +2293,7 @@ $("#menuToggle").addEventListener("click",()=>$("#nav").classList.toggle("open")
 $$("#nav a").forEach(a=>a.addEventListener("click",()=>$("#nav").classList.remove("open")));
 window.addEventListener("scroll",()=>{ const y=window.scrollY; if(y<900) $("#heroBg").style.transform=`scale(1.05) translateY(${y*.25}px)`; },{passive:true});
 setInterval(renderStatus, 60000);
+if (location.protocol !== "file:") fetch(API.checkout, {cache:"no-store"}).then(r=>r.json()).then(d=>{ if (d && d.enabled) ONLINE_ORDERING = true; }).catch(()=>{});
 if (location.protocol !== "file:") fetch(API.ask, {cache:"no-store"}).then(r=>r.json()).then(d=>{ if (!d.enabled) $("#askFab").style.display="none"; }).catch(()=>{});
 </script>
 </body>

@@ -1,5 +1,5 @@
-ORDERING: Customers build their order on the website, then call it in to their store for pickup (dine in & carry out). Use the Order button to see each store's phone number.
-CARD FEE: 3% credit card fee in store.
+ORDERING: Customers can build their order on the website. St. Martins, Wardsville and Jefferson City take online orders for pickup through Square; Westphalia takes orders by phone. Use the Order button to order or see each store's phone number.
+CARD FEE: 3% credit card fee in store and 3% online.
 HOURS (all 4 stores): Sun–Thu 11 AM–9 PM; Fri–Sat 11 AM–10 PM. Weekday lunch specials Mon–Fri 11 AM–2 PM.
 STORES:
 - Pizza Haus Wardsville: 6324 State Hwy B, Jefferson City, MO 65101. Phone 573-635-8411. Instagram @pizzahaus_wardsville.
@@ -9,10 +9,10 @@ STORES:
 
 SPECIALS:
 Every day2 Single-Topping Pizzas
- 2 Medium $26.692 Large $30.69
+ 2 Medium $25.992 Large $29.99
  Order this special →
  Mon–Fri · 11–2 ● NowWeekday Lunch
- 9" 2-topping + soda $10.69Hoagie + soda $11.69
+ 9" 2-topping + soda $9.99Hoagie + soda $10.99
  Order pizza + sodaOrder hoagie + soda
 
 MENU (as shown on the website):
@@ -20,95 +20,95 @@ Our menuWhat's cookin'
  ✕
  StartersOven Baked WingsSaladsHaus PizzaSpecialty PizzasHaus PastasOven Baked HoagiesDessertDrinks
  Starters
- Cheese Breadstix$6.89
- Toasted Garlicstix$5.49
- Toasted Ravioli$8.19
+ Cheese Breadstix$6.19
+ Toasted Garlicstix$4.79
+ Toasted Ravioli$7.49
  9 pieces
- Meatballs$8.19
- 10 pieces, marinara or BBQ
- Appy Platter$9.69
+ Meatballs$7.49
+ 7 pieces, marinara or BBQ
+ Appy Platter$8.99
  Cheese breadstix, toasted garlic stix & ravioli (6 pc)
- Spinach Artichoke Dip$10.69
+ Spinach Artichoke Dip$10.00
  Garlic Fingers
- X-Small $8.19Small $10.19Medium $12.19Oven Baked WingsAdditional dipping sauces: Small $0.59 · Large $0.89
+ X-Small $7.49Small $9.49Medium $11.49Oven Baked WingsAdditional dipping sauces: Small $0.59 · Large $0.89
  Oven Baked Hot Wings
- Pick your flavor:Hot · Mild · BBQ · Inferno · Tangy Garlic · Garlic Parmesan · BBQ Bacon · Hot Honey · Sweet Mustard · Mango Habanero6 pcs $9.6912 pcs $16.69SaladsHalf-size salads available for $6.69
- Side House Salad$5.19
+ Pick your flavor:Hot · Mild · BBQ · Inferno · Tangy Garlic · Garlic Parmesan · BBQ Bacon · Hot Honey · Sweet Mustard · Mango Habanero6 pcs $8.9912 pcs $15.99SaladsHalf-size Chef, Grilled Chicken Club and Buffalo Chicken salads $5.99 · half Caesar $4.49
+ Side House Salad$4.49
  Lettuce, mozzarella, cheddar, tomato, croutons
- Large House Salad$8.69
+ Large House Salad$7.99
  Lettuce, mozzarella, cheddar, tomato, croutons
- Chef Salad$10.19
+ Chef Salad$9.99
  Lettuce, mozzarella, cheddar, pepperoni, Canadian bacon, bacon, tomato
- Grilled Chicken Club Salad$10.69
+ Grilled Chicken Club Salad$9.99
  Lettuce, mozzarella, cheddar, grilled chicken, bacon, green pepper, tomato
- Grilled Chicken Caesar$10.69
+ Grilled Chicken Caesar$7.99
  Lettuce, grilled chicken, parmesan, croutons, Caesar dressing
- Buffalo Chicken Salad$10.69
+ Buffalo Chicken Salad$9.99
  Lettuce, buffalo chicken, mozzarella, cheddar, tomato
  Cheese pizza plus any toppings. Specialty sauces count as a topping.Build your own →
  X-Small9"Small12"Medium14"Large16"X-Large20"
- Cheese Pizza$9.19$11.69$15.19$18.19$25.69
+ Cheese Pizza$8.49$10.99$14.49$17.49$24.99
  Each Topping$1.49$1.79$2.09$2.29$3.09
  Meats: Ground Beef, Italian Sausage, Pepperoni, Bacon, Canadian Bacon, Grilled Chicken, ShrimpVeggies: Mushroom, Onion, Green Pepper, Black Olives, Pineapple, Jalapeño, Banana Pepper, TomatoCheese: Extra Cheese, CheddarSpecialty sauces: Alfredo, Hot Honey, Ranch, Hot Sauce, BBQ Sauce, Mango Habanero, Inferno
  Gluten-free or cauliflower crust: Small only, Small price + $2.50
- Specialty PizzasPrice by size:9" $12.1912" $16.1914" $20.1916" $24.1920" $35.19
- Supreme$20.19
+ Specialty PizzasPrice by size:9" $11.4912" $15.4914" $19.4916" $23.4920" $34.49
+ Supreme$19.49
  Beef, pepperoni, mushroom, onion, green pepper, sausage, mozzarella
- The Meat$20.19
+ The Meat$19.49
  Beef, pepperoni, Canadian bacon, sausage, bacon, mozzarella
- Veggie$20.19
+ Veggie$19.49
  Mushroom, onion, green pepper, black olive, banana pepper, cheddar & mozzarella
- Leroy's Special$20.19
+ Leroy's Special$19.49
  Pepperoni, mushroom, onion, bacon, cheddar & mozzarella
- Toledo Classic$20.19
+ Toledo Classic$19.49
  Pepperoni, sausage, mushroom, onion, jalapeño, bacon, mozzarella
- Smokin' Somoan NEW$20.19
+ Smokin' Somoan NEW$19.49
  Canadian bacon, onion, jalapeño, pineapple, mozzarella, mango habanero drizzle
- Bacon Double Cheeseburger$20.19
+ Bacon Double Cheeseburger$19.49
  Ground beef, onion, bacon, more ground beef, cheddar & mozzarella
- Chicken Bacon Ranch$20.19
+ Chicken Bacon Ranch$19.49
  Alfredo sauce, grilled chicken, onion, bacon, mozzarella, ranch drizzle
- BBQ Chicken$20.19
+ BBQ Chicken$19.49
  BBQ sauce, grilled chicken, onion, bacon, cheddar & mozzarella
- Buffalo Blou$20.19
+ Buffalo Blou$19.49
  Buffalo sauce, grilled chicken, onion, blue cheese, cheddar & mozzarella
- Hot Chick NEW$20.19
+ Hot Chick NEW$19.49
  Buffalo sauce, grilled chicken, cheddar & mozzarella, ranch drizzle (or make it extra hot)Haus PastasAll pastas served with toasted garlicstix. Add veggies for $1.75 each, or a side salad for $3.49.
  Fettuccine Alfredo
- Classic $10.69+ Chicken, Shrimp or Bacon $12.69
+ Classic $9.99+ Chicken, Shrimp or Bacon $11.99
  Spaghetti with Pasta Sauce
- Classic $9.69+ Italian Beef or Meatballs $11.69
- Baked Lasagna$12.69
+ Classic $8.99+ Italian Beef or Meatballs $10.99
+ Baked Lasagna$11.99
  Available with meat or cheese
- Baked Manicotti or Cannelloni$12.69
- Oven Baked HoagiesYour choice $10.69. All hoagies served with potato chips and a pickle spear.
- Meatball$10.69
+ Baked Manicotti or Cannelloni$11.99
+ Oven Baked HoagiesYour choice $9.99. All hoagies served with potato chips and a pickle spear.
+ Meatball$9.99
  Meatballs, pasta sauce, mozzarella
- Ham & Cheese$10.69
+ Ham & Cheese$9.99
  Canadian bacon, cheddar & mozzarella
- American$10.69
+ American$9.99
  Canadian bacon, pepperoni, onion, mushroom, creamy alfredo sauce, mozzarella
- Veggie$10.69
+ Veggie$9.99
  Mushroom, onion, green pepper, black olive, banana pepper, pasta sauce, cheddar & mozzarella
- Steak$10.69
+ Steak$9.99
  Philly steak, mushroom, onion, green pepper, BBQ sauce, mozzarella
- Italian$10.69
+ Italian$9.99
  Sausage, pepperoni, Canadian bacon, pasta sauce, mozzarella
- Supreme$10.69
+ Supreme$9.99
  Sausage, pepperoni, mushroom, onion, green pepper, pasta sauce, mozzarella
- BBQ Chicken$10.69
+ BBQ Chicken$9.99
  Grilled chicken, BBQ sauce, onion, bacon, cheddar & mozzarella
- Buffalo Chicken$10.69
+ Buffalo Chicken$9.99
  Grilled chicken, buffalo sauce, onion, blue cheese, cheddar & mozzarella
- Chicken Bacon Ranch$10.69
+ Chicken Bacon Ranch$9.99
  Grilled chicken, onion, bacon, creamy alfredo sauce, ranch, mozzarella
- Gyro$10.69
+ Gyro$9.99
  Warmed pita, sliced gyro meat, onion, tomato, tzatziki sauce
- Chicken Wrap$10.69
+ Chicken Wrap$9.99
  Warmed pita, grilled chicken, tomato, lettuce, bacon, cheddar & mozzarella, ranch dressingDessert
  Dessert Pizza
- Cherry, apple or Bavarian cream, all topped with streuselX-Small $8.69Small $10.69Medium $12.69
- Sticky-Cinnamon Stix$5.69
+ Cherry, apple or Bavarian cream, all topped with streuselX-Small $7.99Small $9.99Medium $11.99
+ Sticky-Cinnamon Stix$4.99
  Drinks
  Soda$2.50
  24 oz cup · free refills when dining in
@@ -125,43 +125,13 @@ SPECIALTY PIZZA RECIPES: Supreme: Red Sauce + Ground Beef, Pepperoni, Mushroom, 
 DIPPING SAUCES: Ranch, Blue Cheese, Marinara, BBQ, Hot, Mild, Inferno, Tangy Garlic, Garlic Parmesan, Hot Honey, Sweet Mustard, Mango Habanero. SALAD DRESSINGS: House (Sweet Red Wine Vinaigrette), Ranch, French, Blue Cheese, Caesar.
 
 CATERING (call any store to book; prices per pan; a half pan serves about 8–12, a full pan about 18–24):
-- Entrées (All pasta served with our Garlic Breadstix.): Lasagna: half pan $57, full pan $102; Manicotti: half pan $57, full pan $102; Fettuccine Alfredo: half pan $52, full pan $92; Fettuccine Alfredo with meat (Chicken, bacon or shrimp): half pan $57, full pan $102; Spaghetti (With meat sauce or meatballs): half pan $57, full pan $102
-- Salads (Choice of dressing: House Sweet Red Wine Vinaigrette, Ranch, French or Blue Cheese.): House Salad (Lettuce, mozzarella, cheddar, tomato, croutons): half pan $37, full pan $62; Chef Salad (Lettuce, mozzarella, cheddar, pepperoni, Canadian bacon, bacon, tomato): half pan $42, full pan $72; Grilled Chicken Club Salad (Lettuce, mozzarella, cheddar, chicken, bacon, green pepper, tomato): half pan $42, full pan $72; Grilled Chicken Caesar (Lettuce, chicken, parmesan, croutons, Caesar dressing): half pan $42, full pan $72
-- Appetizers: Meatballs (Marinara or BBQ): half pan $52, full pan $92; Wings (Hot, Mild, BBQ, BBQ Bacon, Hot Honey, Sweet Mustard or Inferno): half pan $57, full pan $102; Toasted Ravioli: half pan $52, full pan $92
+- Entrées (All pasta served with our Garlic Breadstix. Extra full pan of Garlic Breadstix: $25.): Lasagna: half pan $60, full pan $120; Manicotti: half pan $60, full pan $120; Cannelloni: half pan $60, full pan $120; Fettuccine Alfredo: half pan $50, full pan $100; Spaghetti: half pan $48, full pan $96
+- Salads (Choice of dressing: House Sweet Red Wine Vinaigrette, Ranch, French or Blue Cheese.): House Salad (Lettuce, mozzarella, cheddar, tomato, croutons): half pan $35, full pan $60; Chef Salad (Lettuce, mozzarella, cheddar, pepperoni, Canadian bacon, bacon, tomato): half pan $45, full pan $80; Grilled Chicken Club Salad (Lettuce, mozzarella, cheddar, chicken, bacon, green pepper, tomato): half pan $45, full pan $80; Grilled Chicken Caesar (Lettuce, chicken, parmesan, croutons, Caesar dressing): half pan $45, full pan $80
+- Appetizers: Meatballs (Marinara or BBQ): half pan $45, full pan $90; Wings (Hot, Mild, BBQ, BBQ Bacon, Hot Honey, Sweet Mustard or Inferno): half pan $50, full pan $100; Toasted Ravioli: half pan $40, full pan $80
 
 PARTY ROOMS: Downstairs Room at Pizza Haus Jefferson City, Upstairs Room at Pizza Haus Westphalia, The Porch at Pizza Haus St. Martins. $50 Sun–Thu or $100 Fri–Sat for 2 hours. Book online with the party room calendar on the Catering page (pick a room, day and start time), or call the store. Wardsville has no party room.
 
-SEASONINGS & SAUCES TO TAKE HOME:
-Take the flavor homeSeasonings & sauces
- All storesWardsvilleSt. MartinsWestphaliaJefferson City🛍 Dogwood Vintiques
- Brodie's
- SeasoningBrodie's
- Small$6.99Large$15.99
- At all 4 locations + Dogwood Vintiques
- Wild Bill's Seasoning
- SeasoningWild Bill's Seasoning
- Small$6.99Large$15.99
- At all 4 locations + Dogwood Vintiques
- Sweet Vinaigrette
- House DressingSweet Vinaigrette
- Small bottle$9.99Big jug$29.99
- At all 4 locations + Dogwood Vintiques
- Wild Bill's Sweet Mustard
- SauceWild Bill's Sweet Mustard
- Small bottle$9.99Big jug$29.99
- At all 4 locations + Dogwood Vintiques
- Wild Bill's BBQ Sauce
- SauceWild Bill's BBQ Sauce
- Small bottle$9.99Big jug$29.99
- At all 4 locations + Dogwood Vintiques
- Wild Bill's Hot BBQ
- SauceWild Bill's Hot BBQ
- Small bottle$9.99Big jug$29.99
- At all 4 locations + Dogwood Vintiques
- Also sold atDogwood Vintiques
- 1415 Missouri Blvd, Jefferson City, MO 65109Mon–Fri 10–5:30 · Sat 10–4 · Sun 12–4
- Directions
- 📞 573-636-5636
+SEASONINGS & SAUCES TO TAKE HOME: Brodie's (Seasoning): Jar $4.99; Wild Bill's Seasoning (Seasoning): Small $4.99, Large $15.99; Sweet Vinaigrette (House Dressing): Small $5.99, Large $34.99; Wild Bill's Sweet Mustard (Sauce): Small $4.99; Wild Bill's BBQ Sauce (Sauce): Small $4.99, Large $19.99; Wild Bill's Hot BBQ (Sauce): Small $4.99. Sold at all 4 stores and Dogwood Vintiques, 1415 Missouri Blvd, Jefferson City.
 
 JOBS: Apply on the Jobs page. Positions: Kitchen / Cook, Server, Front counter / Cashier, Dishwasher, Any position.
 
