@@ -12,6 +12,7 @@
 <meta property="og:title" content="ShowMeMedia | Websites and social media for Mid-Missouri businesses">
 <meta property="og:description" content="We design a free mockup of your new website before you spend a dime. Based in Jefferson City, serving Mid-Missouri.">
 <meta property="og:url" content="https://show-me-media.com/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=70">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -25,10 +26,16 @@
   "areaServed": [{"@type": "City", "name": "Jefferson City"}, {"@type": "Place", "name": "Mid-Missouri"}]
 }
 </script>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* VOICE: friendly, plain-spoken local shop that knows its stuff
+   IDEA: a Mid-Missouri main street storefront, with the Capitol dome over the roofline
+   PICTURE: real photos of local businesses and the work, with the illustrated High Street as a sign-off
+   COLOUR and TYPE: white + brick red + ink, one screen-blue accent; Alfa Slab One sign lettering + Work Sans
+   LAYOUT: split hero with a photo collage, photo-topped service cards, brick process band, one-column form */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#15131c);--ink:light-dark(#1f1b2e,#f3eee9);--muted:light-dark(#5b5568,#b9b1c2);
 --brick:light-dark(#b8342a,#c4473b);--brick-d:light-dark(#8f2820,#8a2b24);--blue:light-dark(#2e6bff,#7aa3ff);
@@ -36,65 +43,86 @@
 --sky-top:light-dark(#ffe2cc,#1c1933);--sky-bot:light-dark(#fff7f0,#3b2f4b);--sun:light-dark(#ffb27a,#efe4c2);
 --hill:light-dark(#f3d6c1,#2b2541);--dome:light-dark(#ece6dd,#5a5468);--dome-s:light-dark(#d3c9bc,#433d52);
 --stone:light-dark(#e3c39c,#6a5546);--stone2:light-dark(#d39c74,#74493a);--win:light-dark(#cfe6ff,#ffd37e);
---glass:light-dark(#e3f0ff,#2c3352);--walk:light-dark(#ddd5ce,#2b2734);--trim:light-dark(#1f1b2e,#0d0c12);--street:light-dark(#4b4655,#0e0d13);--paper:#fffdfb}
+--glass:light-dark(#e3f0ff,#2c3352);--walk:light-dark(#ddd5ce,#2b2734);--trim:light-dark(#1f1b2e,#0d0c12);--street:light-dark(#4b4655,#0e0d13);--paper:#fffdfb;
+--ok:light-dark(#1f7a4d,#5fd19a);--shadow:0 18px 40px -18px rgba(31,27,46,.45)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Alfa Slab One",Rockwell,"Roboto Slab",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;line-height:1.2}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;line-height:1.2}
 p{margin:0}a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 "Work Sans",system-ui,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.band{padding:clamp(48px,6vw,92px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 "Work Sans",system-ui,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
 .btn.main{background:var(--brick);color:#fff}.btn.main:hover{background:var(--brick-d)}
 .btn.ghost{border-color:currentColor;background:transparent;color:var(--ink)}
-.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
-.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.btn[disabled]{opacity:.7;cursor:wait}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,.chip input:focus-visible+span,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* photos */
+.ph{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(135deg,var(--brick),var(--brick-d) 60%,var(--trim))}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph.noimg img{visibility:hidden}
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:22px/1 "Alfa Slab One",Rockwell,Georgia,serif}
 .logo svg{width:34px;height:34px;flex:none}
 .links{display:flex;gap:22px;margin-left:auto;font-weight:500}
 .links a{text-decoration:none;padding:10px 0}.links a:hover{color:var(--brick)}
+.navphone{font-weight:600;text-decoration:none;white-space:nowrap}.navphone:hover{color:var(--brick)}
 .nav .btn{min-height:44px;padding:0 18px}
-.hero{background:linear-gradient(var(--sky-top),var(--sky-bot) 70%);padding:clamp(36px,6vw,80px) 0 0}
-.hero .copy{padding:0 max(5vw,16px)}
-.hero .copy{max-width:780px;margin:0 auto;text-align:center}
-.hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:620px;margin:18px auto 0;color:var(--ink)}
-.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-.hero .where{margin-top:16px;font-size:14px;color:var(--muted)}
-.scene{display:block;width:100%;height:clamp(230px,34vw,420px);margin-top:clamp(20px,3vw,36px)}
-.heart{transform-origin:670px 312px;animation:beat 2.4s ease-in-out infinite}
-.bubble{animation:rise 2.4s ease-out infinite}
-@keyframes beat{0%,60%,100%{transform:scale(1)}70%{transform:scale(1.35)}80%{transform:scale(1)}}
-@keyframes rise{0%,55%{opacity:0;transform:translateY(0)}70%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
-@media(prefers-reduced-motion:reduce){.heart,.bubble{animation:none}.bubble{opacity:0}html{scroll-behavior:auto}}
+/* hero */
+.hero{background:linear-gradient(var(--sky-top),var(--bg) 85%);padding:clamp(36px,5vw,72px) max(5vw,16px) clamp(40px,5vw,72px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:560px;margin-top:18px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin:24px 0 0;padding:0;list-style:none;font-size:15px;font-weight:500;color:var(--muted)}
+.trust li{display:flex;align-items:center;gap:7px}
+.trust svg{width:18px;height:18px;flex:none}
+.collage{position:relative;aspect-ratio:6/5}
+.collage .big{position:absolute;inset:0 0 14% 12%;box-shadow:var(--shadow)}
+.collage .small{position:absolute;left:0;bottom:0;width:48%;aspect-ratio:4/3;border:6px solid var(--bg);border-radius:20px;box-shadow:var(--shadow)}
+.sticker{position:absolute;right:-6px;top:7%;background:var(--bg);color:var(--ink);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;line-height:1.25;max-width:230px}
+.sticker svg{width:34px;height:34px;flex:none}
+.sticker small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+/* services */
 .head{max-width:760px;margin-bottom:32px}.head p{margin-top:12px;color:var(--muted)}
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,34px)}
-.card .ic{width:56px;height:56px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:16/9;border-radius:0}
+.card .body{padding:clamp(22px,3vw,32px)}
 .card p{margin:10px 0 16px;color:var(--muted)}
 .card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .card li{padding-left:28px;position:relative}
 .card li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:4px;background:var(--brick)}
-.both{margin-top:22px;color:var(--muted)}
+/* process */
 .brick{background:var(--brick);color:#fff}
-.brick .head p{color:#ffe4dc}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}
+.how-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:36px}
+.how-top .head{margin:0}.brick .head p{color:#ffe4dc}
+.how-top .ph{aspect-ratio:16/10;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .steps li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:22px}
 .steps svg{width:44px;height:44px;margin-bottom:12px}
 .steps p{margin-top:8px;color:#ffe9e2;font-size:16px}
 .steps .free{display:inline-block;margin-top:12px;background:#fff;color:var(--brick-d);font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
+/* local */
+.local{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.local .ph{aspect-ratio:4/3;box-shadow:var(--shadow)}
+.local p{margin-top:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .chips span{border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:500;background:var(--bg)}
+/* work */
 .work{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,36px)}
+.work+.work{margin-top:24px}
 .work svg{width:100%;height:auto;display:block}
+.work .shot{aspect-ratio:4/3;box-shadow:var(--shadow)}
 .tag{display:inline-block;font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--blue);color:#fff;margin-bottom:12px}
 .work p{margin-top:12px;color:var(--muted)}
-.work+.work{margin-top:24px}
 .visit{display:inline-block;margin-top:16px;font-weight:600;color:var(--brick);text-decoration:none}.visit:hover{text-decoration:underline}
 .towns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .towns span{font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+/* faq */
 .faq{max-width:820px}
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:600;font-size:18px;position:relative}
@@ -102,34 +130,60 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:6px;top:12px;font:28px/1 "Work Sans",sans-serif;color:var(--brick)}
 details[open] summary::after{content:"–"}
 details p{padding:0 0 18px;color:var(--muted)}
+/* contact */
 .contact{background:var(--card)}
 .contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(24px,5vw,72px);align-items:start}
-.contact .side p{margin-top:14px;color:var(--muted)}
-.contact .side ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.contact .side li::before{content:"✓ ";color:var(--brick);font-weight:600}
-form{display:grid;gap:16px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px)}
+.contact .side>p{margin-top:14px;color:var(--muted)}
+.ticks{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.ticks li::before{content:"✓ ";color:var(--brick);font-weight:600}
+.reach{margin-top:28px;display:grid;gap:12px}
+.reach a,.reach div{display:flex;gap:12px;align-items:center;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:600}
+.reach a:hover{border-color:var(--brick)}
+.reach svg{width:22px;height:22px;flex:none;color:var(--brick)}
+.reach small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+form,.panel{display:grid;gap:16px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px)}
 label{display:grid;gap:6px;font-weight:500;font-size:15px}
 .req{color:var(--brick)}
-input[type=text],textarea{font:16px/1.4 "Work Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+input[type=text],input[type=email],input[type=tel],textarea{font:16px/1.4 "Work Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
 textarea{min-height:96px;resize:vertical}
 fieldset{border:0;padding:0;margin:0}legend{font-weight:500;font-size:15px;margin-bottom:8px}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative}.chip input{position:absolute;opacity:0;inset:0}
 .chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:500;cursor:pointer}
 .chip input:checked+span{background:var(--brick);border-color:var(--brick);color:#fff}
-.err{color:var(--brick);font-size:14px;min-height:1em}
-.done{display:none;gap:12px;background:var(--bg);border:2px solid var(--brick);border-radius:18px;padding:22px}
-.done.show{display:grid}
-.done textarea{min-height:150px;font-size:15px}
-.done .row{display:flex;gap:10px;flex-wrap:wrap}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:var(--brick);font-size:15px;font-weight:500;min-height:1em}
 .note{font-size:14px;color:var(--muted)}
-footer{background:var(--ink);color:var(--bg);padding:36px max(5vw,16px)}
-footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-footer .logo{color:var(--bg)}
-footer p{font-size:14px;opacity:.85}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.contact .grid,.work{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.links{order:3;width:100%;margin:0;overflow-x:auto;gap:18px;font-size:15px}.links a{flex:none}.nav .btn{margin-left:auto}.svc{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.logo{font-size:19px}}
+[hidden]{display:none!important}
+.panel.ok{border:2px solid var(--ok)}
+.panel.fail{border:2px solid var(--brick)}
+.panel .icon{width:52px;height:52px}
+.panel ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.panel textarea{min-height:150px;font-size:15px}
+.panel .row{display:flex;gap:10px;flex-wrap:wrap}
+/* sign-off street + footer */
+.signoff{background:linear-gradient(var(--bg),var(--sky-top));padding-top:24px}
+.scene{display:block;width:100%;height:clamp(170px,33.4vw,430px)}
+.heart{transform-origin:670px 312px;animation:beat 2.4s ease-in-out infinite}
+.bubble{animation:rise 2.4s ease-out infinite}
+@keyframes beat{0%,60%,100%{transform:scale(1)}70%{transform:scale(1.35)}80%{transform:scale(1)}}
+@keyframes rise{0%,55%{opacity:0;transform:translateY(0)}70%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+footer{background:var(--trim);color:#f3eee9;padding:40px max(5vw,16px) 32px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:28px}
+footer .logo{color:#f3eee9}
+footer p,footer li{font-size:15px;color:#d9d2dc}
+footer ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+footer h3{font:600 15px/1.3 "Work Sans",system-ui,sans-serif;color:#fff}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+footer .fine{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;color:#b9b1c2}
+/* phone action bar */
+.mbar{display:none}
+@media(prefers-reduced-motion:reduce){.heart,.bubble{animation:none}.bubble{opacity:0}html{scroll-behavior:auto}}
+@media(max-width:980px){.hero-grid,.how-top,.local{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.contact .grid,.work{grid-template-columns:minmax(0,1fr)}.collage{max-width:620px}.navphone{display:none}}
+@media(max-width:700px){.links{order:3;width:100%;margin:0;overflow-x:auto;gap:18px;font-size:15px}.links a{flex:none}.nav .btn{margin-left:auto}.svc{grid-template-columns:minmax(0,1fr)}footer .cols{grid-template-columns:minmax(0,1fr)}
+  .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);transition:transform .25s}
+  .mbar .btn{flex:1}.mbar.hide{transform:translateY(110%)}body{padding-bottom:72px}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.logo{font-size:19px}.sticker{right:0;top:4%;max-width:200px;font-size:14px;padding:10px 12px}.collage .small{border-width:4px}}
 </style>
 </head>
 <body>
@@ -142,18 +196,208 @@ footer p{font-size:14px;opacity:.85}
     <div class="links">
       <a href="#services">Services</a><a href="#how">How it works</a><a href="#work">Work</a><a href="#faq">Questions</a>
     </div>
+    <a class="navphone" href="tel:+15737988254">(573) 798-8254</a>
     <a class="btn main" href="#contact">Free mockup</a>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="copy">
-    <h1>Websites and social media for Mid-Missouri businesses</h1>
-    <p class="lead">It's the Show-Me State, so we show you first. We'll design a free mockup of your new website before you spend a dime, and you decide if you like it.</p>
-    <div class="ctas"><a class="btn main" href="#contact">Get my free mockup</a><a class="btn ghost" href="#services">What we do</a></div>
-    <p class="where">Based in Jefferson City, serving Mid-Missouri</p>
+  <div class="wrap hero-grid">
+    <div class="copy">
+      <h1>Websites and social media for Mid-Missouri businesses</h1>
+      <p class="lead">It's the Show-Me State, so we show you first. We'll design a free mockup of your new website before you spend a dime, and you decide if you like it.</p>
+      <div class="ctas"><a class="btn main" href="#contact">Get my free mockup</a><a class="btn ghost" href="#services">What we do</a></div>
+      <ul class="trust">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--brick)"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#fff" stroke-width="2" fill="none"/></svg>Free mockup first</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--brick)"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#fff" stroke-width="2" fill="none"/></svg>Flat price, quoted up front</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--brick)"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#fff" stroke-width="2" fill="none"/></svg>Based in Jefferson City</li>
+      </ul>
+    </div>
+    <div class="collage">
+      <div class="ph big"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" srcset="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=700&amp;q=70 700w, https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w, https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=1400&amp;q=70 1400w" sizes="(max-width: 980px) 90vw, 46vw" width="1000" height="750" alt="A small shop owner smiling while ringing up a customer at the counter" fetchpriority="high"></div>
+      <div class="ph small"><img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?auto=format&amp;fit=crop&amp;w=600&amp;q=70" width="600" height="450" alt="A business owner checking their social media page on a laptop and a phone" loading="lazy"></div>
+      <div class="sticker"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="5" width="30" height="20" rx="3" fill="var(--brick)"/><rect x="5" y="8" width="24" height="14" rx="1.5" fill="var(--paper)"/><rect x="7" y="10" width="20" height="3" fill="var(--blue)"/><rect x="7" y="15" width="9" height="5" fill="var(--brick)"/><path d="M0 27h34l-3 3H3z" fill="var(--ink)"/></svg><span>See your new site first<small>Free mockup, no obligation</small></span></div>
+    </div>
   </div>
-  <svg class="scene" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a downtown main street with the Capitol dome above the rooftops and a ShowMeMedia storefront displaying a website on a laptop and a social post on a phone">
+</header>
+
+<main>
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head"><h2>Your website and your social media, handled</h2><p>Two services, done properly. Pick one or let us run both so everything looks like one business.</p></div>
+    <div class="svc">
+      <article class="card">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&amp;fit=crop&amp;w=900&amp;q=70" srcset="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&amp;fit=crop&amp;w=900&amp;q=70 900w" sizes="(max-width: 700px) 92vw, 45vw" width="900" height="506" alt="A designer's desk with a website open on a large screen" loading="lazy"></div>
+        <div class="body">
+          <h3>Website development</h3>
+          <p>A fast, good-looking site that works on every phone and is built around how your customers find you and buy from you.</p>
+          <ul><li>Custom design that looks like your business, not a template</li><li>Online ordering, booking and payments, including Square</li><li>Google Business Profile setup so you show up in local searches</li><li>Hosting, updates and fixes when you need them</li></ul>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1759215524472-1b0686fdbd87?auto=format&amp;fit=crop&amp;w=900&amp;q=70" srcset="https://images.unsplash.com/photo-1759215524472-1b0686fdbd87?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1759215524472-1b0686fdbd87?auto=format&amp;fit=crop&amp;w=900&amp;q=70 900w" sizes="(max-width: 700px) 92vw, 45vw" width="900" height="506" alt="Hands holding a phone scrolling a social media feed" loading="lazy"></div>
+        <div class="body">
+          <h3>Social media management</h3>
+          <p>Regular posts that sound like you, so your pages stay active without you having to think about them every day.</p>
+          <ul><li>Content calendar and posting on Facebook, Instagram and TikTok</li><li>Short videos and Reels edited from your photos and clips</li><li>Comment and message replies</li><li>A plain-English results report every month</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band brick" id="how">
+  <div class="wrap">
+    <div class="how-top">
+      <div class="head"><h2>See it before you pay for it</h2><p>Most agencies ask for a deposit before you've seen anything. We sketch and design your homepage first, for free. Here's how it goes, start to finish.</p></div>
+      <div class="ph"><img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&amp;fit=crop&amp;w=900&amp;q=70" srcset="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&amp;fit=crop&amp;w=900&amp;q=70 900w" sizes="(max-width: 980px) 92vw, 45vw" width="900" height="562" alt="Hand-drawn sketches of website page layouts" loading="lazy"></div>
+    </div>
+    <ol class="steps">
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="19" cy="19" r="12" fill="none" stroke="#fff" stroke-width="4"/><path d="M28 28l10 10" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><h3>We take a look</h3><p>We check your current website, Google listing and social pages to see what's holding you back.</p></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="7" width="36" height="26" rx="3" fill="#fff"/><rect x="8" y="11" width="28" height="5" fill="var(--blue)"/><rect x="8" y="19" width="14" height="10" fill="var(--brick)"/><path d="M2 35h40l-3 4H5z" fill="#fff"/></svg><h3>We build your mockup</h3><p>You get a design of your new homepage, made for your business.</p><span class="free">Free, no obligation</span></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M12 4c2 0 4 6 4 8s-3 3-3 5 6 10 9 11 3-3 5-3 8 2 8 4-3 9-8 9C17 38 6 25 6 13c0-5 4-9 6-9z" fill="#fff"/></svg><h3>We talk it over</h3><p>A quick call to go over the mockup, what you need and a flat price.</p></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3c7 5 10 13 8 23l-8 6-8-6C12 16 15 8 22 3z" fill="#fff"/><circle cx="22" cy="17" r="4" fill="var(--brick)"/><path d="M14 26l-6 8 8-2M30 26l6 8-8-2M18 34l4 8 4-8" fill="#fff"/></svg><h3>We launch and keep it fresh</h3><p>We build it out, put it live and can keep your social media posting every week.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap local">
+    <div class="ph"><img src="https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&amp;fit=crop&amp;w=900&amp;q=70" srcset="https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&amp;fit=crop&amp;w=900&amp;q=70 900w" sizes="(max-width: 980px) 92vw, 45vw" width="900" height="675" alt="Two small business owners at work in their shop" loading="lazy"></div>
+    <div>
+      <h2>Built for the businesses on your street</h2>
+      <p>ShowMeMedia is based right here in Jefferson City. You work directly with Alex from your first mockup to launch day, so nothing gets lost in a hand-off, and you always know who to call.</p>
+      <div class="chips"><span>Restaurants and cafes</span><span>Salons and barbers</span><span>Contractors and trades</span><span>Auto shops</span><span>Retail shops</span><span>Churches and nonprofits</span><span>Farms and ag businesses</span><span>Gyms and studios</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Recent work</h2></div>
+    <div class="work">
+      <div class="ph shot"><img src="assets/pizza-haus-pie.webp" width="427" height="468" alt="A Pizza Haus thin crust pizza fresh out of the oven" loading="lazy"></div>
+      <div>
+        <span class="tag">Launched</span>
+        <h3>Pizza Haus</h3>
+        <p>A new website for a local four-store pizza chain: the full menu, online ordering for every location, party room booking, and where to find their house seasonings and sauces.</p>
+        <div class="towns"><span>Wardsville</span><span>St. Martins</span><span>Jefferson City</span><span>Westphalia</span></div>
+        <a class="visit" href="https://pizzahaus.org" target="_blank" rel="noopener">Visit pizzahaus.org &rarr;</a>
+      </div>
+    </div>
+    <div class="work">
+      <svg viewBox="0 0 520 320" role="img" aria-label="Sketch of a vertical Reel on a phone showing a large aquarium fish, next to a caption card, a posting calendar and hashtags">
+        <rect x="2" y="2" width="516" height="316" rx="14" fill="var(--bg)" stroke="var(--line)" stroke-width="3"/>
+        <rect x="24" y="60" width="140" height="92" rx="10" fill="var(--card)" stroke="var(--line)"/>
+        <rect x="38" y="76" width="96" height="8" rx="4" fill="var(--ink)" opacity=".8"/><rect x="38" y="94" width="112" height="6" rx="3" fill="var(--line)"/><rect x="38" y="108" width="90" height="6" rx="3" fill="var(--line)"/><rect x="38" y="124" width="60" height="16" rx="8" fill="var(--brick)"/>
+        <rect x="24" y="172" width="140" height="92" rx="10" fill="var(--card)" stroke="var(--line)"/>
+        <rect x="38" y="184" width="70" height="6" rx="3" fill="var(--ink)" opacity=".8"/>
+        <g fill="var(--line)"><rect x="38" y="200" width="14" height="14" rx="3"/><rect x="56" y="200" width="14" height="14" rx="3"/><rect x="92" y="200" width="14" height="14" rx="3"/><rect x="128" y="200" width="14" height="14" rx="3"/><rect x="38" y="220" width="14" height="14" rx="3"/><rect x="74" y="220" width="14" height="14" rx="3"/><rect x="110" y="220" width="14" height="14" rx="3"/><rect x="128" y="220" width="14" height="14" rx="3"/><rect x="56" y="240" width="14" height="14" rx="3"/><rect x="92" y="240" width="14" height="14" rx="3"/><rect x="110" y="240" width="14" height="14" rx="3"/></g>
+        <g fill="var(--brick)"><rect x="74" y="200" width="14" height="14" rx="3"/><rect x="110" y="200" width="14" height="14" rx="3"/><rect x="56" y="220" width="14" height="14" rx="3"/><rect x="92" y="220" width="14" height="14" rx="3"/><rect x="38" y="240" width="14" height="14" rx="3"/><rect x="74" y="240" width="14" height="14" rx="3"/><rect x="128" y="240" width="14" height="14" rx="3"/></g>
+        <rect x="186" y="18" width="148" height="284" rx="20" fill="#1f1b2e"/>
+        <rect x="194" y="30" width="132" height="260" rx="12" fill="#14435e"/>
+        <path d="M194 222 Q260 204 326 224 V278 a12 12 0 0 1 -12 12 H206 a12 12 0 0 1 -12 -12z" fill="#c9a46a" opacity=".6"/>
+        <path d="M214 284 q-8 -38 6 -68 M224 284 q10 -34 -2 -60" stroke="#3f8f5a" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M252 113 q12 -15 28 -1z" fill="#d79a26"/>
+        <ellipse cx="256" cy="132" rx="44" ry="19" fill="#e8b13a"/>
+        <path d="M298 132 l24 -17 v34z" fill="#d79a26"/>
+        <g stroke="#2b2b2b" stroke-width="4" opacity=".5"><line x1="246" y1="116" x2="244" y2="148"/><line x1="262" y1="114" x2="260" y2="150"/><line x1="278" y1="117" x2="276" y2="147"/></g>
+        <circle cx="226" cy="128" r="4" fill="#1f1b2e"/>
+        <path d="M213 137 q6 4 12 2" stroke="#1f1b2e" stroke-width="2" fill="none"/>
+        <g fill="#fff" opacity=".7"><circle cx="214" cy="104" r="4"/><circle cx="220" cy="88" r="3"/><circle cx="212" cy="74" r="2.5"/></g>
+        <rect x="204" y="40" width="34" height="8" rx="4" fill="#fff" opacity=".8"/>
+        <path d="M310 206c-4-3-7-5-7-8a3 3 0 0 1 7-1 3 3 0 0 1 7 1c0 3-3 5-7 8z" fill="#ff5b6b"/>
+        <path d="M304 222h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 4v-4a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z" fill="#fff"/>
+        <path d="M303 256l15-6-5 14-2-6z" fill="#fff"/>
+        <rect x="204" y="262" width="80" height="6" rx="3" fill="#fff" opacity=".85"/><rect x="204" y="274" width="56" height="6" rx="3" fill="#fff" opacity=".6"/>
+        <g font-family="Work Sans,system-ui,sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+          <rect x="352" y="84" width="144" height="30" rx="15" fill="var(--blue)"/><text x="424" y="104" fill="#fff">#monsterfish</text>
+          <rect x="352" y="126" width="144" height="30" rx="15" fill="var(--card)" stroke="var(--line)"/><text x="424" y="146" fill="var(--ink)">#peacockbass</text>
+          <rect x="352" y="168" width="144" height="30" rx="15" fill="var(--card)" stroke="var(--line)"/><text x="424" y="188" fill="var(--ink)">#aquarium</text>
+          <rect x="352" y="210" width="144" height="30" rx="15" fill="var(--card)" stroke="var(--line)"/><text x="424" y="230" fill="var(--ink)">#missouri</text>
+        </g>
+      </svg>
+      <div>
+        <span class="tag">Social media</span>
+        <h3>Mid-MO Monster Fish</h3>
+        <p>An Instagram channel we run for a 200-gallon predator fish tank. Raw phone clips become short vertical Reels, with captions, hashtags and a regular posting schedule.</p>
+        <div class="towns"><span>Reels editing</span><span>Captions and hashtags</span><span>Posting schedule</span></div>
+        <a class="visit" href="https://www.instagram.com/midmo_mostersfish/" target="_blank" rel="noopener">See @midmo_mostersfish on Instagram &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap"><div class="faq">
+    <div class="head"><h2>Questions we get</h2></div>
+    <details><summary>How much does a website cost?</summary><p>It depends on what you need, so you get a flat price up front, after you've seen your free mockup.</p></details>
+    <details><summary>Is the mockup really free?</summary><p>Yes. If you don't love it, you don't owe us anything.</p></details>
+    <details><summary>What if I don't have a website at all?</summary><p>No problem. We'll start from scratch using your photos, your logo and your Facebook page if you have them.</p></details>
+    <details><summary>Can you just run our Facebook and Instagram?</summary><p>Yes. Social media management works on its own or together with a website.</p></details>
+    <details><summary>Where do you work?</summary><p>We're based in Jefferson City and work with businesses across Mid-Missouri, in person or over the phone.</p></details>
+    <details><summary>What happens after I send the form?</summary><p>Your request goes straight to Alex. We look at your business online, start on your mockup, and reach out at the phone number or email you gave us to set up a quick call.</p></details>
+  </div></div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap grid">
+    <div class="side">
+      <h2>Get your free mockup</h2>
+      <p>Tell us a little about your business. We'll take a look and come back with a design and a few ideas.</p>
+      <ul class="ticks"><li>No cost, no obligation</li><li>Websites, social media, or both</li><li>Local to Mid-Missouri</li></ul>
+      <div class="reach">
+        <a href="tel:+15737988254"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2c1 0 2 3.5 2 4.5S7.5 8 7.5 9s3.5 6 7.5 7.5c1 .3 1.5-1.5 2.5-1.5S22 16 22 17s-1.5 5-5 5C9 22 2 15 2 7c0-3 3-5 5-5z"/></svg><span>(573) 798-8254<small>Rather talk now? Give us a call</small></span></a>
+        <a href="mailto:alex@show-me-media.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.3V17h16V7.3l-8 5.2z"/><path fill="currentColor" d="M4 7l8 5 8-5z" opacity=".5"/></svg><span>alex@show-me-media.com<small>Email works too</small></span></a>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><span>Jefferson City, Missouri<small>Serving Mid-Missouri</small></span></div>
+      </div>
+    </div>
+    <div>
+      <form id="mockup-form" novalidate>
+        <label for="f-name"><span>Your name <span class="req">*</span></span><input type="text" id="f-name" name="name" autocomplete="name" required maxlength="80"></label>
+        <label for="f-biz"><span>Business name <span class="req">*</span></span><input type="text" id="f-biz" name="business" autocomplete="organization" required maxlength="120"></label>
+        <label for="f-reach"><span>Phone or email <span class="req">*</span></span><input type="text" id="f-reach" name="reach" autocomplete="email" required maxlength="120"></label>
+        <label for="f-town">Town<input type="text" id="f-town" name="town" autocomplete="address-level2" maxlength="80"></label>
+        <fieldset><legend>What do you need?</legend>
+          <div class="pick">
+            <label class="chip"><input type="radio" name="need" value="A website" checked><span>Website</span></label>
+            <label class="chip"><input type="radio" name="need" value="Social media management"><span>Social media</span></label>
+            <label class="chip"><input type="radio" name="need" value="A website and social media"><span>Both</span></label>
+            <label class="chip"><input type="radio" name="need" value="Not sure yet"><span>Not sure</span></label>
+          </div>
+        </fieldset>
+        <label for="f-link">Current website or Facebook page<input type="text" id="f-link" name="link" inputmode="url" maxlength="300"></label>
+        <label for="f-msg">Anything else we should know?<textarea id="f-msg" name="message" maxlength="2000"></textarea></label>
+        <div class="trap" aria-hidden="true"><label for="f-site">Leave this empty<input type="text" id="f-site" name="company_site" tabindex="-1" autocomplete="off"></label></div>
+        <p class="err" id="f-err" role="alert"></p>
+        <button class="btn main" type="submit" id="f-send">Request my free mockup</button>
+        <p class="note">We only use your info to get back to you about your mockup.</p>
+      </form>
+
+      <div class="panel ok" id="sent" tabindex="-1" hidden>
+        <svg class="icon" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="var(--ok)"/><path d="M15 27l7 7 15-16" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 id="sent-title">Thanks! Your request is in.</h3>
+        <p id="sent-msg">We got it and sent it straight to Alex.</p>
+        <p><strong>What happens next</strong></p>
+        <ol><li>We look at your business online.</li><li>We start on your free homepage mockup.</li><li id="sent-reach">We reach out to set up a quick call.</li></ol>
+        <p class="note">Need us sooner? Call <a href="tel:+15737988254">(573) 798-8254</a>.</p>
+        <div class="row"><button class="btn ghost" type="button" id="again">Send another request</button></div>
+      </div>
+
+      <div class="panel fail" id="done" tabindex="-1" hidden>
+        <h3>That didn't go through</h3>
+        <p id="done-msg">Something went wrong on our end, so your request wasn't sent. Tap Send by email to send it from your email app, or call <a href="tel:+15737988254">(573) 798-8254</a>.</p>
+        <textarea id="done-text" readonly aria-label="Your request"></textarea>
+        <div class="row"><a class="btn main" id="send" href="mailto:alex@show-me-media.com">Send by email</a><button class="btn ghost" type="button" id="copy">Copy request</button><button class="btn ghost" type="button" id="edit">Try again</button></div>
+        <p class="note" id="copy-note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="signoff" aria-hidden="true">
+<svg class="scene" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" focusable="false">
     <defs>
       <pattern id="awn" width="28" height="30" patternUnits="userSpaceOnUse"><rect width="14" height="30" fill="var(--brick)"/><rect x="14" width="14" height="30" fill="#fff"/></pattern>
       <pattern id="awn2" width="28" height="30" patternUnits="userSpaceOnUse"><rect width="14" height="30" fill="var(--trim)"/><rect x="14" width="14" height="30" fill="#f5efe8"/></pattern>
@@ -215,191 +459,47 @@ footer p{font-size:14px;opacity:.85}
     <g fill="var(--trim)"><rect x="436" y="262" width="5" height="76"/><rect x="759" y="262" width="5" height="76"/></g>
     <circle cx="438.5" cy="258" r="9" fill="var(--win)" stroke="var(--trim)" stroke-width="2"/><circle cx="761.5" cy="258" r="9" fill="var(--win)" stroke="var(--trim)" stroke-width="2"/>
   </svg>
-</header>
-
-<main>
-<section class="band" id="services">
-  <div class="wrap">
-    <div class="head"><h2>Your website and your social media, handled</h2><p>Two services, done properly. Pick one or let us run both so everything looks like one business.</p></div>
-    <div class="svc">
-      <article class="card">
-        <svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="8" width="48" height="34" rx="4" fill="var(--brick)"/><rect x="8" y="12" width="40" height="26" rx="2" fill="var(--paper)"/><rect x="11" y="15" width="34" height="5" rx="1" fill="var(--blue)"/><rect x="11" y="23" width="18" height="11" rx="1" fill="var(--brick)"/><rect x="32" y="24" width="13" height="3" fill="#d8d2cc"/><rect x="32" y="30" width="9" height="3" fill="#d8d2cc"/><path d="M2 44h52l-4 5H6z" fill="var(--ink)"/></svg>
-        <h3>Website development</h3>
-        <p>A fast, good-looking site that works on every phone and is built around how your customers find you and buy from you.</p>
-        <ul><li>Custom design that looks like your business, not a template</li><li>Online ordering, booking and payments, including Square</li><li>Google Business Profile setup so you show up in local searches</li><li>Hosting, updates and fixes when you need them</li></ul>
-      </article>
-      <article class="card">
-        <svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="3" width="28" height="50" rx="6" fill="var(--ink)"/><rect x="17" y="8" width="22" height="38" rx="2" fill="var(--paper)"/><rect x="19" y="11" width="18" height="15" rx="1" fill="var(--blue)"/><path d="M28 40c-3-2-5-3.5-5-5.5a2.2 2.2 0 0 1 5-.8 2.2 2.2 0 0 1 5 .8c0 2-2 3.5-5 5.5z" fill="var(--brick)"/></svg>
-        <h3>Social media management</h3>
-        <p>Regular posts that sound like you, so your pages stay active without you having to think about them every day.</p>
-        <ul><li>Content calendar and posting on Facebook, Instagram and TikTok</li><li>Short videos and Reels edited from your photos and clips</li><li>Comment and message replies</li><li>A plain-English results report every month</li></ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="band brick" id="how">
-  <div class="wrap">
-    <div class="head"><h2>See it before you pay for it</h2><p>Here's how working with us goes, start to finish.</p></div>
-    <ol class="steps">
-      <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="19" cy="19" r="12" fill="none" stroke="#fff" stroke-width="4"/><path d="M28 28l10 10" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><h3>We take a look</h3><p>We check your current website, Google listing and social pages to see what's holding you back.</p></li>
-      <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="7" width="36" height="26" rx="3" fill="#fff"/><rect x="8" y="11" width="28" height="5" fill="var(--blue)"/><rect x="8" y="19" width="14" height="10" fill="var(--brick)"/><path d="M2 35h40l-3 4H5z" fill="#fff"/></svg><h3>We build your mockup</h3><p>You get a design of your new homepage, made for your business.</p><span class="free">Free, no obligation</span></li>
-      <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M12 4c2 0 4 6 4 8s-3 3-3 5 6 10 9 11 3-3 5-3 8 2 8 4-3 9-8 9C17 38 6 25 6 13c0-5 4-9 6-9z" fill="#fff"/></svg><h3>We talk it over</h3><p>A quick call to go over the mockup, what you need and a flat price.</p></li>
-      <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3c7 5 10 13 8 23l-8 6-8-6C12 16 15 8 22 3z" fill="#fff"/><circle cx="22" cy="17" r="4" fill="var(--brick)"/><path d="M14 26l-6 8 8-2M30 26l6 8-8-2M18 34l4 8 4-8" fill="#fff"/></svg><h3>We launch and keep it fresh</h3><p>We build it out, put it live and can keep your social media posting every week.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="head"><h2>Built for the businesses on your street</h2></div>
-    <div class="chips"><span>Restaurants and cafes</span><span>Salons and barbers</span><span>Contractors and trades</span><span>Auto shops</span><span>Retail shops</span><span>Churches and nonprofits</span><span>Farms and ag businesses</span><span>Gyms and studios</span></div>
-  </div>
-</section>
-
-<section class="band" id="work" style="padding-top:0">
-  <div class="wrap">
-    <div class="head"><h2>Recent work</h2></div>
-    <div class="work">
-      <svg viewBox="0 0 520 320" role="img" aria-label="Sketch of a pizza restaurant website with a menu, online ordering button and a map of four store locations">
-        <rect x="2" y="2" width="516" height="316" rx="14" fill="var(--bg)" stroke="var(--line)" stroke-width="3"/>
-        <rect x="2" y="2" width="516" height="34" rx="14" fill="var(--ink)"/><rect x="2" y="22" width="516" height="14" fill="var(--ink)"/>
-        <circle cx="24" cy="19" r="5" fill="#ff6b5b"/><circle cx="40" cy="19" r="5" fill="#ffc14d"/><circle cx="56" cy="19" r="5" fill="#45c46b"/>
-        <rect x="22" y="56" width="230" height="150" rx="10" fill="var(--brick)"/>
-        <circle cx="137" cy="131" r="56" fill="#f3c46b"/><circle cx="137" cy="131" r="46" fill="#e0533f"/>
-        <g fill="#f8e7c6"><circle cx="117" cy="114" r="8"/><circle cx="156" cy="118" r="7"/><circle cx="129" cy="150" r="8"/><circle cx="160" cy="148" r="6"/><circle cx="140" cy="128" r="5"/></g>
-        <rect x="272" y="60" width="180" height="16" rx="4" fill="var(--ink)"/><rect x="272" y="86" width="220" height="8" rx="4" fill="var(--line)"/><rect x="272" y="102" width="190" height="8" rx="4" fill="var(--line)"/>
-        <rect x="272" y="126" width="132" height="36" rx="18" fill="var(--blue)"/><text x="338" y="149" text-anchor="middle" font-family="Work Sans,system-ui,sans-serif" font-weight="600" font-size="15" fill="#fff">Order online</text>
-        <rect x="22" y="224" width="476" height="76" rx="10" fill="var(--card)"/>
-        <path d="M40 278 C120 240 200 290 280 252 S420 262 480 244" stroke="var(--line)" stroke-width="6" fill="none"/>
-        <g fill="var(--brick)"><path d="M86 262a10 10 0 1 1 20 0c0 8-10 16-10 16s-10-8-10-16z"/><path d="M196 256a10 10 0 1 1 20 0c0 8-10 16-10 16s-10-8-10-16z"/><path d="M312 266a10 10 0 1 1 20 0c0 8-10 16-10 16s-10-8-10-16z"/><path d="M420 252a10 10 0 1 1 20 0c0 8-10 16-10 16s-10-8-10-16z"/></g>
-      </svg>
-      <div>
-        <span class="tag">Launched</span>
-        <h3>Pizza Haus</h3>
-        <p>A new website for a local four-store pizza chain: the full menu, online ordering for every location, and where to find their house seasonings and sauces.</p>
-        <div class="towns"><span>Wardsville</span><span>St. Martins</span><span>Jefferson City</span><span>Westphalia</span></div>
-        <a class="visit" href="https://www.pizzahaus.org" target="_blank" rel="noopener">Visit pizzahaus.org &rarr;</a>
-      </div>
-    </div>
-    <div class="work">
-      <svg viewBox="0 0 520 320" role="img" aria-label="Sketch of a vertical Reel on a phone showing a large aquarium fish, next to a caption card, a posting calendar and hashtags">
-        <rect x="2" y="2" width="516" height="316" rx="14" fill="var(--bg)" stroke="var(--line)" stroke-width="3"/>
-        <rect x="24" y="60" width="140" height="92" rx="10" fill="var(--card)" stroke="var(--line)"/>
-        <rect x="38" y="76" width="96" height="8" rx="4" fill="var(--ink)" opacity=".8"/><rect x="38" y="94" width="112" height="6" rx="3" fill="var(--line)"/><rect x="38" y="108" width="90" height="6" rx="3" fill="var(--line)"/><rect x="38" y="124" width="60" height="16" rx="8" fill="var(--brick)"/>
-        <rect x="24" y="172" width="140" height="92" rx="10" fill="var(--card)" stroke="var(--line)"/>
-        <rect x="38" y="184" width="70" height="6" rx="3" fill="var(--ink)" opacity=".8"/>
-        <g fill="var(--line)"><rect x="38" y="200" width="14" height="14" rx="3"/><rect x="56" y="200" width="14" height="14" rx="3"/><rect x="92" y="200" width="14" height="14" rx="3"/><rect x="128" y="200" width="14" height="14" rx="3"/><rect x="38" y="220" width="14" height="14" rx="3"/><rect x="74" y="220" width="14" height="14" rx="3"/><rect x="110" y="220" width="14" height="14" rx="3"/><rect x="128" y="220" width="14" height="14" rx="3"/><rect x="56" y="240" width="14" height="14" rx="3"/><rect x="92" y="240" width="14" height="14" rx="3"/><rect x="110" y="240" width="14" height="14" rx="3"/></g>
-        <g fill="var(--brick)"><rect x="74" y="200" width="14" height="14" rx="3"/><rect x="110" y="200" width="14" height="14" rx="3"/><rect x="56" y="220" width="14" height="14" rx="3"/><rect x="92" y="220" width="14" height="14" rx="3"/><rect x="38" y="240" width="14" height="14" rx="3"/><rect x="74" y="240" width="14" height="14" rx="3"/><rect x="128" y="240" width="14" height="14" rx="3"/></g>
-        <rect x="186" y="18" width="148" height="284" rx="20" fill="#1f1b2e"/>
-        <rect x="194" y="30" width="132" height="260" rx="12" fill="#14435e"/>
-        <path d="M194 222 Q260 204 326 224 V278 a12 12 0 0 1 -12 12 H206 a12 12 0 0 1 -12 -12z" fill="#c9a46a" opacity=".6"/>
-        <path d="M214 284 q-8 -38 6 -68 M224 284 q10 -34 -2 -60" stroke="#3f8f5a" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <path d="M252 113 q12 -15 28 -1z" fill="#d79a26"/>
-        <ellipse cx="256" cy="132" rx="44" ry="19" fill="#e8b13a"/>
-        <path d="M298 132 l24 -17 v34z" fill="#d79a26"/>
-        <g stroke="#2b2b2b" stroke-width="4" opacity=".5"><line x1="246" y1="116" x2="244" y2="148"/><line x1="262" y1="114" x2="260" y2="150"/><line x1="278" y1="117" x2="276" y2="147"/></g>
-        <circle cx="226" cy="128" r="4" fill="#1f1b2e"/>
-        <path d="M213 137 q6 4 12 2" stroke="#1f1b2e" stroke-width="2" fill="none"/>
-        <g fill="#fff" opacity=".7"><circle cx="214" cy="104" r="4"/><circle cx="220" cy="88" r="3"/><circle cx="212" cy="74" r="2.5"/></g>
-        <rect x="204" y="40" width="34" height="8" rx="4" fill="#fff" opacity=".8"/>
-        <path d="M310 206c-4-3-7-5-7-8a3 3 0 0 1 7-1 3 3 0 0 1 7 1c0 3-3 5-7 8z" fill="#ff5b6b"/>
-        <path d="M304 222h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 4v-4a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z" fill="#fff"/>
-        <path d="M303 256l15-6-5 14-2-6z" fill="#fff"/>
-        <rect x="204" y="262" width="80" height="6" rx="3" fill="#fff" opacity=".85"/><rect x="204" y="274" width="56" height="6" rx="3" fill="#fff" opacity=".6"/>
-        <g font-family="Work Sans,system-ui,sans-serif" font-size="13" font-weight="600" text-anchor="middle">
-          <rect x="352" y="84" width="144" height="30" rx="15" fill="var(--blue)"/><text x="424" y="104" fill="#fff">#monsterfish</text>
-          <rect x="352" y="126" width="144" height="30" rx="15" fill="var(--card)" stroke="var(--line)"/><text x="424" y="146" fill="var(--ink)">#peacockbass</text>
-          <rect x="352" y="168" width="144" height="30" rx="15" fill="var(--card)" stroke="var(--line)"/><text x="424" y="188" fill="var(--ink)">#aquarium</text>
-          <rect x="352" y="210" width="144" height="30" rx="15" fill="var(--card)" stroke="var(--line)"/><text x="424" y="230" fill="var(--ink)">#missouri</text>
-        </g>
-      </svg>
-      <div>
-        <span class="tag">Social media</span>
-        <h3>Mid-MO Monster Fish</h3>
-        <p>An Instagram channel we run for a 200-gallon predator fish tank. Raw phone clips become short vertical Reels, with captions, hashtags and a regular posting schedule.</p>
-        <div class="towns"><span>Reels editing</span><span>Captions and hashtags</span><span>Posting schedule</span></div>
-        <a class="visit" href="https://www.instagram.com/midmo_mostersfish/" target="_blank" rel="noopener">See @midmo_mostersfish on Instagram &rarr;</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="faq" style="padding-top:0">
-  <div class="wrap"><div class="faq">
-    <div class="head"><h2>Questions we get</h2></div>
-    <details><summary>How much does a website cost?</summary><p>It depends on what you need, so you get a flat price up front, after you've seen your free mockup.</p></details>
-    <details><summary>Is the mockup really free?</summary><p>Yes. If you don't love it, you don't owe us anything.</p></details>
-    <details><summary>What if I don't have a website at all?</summary><p>No problem. We'll start from scratch using your photos, your logo and your Facebook page if you have them.</p></details>
-    <details><summary>Can you just run our Facebook and Instagram?</summary><p>Yes. Social media management works on its own or together with a website.</p></details>
-    <details><summary>Where do you work?</summary><p>We're based in Jefferson City and work with businesses across Mid-Missouri, in person or over the phone.</p></details>
-  </div>
 </div>
-</section>
-
-<section class="band contact" id="contact">
-  <div class="wrap grid">
-    <div class="side">
-      <h2>Get your free mockup</h2>
-      <p>Tell us a little about your business. We'll take a look and come back with a design and a few ideas.</p>
-      <ul><li>No cost, no obligation</li><li>Websites, social media, or both</li><li>Local to Mid-Missouri</li></ul>
-      <p id="direct" class="note" hidden></p>
-    </div>
-    <div>
-      <form id="mockup-form" novalidate>
-        <label for="f-name"><span>Your name <span class="req">*</span></span><input type="text" id="f-name" name="name" autocomplete="name" required></label>
-        <label for="f-biz"><span>Business name <span class="req">*</span></span><input type="text" id="f-biz" name="business" autocomplete="organization" required></label>
-        <label for="f-reach"><span>Phone or email <span class="req">*</span></span><input type="text" id="f-reach" name="reach" autocomplete="email" required></label>
-        <label for="f-town">Town<input type="text" id="f-town" name="town" autocomplete="address-level2"></label>
-        <fieldset><legend>What do you need?</legend>
-          <div class="pick">
-            <label class="chip"><input type="radio" name="need" value="A website" checked><span>Website</span></label>
-            <label class="chip"><input type="radio" name="need" value="Social media management"><span>Social media</span></label>
-            <label class="chip"><input type="radio" name="need" value="A website and social media"><span>Both</span></label>
-            <label class="chip"><input type="radio" name="need" value="Not sure yet"><span>Not sure</span></label>
-          </div>
-        </fieldset>
-        <label for="f-link">Current website or Facebook page<input type="text" id="f-link" name="link" inputmode="url"></label>
-        <label for="f-msg">Anything else we should know?<textarea id="f-msg" name="message"></textarea></label>
-        <p class="err" id="f-err" role="alert"></p>
-        <button class="btn main" type="submit">Request my free mockup</button>
-      </form>
-      <div class="done" id="done" aria-live="polite">
-        <h3>Almost done</h3>
-        <p id="done-msg"></p>
-        <textarea id="done-text" readonly aria-label="Your request"></textarea>
-        <div class="row"><a class="btn main" id="send" href="#" hidden>Send by email</a><button class="btn ghost" type="button" id="copy">Copy request</button><button class="btn ghost" type="button" id="edit">Edit</button></div>
-        <p class="note" id="copy-note"></p>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
-
 <footer>
   <div class="wrap">
-    <span class="logo">ShowMeMedia</span>
-    <p><a href="tel:+15737988254">(573) 798-8254</a> · <a href="mailto:alex@show-me-media.com">alex@show-me-media.com</a><br>Websites and social media for Mid-Missouri businesses · Jefferson City, Missouri · © 2026 ShowMeMedia</p>
+    <div class="cols">
+      <div>
+        <span class="logo">ShowMeMedia</span>
+        <p style="margin-top:12px">Websites and social media for Mid-Missouri businesses. Based in Jefferson City, Missouri.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul><li><a href="#services">Services</a></li><li><a href="#how">How it works</a></li><li><a href="#work">Recent work</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Free mockup</a></li></ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul><li><a href="tel:+15737988254">(573) 798-8254</a></li><li><a href="mailto:alex@show-me-media.com">alex@show-me-media.com</a></li><li>Jefferson City, MO</li></ul>
+      </div>
+    </div>
+    <p class="fine">© 2026 ShowMeMedia · Stock photos by Clay Banks, Austin Distel, Lee Campbell, Swello, Hal Gatewood and Blake Wisz on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
   </div>
 </footer>
+
+<div class="mbar" id="mbar"><a class="btn ghost" href="tel:+15737988254">Call</a><a class="btn main" href="#contact">Free mockup</a></div>
 
 <script>
 {
   const CONTACT = { email: "alex@show-me-media.com", phone: "(573) 798-8254" };
   const KEY = "smm-draft";
+  const loadedAt = Date.now();
   const form = document.getElementById("mockup-form");
+  const sent = document.getElementById("sent");
   const done = document.getElementById("done");
   const err = document.getElementById("f-err");
+  const btn = document.getElementById("f-send");
   const fields = ["name", "business", "reach", "town", "link", "message"];
-  const direct = document.getElementById("direct");
 
-  if (CONTACT.email || CONTACT.phone) {
-    const bits = [];
-    if (CONTACT.phone) bits.push("Call " + CONTACT.phone);
-    if (CONTACT.email) bits.push("email " + CONTACT.email);
-    direct.textContent = "Rather talk now? " + bits.join(", or ") + ".";
-    direct.hidden = false;
-  }
+  /* photos: if one can't load, keep the brand-colored box instead of a broken image */
+  document.querySelectorAll(".ph img").forEach(img => {
+    const mark = () => img.parentElement.classList.add("noimg");
+    if (img.complete && img.naturalWidth === 0) mark();
+    img.addEventListener("error", mark);
+  });
 
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
@@ -415,57 +515,79 @@ footer p{font-size:14px;opacity:.85}
   };
   form.addEventListener("input", () => { try { localStorage.setItem(KEY, JSON.stringify(collect())); } catch (e) {} });
 
-  form.addEventListener("submit", ev => {
+  const asText = d => [
+    "Free mockup request for ShowMeMedia", "",
+    "Name: " + d.name, "Business: " + d.business, "Contact: " + d.reach,
+    d.town ? "Town: " + d.town : null, "Looking for: " + d.need,
+    d.link ? "Current site or page: " + d.link : null,
+    d.message ? "Notes: " + d.message : null
+  ].filter(l => l !== null).join("\n");
+
+  const show = panel => {
+    form.hidden = true; sent.hidden = true; done.hidden = true;
+    panel.hidden = false;
+    panel.scrollIntoView({ block: "start", behavior: "smooth" });
+    panel.focus({ preventScroll: true });
+  };
+
+  form.addEventListener("submit", async ev => {
     ev.preventDefault();
     const d = collect();
     const missing = [];
-    if (!d.name) missing.push("your name");
-    if (!d.business) missing.push("your business name");
-    if (!d.reach) missing.push("a phone number or email");
+    if (d.name.length < 2) missing.push("your name");
+    if (d.business.length < 2) missing.push("your business name");
+    const digits = d.reach.replace(/\D/g, "").length;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.reach) && digits < 10) missing.push("a phone number with area code, or an email");
     if (missing.length) { err.textContent = "Please add " + missing.join(", ") + "."; return; }
     err.textContent = "";
-    const lines = [
-      "Free mockup request for ShowMeMedia",
-      "",
-      "Name: " + d.name,
-      "Business: " + d.business,
-      "Contact: " + d.reach,
-      d.town ? "Town: " + d.town : "",
-      "Looking for: " + d.need,
-      d.link ? "Current site or page: " + d.link : "",
-      d.message ? "Notes: " + d.message : ""
-    ].filter((l, i) => l !== "" || i === 1);
-    const text = lines.join("\n");
-    document.getElementById("done-text").value = text;
-    const send = document.getElementById("send");
-    const msg = document.getElementById("done-msg");
-    if (CONTACT.email) {
-      send.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent("Free mockup request: " + d.business) + "&body=" + encodeURIComponent(text);
-      send.hidden = false;
-      msg.textContent = "Tap Send by email to send this to " + CONTACT.email + ". If your email app doesn't open, copy it and send it to that address" + (CONTACT.phone ? ", or call " + CONTACT.phone : "") + ".";
-    } else if (CONTACT.phone) {
-      send.hidden = true;
-      msg.textContent = "Copy your request, or call " + CONTACT.phone + ".";
-    } else {
-      send.hidden = true;
-      msg.textContent = "Copy your request below so you have it ready to send.";
+    btn.disabled = true; btn.textContent = "Sending…";
+    let ok = false, message = "";
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 20000);
+      const res = await fetch("/api/quote", {
+        method: "POST", headers: { "Content-Type": "application/json" }, signal: ctrl.signal,
+        body: JSON.stringify({ ...d, company_site: form.elements.company_site.value, elapsed: Date.now() - loadedAt })
+      });
+      clearTimeout(timer);
+      const out = await res.json().catch(() => ({}));
+      ok = res.ok && out.ok === true;
+      message = out.error || "";
+    } catch (e) { ok = false; }
+    btn.disabled = false; btn.textContent = "Request my free mockup";
+
+    if (ok) {
+      const first = d.name.split(/\s+/)[0];
+      document.getElementById("sent-title").textContent = "Thanks, " + first + "! Your request is in.";
+      document.getElementById("sent-msg").textContent = "We got your request for " + d.business + " and sent it straight to Alex.";
+      document.getElementById("sent-reach").textContent = "We reach out at " + d.reach + " to set up a quick call.";
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      form.reset();
+      show(sent);
+      return;
     }
-    form.style.display = "none";
-    done.classList.add("show");
-    done.scrollIntoView({ block: "nearest" });
+    if (message && message !== "Sorry, that didn't go through.") { err.textContent = message; return; }
+    const text = asText(d);
+    document.getElementById("done-text").value = text;
+    document.getElementById("send").href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent("Free mockup request: " + d.business) + "&body=" + encodeURIComponent(text);
+    show(done);
   });
 
   document.getElementById("copy").addEventListener("click", async () => {
     const t = document.getElementById("done-text");
     const note = document.getElementById("copy-note");
-    try { await navigator.clipboard.writeText(t.value); note.textContent = "Copied."; }
-    catch (e) { t.focus(); t.select(); note.textContent = "Text selected. Copy it with your keyboard or long-press."; }
+    try { await navigator.clipboard.writeText(t.value); note.textContent = "Copied. Paste it into an email to " + CONTACT.email + "."; }
+    catch (e) { t.focus(); t.select(); note.textContent = "Text selected. Copy it, then paste it into an email to " + CONTACT.email + "."; }
   });
-  document.getElementById("edit").addEventListener("click", () => {
-    done.classList.remove("show");
-    form.style.display = "";
-    document.getElementById("copy-note").textContent = "";
-  });
+  document.getElementById("edit").addEventListener("click", () => { done.hidden = true; form.hidden = false; document.getElementById("copy-note").textContent = ""; });
+  document.getElementById("again").addEventListener("click", () => { sent.hidden = true; form.hidden = false; form.elements.name.focus(); });
+
+  /* phone action bar: hide it while the form is on screen */
+  const bar = document.getElementById("mbar");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => bar.classList.toggle("hide", e.isIntersecting)), { threshold: 0.15 });
+    io.observe(document.getElementById("contact"));
+  }
 }
 </script>
 </body>

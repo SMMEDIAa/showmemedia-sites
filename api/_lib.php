@@ -1,0 +1,105 @@
+<?php
+/* ShowMeMedia website: shared server helpers.
+   Files whose names start with "_" can't be opened from the web (see .htaccess). */
+declare(strict_types=1);
+date_default_timezone_set('America/Chicago');
+
+/* ---------- Settings (can be overridden in the private config.php) ---------- */
+const SMM_DEFAULTS = [
+  // Every website quote request is emailed to each address here
+  'notify_emails' => ['alex@show-me-media.com', 'alex.cyberstacker@gmail.com'],
+  'from_email'    => 'no-reply@show-me-media.com',
+];
+
+/* ---------- Private folder + config ---------- */
+function smm_private_dir(): string {
+  static $dir = null;
+  if ($dir !== null) return $dir;
+  $root = rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
+  if ($root === '') $root = dirname(__DIR__);
+  foreach ([dirname($root) . '/private', $root . '/_private'] as $c) {
+    if ((is_dir($c) || @mkdir($c, 0750, true)) && is_writable($c)) { $dir = $c; break; }
+  }
+  if ($dir === null) throw new RuntimeException('No writable private folder');
+  if (str_starts_with($dir, $root . '/') && !is_file($dir . '/.htaccess')) @file_put_contents($dir . '/.htaccess', "Require all denied\n");
+  return $dir;
+}
+
+function smm_config(): array {
+  static $cfg = null;
+  if ($cfg !== null) return $cfg;
+  $user = [];
+  try {
+    $file = smm_private_dir() . '/smm-config.php';
+    if (is_file($file)) { $u = include $file; if (is_array($u)) $user = $u; }
+    else {
+      @file_put_contents($file, "<?php\n/* ShowMeMedia website settings. This file is outside the public website folder.\n"
+        . "   notify_emails: every quote request from the website is emailed to each address. */\nreturn [\n"
+        . "  'notify_emails' => " . var_export(SMM_DEFAULTS['notify_emails'], true) . ",\n];\n");
+      @chmod($file, 0640);
+    }
+  } catch (Throwable $e) { /* fall back to defaults */ }
+  $cfg = array_merge(SMM_DEFAULTS, $user);
+  return $cfg;
+}
+
+/* ---------- HTTP helpers ---------- */
+function smm_json($data, int $code = 200): never {
+  http_response_code($code);
+  header('Content-Type: application/json; charset=utf-8');
+  header('Cache-Control: no-store');
+  echo json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+  exit;
+}
+function smm_body_json(): array {
+  $raw = file_get_contents('php://input', false, null, 0, 100000);
+  $d = json_decode((string)$raw, true);
+  return is_array($d) ? $d : [];
+}
+function smm_clean($s, int $max): string {
+  $s = trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', (string)$s) ?? '');
+  return mb_substr($s, 0, $max);
+}
+function smm_one_line($s, int $max): string { return smm_clean(str_replace(["\r", "\n"], ' ', (string)$s), $max); }
+function smm_ip(): string { return (string)($_SERVER['REMOTE_ADDR'] ?? '0'); }
+
+/* Simple per-IP limit: max $max hits per $window seconds for a given action */
+function smm_rate_ok(string $action, int $max, int $window): bool {
+  $file = smm_private_dir() . '/ratelimit.json';
+  $now = time(); $key = $action . ':' . hash('sha256', smm_ip());
+  $fh = fopen($file, 'c+');
+  if (!$fh) return true;
+  try {
+    flock($fh, LOCK_EX);
+    $d = json_decode(stream_get_contents($fh) ?: '[]', true);
+    if (!is_array($d)) $d = [];
+    foreach ($d as $k => $times) { $d[$k] = array_values(array_filter((array)$times, fn($t) => $t > $now - 86400)); if (!$d[$k]) unset($d[$k]); }
+    $recent = array_filter($d[$key] ?? [], fn($t) => $t > $now - $window);
+    $ok = count($recent) < $max;
+    if ($ok) $d[$key][] = $now;
+    ftruncate($fh, 0); rewind($fh); fwrite($fh, json_encode($d));
+    return $ok;
+  } finally { flock($fh, LOCK_UN); fclose($fh); }
+}
+
+/* Keep a copy of every request on the server, so a lead is never lost even if an email is */
+function smm_log_lead(array $lead): bool {
+  try {
+    $line = json_encode($lead + ['received' => date('c')], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n";
+    return @file_put_contents(smm_private_dir() . '/leads.jsonl', $line, FILE_APPEND | LOCK_EX) !== false;
+  } catch (Throwable $e) { return false; }
+}
+
+function smm_mail(string $to, string $subject, string $text, ?string $replyTo = null): bool {
+  $from = (string)smm_config()['from_email'];
+  $headers = ['From: ShowMeMedia Website <' . $from . '>', 'MIME-Version: 1.0',
+              'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64'];
+  if ($replyTo && filter_var($replyTo, FILTER_VALIDATE_EMAIL)) $headers[] = 'Reply-To: ' . $replyTo;
+  $subj = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+  $body = chunk_split(base64_encode($text));
+  if (function_exists('smm_test_mail')) return smm_test_mail($to, $subject, $text, $replyTo);  // local tests only
+  $h = implode("\r\n", $headers);
+  $ok = @mail($to, $subj, $body, $h, '-f' . $from);
+  if (!$ok) $ok = @mail($to, $subj, $body, $h);
+  return $ok;
+}

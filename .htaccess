@@ -1,0 +1,24 @@
+# ShowMeMedia website (Hostinger)
+Options -Indexes
+DirectoryIndex index.html index.php
+
+RewriteEngine On
+# www.show-me-media.com -> show-me-media.com
+RewriteCond %{HTTP_HOST} ^www\.show-me-media\.com$ [NC]
+RewriteRule ^ https://show-me-media.com%{REQUEST_URI} [R=301,L,NE]
+
+# Files and folders starting with "_" are private (server code, data)
+RewriteRule (^|/)_ - [F,L]
+# Pretty API addresses: /api/quote -> api/quote.php
+RewriteRule ^api/([a-z-]+)/?$ api/$1.php [L,QSA]
+
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
