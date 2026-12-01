@@ -186,7 +186,8 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:500;font-size:15px;margi
 .addon{margin-top:18px;color:var(--muted);max-width:880px}.addon strong{color:var(--ink)}
 /* founder */
 .person{display:flex;gap:14px;align-items:center;margin-top:26px}
-.person img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:3px solid var(--bg);box-shadow:var(--shadow);flex:none}
+.person img,.person .mono{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:3px solid var(--bg);box-shadow:var(--shadow);flex:none}
+.person .mono{display:grid;place-items:center;background:var(--brick);color:#fff;font:400 32px/1 "Alfa Slab One",Rockwell,Georgia,serif}
 .person span{font-size:15px;color:var(--muted);line-height:1.45}.person strong{display:block;font-size:18px;color:var(--ink)}
 .person a{color:var(--brick);font-weight:600;text-decoration:none}
 /* sign-off street + footer */
@@ -296,7 +297,7 @@ footer .fine{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,
       <h2>Built for the businesses on your street</h2>
       <p>ShowMeMedia is based right here in Jefferson City. You work directly with Alex from your first mockup to launch day, so nothing gets lost in a hand-off, and you always know who to call.</p>
       <div class="chips"><span>Restaurants and cafes</span><span>Salons and barbers</span><span>Contractors and trades</span><span>Auto shops</span><span>Retail shops</span><span>Churches and nonprofits</span><span>Farms and ag businesses</span><span>Gyms and studios</span></div>
-      <div class="person"><img src="assets/alex.webp" width="495" height="619" alt="Alex, founder of ShowMeMedia" loading="lazy"><span><strong>Alex</strong>Founder, ShowMeMedia<br><a href="tel:+15737988254">(573) 798-8254</a></span></div>
+      <div class="person"><span class="mono" aria-hidden="true">A</span><span><strong>Alex</strong>Founder, ShowMeMedia<br><a href="tel:+15737988254">(573) 798-8254</a></span></div>
     </div>
   </div>
 </section>
