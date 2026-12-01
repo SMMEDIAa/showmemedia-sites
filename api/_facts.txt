@@ -59,9 +59,9 @@ Our menuWhat's cookin'
  Pepperoni, mushroom, onion, bacon, cheddar & mozzarella
  Toledo Classic$19.49
  Pepperoni, sausage, mushroom, onion, jalapeño, bacon, mozzarella
- Smokin' Somoan NEW$19.49
+ Smokin' Samoan NEW$19.49
  Canadian bacon, onion, jalapeño, pineapple, mozzarella, mango habanero drizzle
- Bacon Double Cheeseburger$19.49
+ Bacon Double Cheese Burger$19.49
  Ground beef, onion, bacon, more ground beef, cheddar & mozzarella
  Chicken Bacon Ranch$19.49
  Alfredo sauce, grilled chicken, onion, bacon, mozzarella, ranch drizzle
@@ -70,7 +70,7 @@ Our menuWhat's cookin'
  Buffalo Blou$19.49
  Buffalo sauce, grilled chicken, onion, blue cheese, cheddar & mozzarella
  Hot Chick NEW$19.49
- Buffalo sauce, grilled chicken, cheddar & mozzarella, ranch drizzle (or make it extra hot)
+ Buffalo sauce, grilled chicken, onion, cheddar & mozzarella, ranch drizzle (or make it extra hot)
  Grilled Chicken Club$19.49
  Alfredo sauce, grilled chicken, onion, green pepper, bacon, mushroom, mozzarella (Small, Medium or Large only)Haus PastasAll pastas served with toasted garlicstix. Add veggies for $1.75 each, or a side salad for $3.49.
  Fettuccine Alfredo
@@ -84,7 +84,7 @@ Our menuWhat's cookin'
  Oven Baked HoagiesYour choice $9.99. All hoagies served with potato chips and a pickle spear.
  Meatball$9.99
  Meatballs, pasta sauce, mozzarella
- Ham & Cheese$9.99
+ Ham and Cheese$9.99
  Canadian bacon, cheddar & mozzarella
  American$9.99
  Canadian bacon, pepperoni, onion, mushroom, creamy alfredo sauce, mozzarella
@@ -141,7 +141,7 @@ Our menuWhat's cookin'
  Substitutions may be extra. Gluten-free pizzas are not made in a gluten-free environment, but we do our best to limit contamination.
 
 BUILD YOUR OWN PIZZA: base sauces go under the cheese: Red Sauce, Alfredo, BBQ Sauce, Hot Sauce (anything but Red Sauce counts as a topping). Drizzles go on top: Ranch, Mango Habanero, Hot Honey, Inferno. Toppings can go on the whole pizza or one half (half toppings are half price). Bake: regular or well done (extra crispy).
-SPECIALTY PIZZA RECIPES: Supreme: Red Sauce + Ground Beef, Pepperoni, Mushroom, Onion, Green Pepper, Italian Sausage; The Meat: Red Sauce + Ground Beef, Pepperoni, Canadian Bacon, Italian Sausage, Bacon; Veggie: Red Sauce + Mushroom, Onion, Green Pepper, Black Olives, Banana Pepper, Cheddar; Leroy's Special: Red Sauce + Pepperoni, Mushroom, Onion, Bacon, Cheddar; Toledo Classic: Red Sauce + Pepperoni, Italian Sausage, Mushroom, Onion, Jalapeño, Bacon; Smokin' Somoan: Red Sauce + Canadian Bacon, Onion, Jalapeño, Pineapple, Mango Habanero; Bacon Double Cheeseburger: Red Sauce + Ground Beef, Onion, Bacon, Cheddar; Chicken Bacon Ranch: Alfredo + Grilled Chicken, Onion, Bacon, Ranch; BBQ Chicken: BBQ Sauce + Grilled Chicken, Onion, Bacon, Cheddar; Buffalo Blou: Hot Sauce + Grilled Chicken, Onion, Cheddar; Hot Chick: Hot Sauce + Grilled Chicken, Cheddar, Ranch
+SPECIALTY PIZZA RECIPES: Supreme: Red Sauce + Ground Beef, Pepperoni, Mushroom, Onion, Green Pepper, Italian Sausage; The Meat: Red Sauce + Ground Beef, Pepperoni, Canadian Bacon, Italian Sausage, Bacon; Veggie: Red Sauce + Mushroom, Onion, Green Pepper, Black Olives, Banana Pepper, Cheddar; Leroy's Special: Red Sauce + Pepperoni, Mushroom, Onion, Bacon, Cheddar; Toledo Classic: Red Sauce + Pepperoni, Italian Sausage, Mushroom, Onion, Jalapeño, Bacon; Smokin' Samoan: Red Sauce + Canadian Bacon, Onion, Jalapeño, Pineapple, Mango Habanero; Bacon Double Cheese Burger: Red Sauce + Ground Beef, Onion, Bacon, Cheddar; Chicken Bacon Ranch: Alfredo + Grilled Chicken, Onion, Bacon, Ranch; BBQ Chicken: BBQ Sauce + Grilled Chicken, Onion, Bacon, Cheddar; Buffalo Blou: Hot Sauce + Grilled Chicken, Onion, Cheddar; Hot Chick: Hot Sauce + Grilled Chicken, Onion, Cheddar, Ranch
 DIPPING SAUCES: Ranch, Blue Cheese, Marinara, BBQ, Hot, Mild, Inferno, Tangy Garlic, Garlic Parmesan, Hot Honey, Sweet Mustard, Mango Habanero. SALAD DRESSINGS: House (Sweet Red Wine Vinaigrette), Ranch, French, Blue Cheese, Caesar.
 
 CATERING (call any store to book; prices per pan; a half pan serves about 8–12, a full pan about 18–24):

@@ -55,7 +55,8 @@ function sq_locations(): array {
     }
     return $out;
   });
-  return array_merge($found, array_filter($override));
+  $override = array_filter(array_map(fn($v) => trim((string)$v), $override));
+  return array_merge($found, $override);
 }
 function sq_location_for(string $store): ?string {
   if (!sq_enabled() || !in_array($store, (array)ph_config()['online_stores'], true)) return null;

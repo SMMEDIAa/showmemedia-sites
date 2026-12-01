@@ -950,12 +950,12 @@ const SPECIALTY_RECIPES = {
   "Veggie":                    { base:"Red Sauce", tops:["Mushroom","Onion","Green Pepper","Black Olives","Banana Pepper","Cheddar"] },
   "Leroy's Special":           { base:"Red Sauce", tops:["Pepperoni","Mushroom","Onion","Bacon","Cheddar"] },
   "Toledo Classic":            { base:"Red Sauce", tops:["Pepperoni","Italian Sausage","Mushroom","Onion","Jalapeño","Bacon"] },
-  "Smokin' Somoan":            { base:"Red Sauce", tops:["Canadian Bacon","Onion","Jalapeño","Pineapple","Mango Habanero"] },
-  "Bacon Double Cheeseburger": { base:"Red Sauce", tops:["Ground Beef","Onion","Bacon","Cheddar"], extra:["Ground Beef"] },
+  "Smokin' Samoan":            { base:"Red Sauce", tops:["Canadian Bacon","Onion","Jalapeño","Pineapple","Mango Habanero"] },
+  "Bacon Double Cheese Burger": { base:"Red Sauce", tops:["Ground Beef","Onion","Bacon","Cheddar"], extra:["Ground Beef"] },
   "Chicken Bacon Ranch":       { base:"Alfredo",   tops:["Grilled Chicken","Onion","Bacon","Ranch"] },
   "BBQ Chicken":               { base:"BBQ Sauce", tops:["Grilled Chicken","Onion","Bacon","Cheddar"] },
   "Buffalo Blou":              { base:"Hot Sauce", tops:["Grilled Chicken","Onion","Cheddar"] },
-  "Hot Chick":                 { base:"Hot Sauce", tops:["Grilled Chicken","Cheddar","Ranch"] },
+  "Hot Chick":                 { base:"Hot Sauce", tops:["Grilled Chicken","Onion","Cheddar","Ranch"] },
 };
 const SPECIALTY_NAMES = Object.keys(SPECIALTY_RECIPES);
 /* a specialty half costs half the difference between the specialty and cheese price (both halves = the specialty price) */
@@ -1046,7 +1046,7 @@ const SPEC = (n,d,isNew,more=[]) => ({n, d, cat:"specialty", tags:isNew?["NEW"]:
 const MORE_CATS = [["specials","Specials"],["starters","Starters"],["wings","Wings"],["salads","Salads"],["specialty","Specialty Pizzas"],["pastas","Pastas"],["hoagies","Hoagies & Wraps"],["dessert","Dessert"],["extras","Extras"],["drinks","Drinks"],["merch","Merch"]];
 /* ---------- Specials ---------- */
 const ONE_TOP = [...MEATS, ...VEGGIES].map(t=>[t]);          /* single-topping choices */
-const HOAGIE_NAMES = ["Meatball","Ham & Cheese","American","Veggie","Steak","Italian","Supreme","BBQ Chicken","Buffalo Chicken","Chicken Bacon Ranch"];
+const HOAGIE_NAMES = ["Meatball","Ham and Cheese","American","Veggie","Steak","Italian","Supreme","BBQ Chicken","Buffalo Chicken","Chicken Bacon Ranch"];
 const SPECIALS = [
   { n:"Weekday Lunch: 9\" 2-Topping Pizza + Soda", d:"X-Small 9\" pizza with two toppings and a 24 oz soda. Mon–Fri, 11 AM–2 PM.", p:9.99, cat:"specials", lunch:true,
     fixedSize:0,
@@ -1088,12 +1088,12 @@ const MORE = [
   SPEC("Veggie","Mushroom, onion, green pepper, black olive, banana pepper, cheddar & mozzarella"),
   SPEC("Leroy's Special","Pepperoni, mushroom, onion, bacon, cheddar & mozzarella"),
   SPEC("Toledo Classic","Pepperoni, sausage, mushroom, onion, jalapeño, bacon, mozzarella"),
-  SPEC("Smokin' Somoan","Canadian bacon, onion, jalapeño, pineapple, mozzarella, mango habanero drizzle",true),
-  SPEC("Bacon Double Cheeseburger","Ground beef, onion, bacon, more ground beef, cheddar & mozzarella"),
+  SPEC("Smokin' Samoan","Canadian bacon, onion, jalapeño, pineapple, mozzarella, mango habanero drizzle",true),
+  SPEC("Bacon Double Cheese Burger","Ground beef, onion, bacon, more ground beef, cheddar & mozzarella"),
   SPEC("Chicken Bacon Ranch","Alfredo sauce, grilled chicken, onion, bacon, mozzarella, ranch drizzle"),
   SPEC("BBQ Chicken","BBQ sauce, grilled chicken, onion, bacon, cheddar & mozzarella"),
   SPEC("Buffalo Blou","Buffalo sauce, grilled chicken, onion, blue cheese, cheddar & mozzarella"),
-  SPEC("Hot Chick","Buffalo sauce, grilled chicken, cheddar & mozzarella, ranch drizzle (or make it extra hot)",true,
+  SPEC("Hot Chick","Buffalo sauce, grilled chicken, onion, cheddar & mozzarella, ranch drizzle (or make it extra hot)",true,
     [{t:"one", n:"Heat", skip0:true, o:[["Regular (ranch drizzle)"],["🌶 Extra hot: Inferno drizzle instead of ranch"]]}]),
   {n:"Grilled Chicken Club", d:"Alfredo sauce, grilled chicken, onion, green pepper, bacon, mushroom, mozzarella", cat:"specialty", sizeMap:[1,2,3], g:[
     {t:"one", n:"Size", set:true, o:[['Small 12"',15.49],['Medium 14"',19.49],['Large 16"',23.49]], def:1},
@@ -1104,7 +1104,7 @@ const MORE = [
   {n:"Baked Manicotti", d:"Served with toasted garlicstix", p:11.99, cat:"pastas", g:[{t:"one", n:"Sauce amount", o:[["Regular"],["Extra sauce"]]}, {t:"one", n:"Bake", o:[["Regular"],["Extra crispy cheese on top"]]}, PASTA_VEGGIES, SIDE_SALAD]},
   {n:"Baked Cannelloni", d:"Served with toasted garlicstix", p:11.99, cat:"pastas", g:[{t:"one", n:"Sauce amount", o:[["Regular"],["Extra sauce"]]}, {t:"one", n:"Bake", o:[["Regular"],["Extra crispy cheese on top"]]}, PASTA_VEGGIES, SIDE_SALAD]},
   HOAGIE(["Meatball Hoagie","Meatballs, pasta sauce, mozzarella"]),
-  HOAGIE(["Ham & Cheese Hoagie","Canadian bacon, cheddar & mozzarella"]),
+  HOAGIE(["Ham and Cheese Hoagie","Canadian bacon, cheddar & mozzarella"]),
   HOAGIE(["American Hoagie","Canadian bacon, pepperoni, onion, mushroom, creamy alfredo sauce, mozzarella"]),
   HOAGIE(["Veggie Hoagie","Mushroom, onion, green pepper, black olive, banana pepper, pasta sauce, cheddar & mozzarella"]),
   HOAGIE(["Steak Hoagie","Philly steak, mushroom, onion, green pepper, BBQ sauce, mozzarella"]),
@@ -1329,12 +1329,12 @@ const MENU = [
     {n:"Veggie", d:"Mushroom, onion, green pepper, black olive, banana pepper, cheddar & mozzarella"},
     {n:"Leroy's Special", d:"Pepperoni, mushroom, onion, bacon, cheddar & mozzarella"},
     {n:"Toledo Classic", d:"Pepperoni, sausage, mushroom, onion, jalapeño, bacon, mozzarella"},
-    {n:"Smokin' Somoan", isNew:true, d:"Canadian bacon, onion, jalapeño, pineapple, mozzarella, mango habanero drizzle"},
-    {n:"Bacon Double Cheeseburger", d:"Ground beef, onion, bacon, more ground beef, cheddar & mozzarella"},
+    {n:"Smokin' Samoan", isNew:true, d:"Canadian bacon, onion, jalapeño, pineapple, mozzarella, mango habanero drizzle"},
+    {n:"Bacon Double Cheese Burger", d:"Ground beef, onion, bacon, more ground beef, cheddar & mozzarella"},
     {n:"Chicken Bacon Ranch", d:"Alfredo sauce, grilled chicken, onion, bacon, mozzarella, ranch drizzle"},
     {n:"BBQ Chicken", d:"BBQ sauce, grilled chicken, onion, bacon, cheddar & mozzarella"},
     {n:"Buffalo Blou", d:"Buffalo sauce, grilled chicken, onion, blue cheese, cheddar & mozzarella"},
-    {n:"Hot Chick", isNew:true, d:"Buffalo sauce, grilled chicken, cheddar & mozzarella, ranch drizzle (or make it extra hot)"},
+    {n:"Hot Chick", isNew:true, d:"Buffalo sauce, grilled chicken, onion, cheddar & mozzarella, ranch drizzle (or make it extra hot)"},
     {n:"Grilled Chicken Club", d:"Alfredo sauce, grilled chicken, onion, green pepper, bacon, mushroom, mozzarella (Small, Medium or Large only)", only:["s","m","l"]},
   ]},
   { id:"pastas", name:"Haus Pastas", note:"All pastas served with toasted garlicstix. Add veggies for $1.75 each, or a side salad for $3.49.", items:[
@@ -1346,7 +1346,7 @@ const MENU = [
   ]},
   { id:"hoagies", name:"Oven Baked Hoagies", note:"Your choice $9.99. All hoagies served with potato chips and a pickle spear.", items:[
     {n:"Meatball", d:"Meatballs, pasta sauce, mozzarella", p:9.99},
-    {n:"Ham & Cheese", d:"Canadian bacon, cheddar & mozzarella", p:9.99},
+    {n:"Ham and Cheese", d:"Canadian bacon, cheddar & mozzarella", p:9.99},
     {n:"American", d:"Canadian bacon, pepperoni, onion, mushroom, creamy alfredo sauce, mozzarella", p:9.99},
     {n:"Veggie", d:"Mushroom, onion, green pepper, black olive, banana pepper, pasta sauce, cheddar & mozzarella", p:9.99},
     {n:"Steak", d:"Philly steak, mushroom, onion, green pepper, BBQ sauce, mozzarella", p:9.99},
