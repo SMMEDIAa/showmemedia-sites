@@ -12,10 +12,6 @@ const PH_DEFAULTS = [
   'anthropic_api_key' => '',                             // "Ask us" helper stays hidden until this is set
   'anthropic_model'   => 'claude-haiku-5-5',
   'instagram_tokens'  => [],                             // "latest post" pop-up (optional)
-  'square_access_token' => '',                           // website checkout stays off until this is set
-  'square_environment'  => 'production',
-  'online_stores'       => ['wardsville', 'stmartins', 'jeffcity'],  // stores that take website orders
-  'square_locations'    => ['stmartins' => '', 'wardsville' => '', 'jeffcity' => '', 'westphalia' => ''],  // Square location ID per store (found by address if left blank)
 ];
 
 function ph_config_template(array $v): string {
@@ -31,19 +27,6 @@ function ph_config_template(array $v): string {
     . "return [\n"
     . "  // Where party room bookings are emailed\n  'notify_email' => " . $x('notify_email') . ",\n\n"
     . "  // Where job applications are emailed\n  'jobs_email' => " . $x('jobs_email') . ",\n\n"
-    . "  // ONLINE ORDERING (Square)\n"
-    . "  // 1) Production Access Token: Square Developer Dashboard > your app > Credentials > Production\n"
-    . "  'square_access_token' => " . $x('square_access_token') . ",\n\n"
-    . "  // 2) Location ID for each store: Square Developer Dashboard > your app > Locations (they usually start with L).\n"
-    . "  //    Leave one blank and the website finds it by the store's address.\n"
-    . "  'square_locations' => [\n"
-    . "    'stmartins'  => " . $ex(($v['square_locations'] ?? [])['stmartins'] ?? '') . ",   // St. Martins\n"
-    . "    'wardsville' => " . $ex(($v['square_locations'] ?? [])['wardsville'] ?? '') . ",   // Wardsville\n"
-    . "    'jeffcity'   => " . $ex(($v['square_locations'] ?? [])['jeffcity'] ?? '') . ",   // Jefferson City (E McCarty)\n"
-    . "    'westphalia' => " . $ex(($v['square_locations'] ?? [])['westphalia'] ?? '') . ",   // Westphalia (also add 'westphalia' to online_stores below)\n"
-    . "  ],\n\n"
-    . "  // Stores that take website orders (wardsville, stmartins, westphalia, jeffcity)\n"
-    . "  'online_stores' => " . $x('online_stores') . ",\n\n"
     . "  // \"Ask us\" chat helper: paste an Anthropic API key here to turn it on (leave '' to keep it hidden)\n"
     . "  'anthropic_api_key' => " . $x('anthropic_api_key') . ",\n\n"
     . "  // Instagram \"latest post\" pop-up (optional): one long-lived Instagram token per account, like ['token1', 'token2']\n"
@@ -95,7 +78,8 @@ function ph_config(): array {
       $u = include $file; if (is_array($u)) $user = $u;
     }
     /* create the settings file, or add new settings to an older one (keeping what's already filled in) */
-    if (!is_file($file) || !array_key_exists('square_access_token', $user) || !array_key_exists('square_locations', $user)) { @file_put_contents($file, ph_config_template($user)); @chmod($file, 0640); }
+    $old = array_intersect(array_keys($user), ['square_access_token', 'square_environment', 'square_locations', 'online_stores']);   // website checkout was removed
+    if (!is_file($file) || $old) { @file_put_contents($file, ph_config_template($user)); @chmod($file, 0640); }
   } catch (Throwable $e) { /* fall back to defaults */ }
   $cfg = array_merge(PH_DEFAULTS, $user);
   return $cfg;

@@ -1,4 +1,4 @@
-ORDERING: Customers can build their order on the website. St. Martins, Wardsville and Jefferson City take online orders for pickup through Square; Westphalia takes orders by phone. Use the Order button to order or see each store's phone number.
+ORDERING: The website does not take orders itself. The Order button lets customers pick a store, then call it or order online. St. Martins, Wardsville and Jefferson City take online orders for pickup on their Square ordering pages; Westphalia takes orders by phone for now.
 CARD FEE: 3% credit card fee in store and 3% online.
 HOURS (all 4 stores): Sun–Thu 11 AM–9 PM; Fri–Sat 11 AM–10 PM. Weekday lunch specials Mon–Fri 11 AM–2 PM.
 STORES:
@@ -10,7 +10,7 @@ STORES:
 SPECIALS:
 Mon–Fri · 11–2 ● NowWeekday Lunch
  9" 2-topping + soda $9.99Hoagie + soda $10.99
- Order pizza + sodaOrder hoagie + soda
+ Order lunch
 
 MENU (as shown on the website):
 Our menuWhat's cookin'
@@ -42,7 +42,7 @@ Our menuWhat's cookin'
  Lettuce, parmesan, croutons, Caesar dressing
  Buffalo Chicken Salad$9.99
  Lettuce, buffalo chicken, mozzarella, cheddar, tomato
- Cheese pizza plus any toppings. Specialty sauces count as a topping.Build your own →
+ Cheese pizza plus any toppings. Specialty sauces count as a topping.Order →
  X-Small9"Small12"Medium14"Large16"X-Large20"
  Cheese Pizza$8.49$10.99$14.49$17.49$24.99
  Each Topping$1.49$1.79$2.09$2.29$3.09
@@ -140,7 +140,7 @@ Our menuWhat's cookin'
  Nothing matches that. Try "chicken" or "pepperoni".
  Substitutions may be extra. Gluten-free pizzas are not made in a gluten-free environment, but we do our best to limit contamination.
 
-BUILD YOUR OWN PIZZA: base sauces go under the cheese: Red Sauce, Alfredo, BBQ Sauce, Hot Sauce (anything but Red Sauce counts as a topping). Drizzles go on top: Ranch, Mango Habanero, Hot Honey, Inferno. Toppings can go on the whole pizza or one half (half toppings are half price). Bake: regular or well done (extra crispy).
+CUSTOM PIZZAS (order by phone or online): base sauces go under the cheese: Red Sauce, Alfredo, BBQ Sauce, Hot Sauce (anything but Red Sauce counts as a topping). Drizzles go on top: Ranch, Mango Habanero, Hot Honey, Inferno. Toppings can go on the whole pizza or one half (half toppings are half price). Bake: regular or well done (extra crispy).
 SPECIALTY PIZZA RECIPES: Supreme: Red Sauce + Ground Beef, Pepperoni, Mushroom, Onion, Green Pepper, Italian Sausage; The Meat: Red Sauce + Ground Beef, Pepperoni, Canadian Bacon, Italian Sausage, Bacon; Veggie: Red Sauce + Mushroom, Onion, Green Pepper, Black Olives, Banana Pepper, Cheddar; Leroy's Special: Red Sauce + Pepperoni, Mushroom, Onion, Bacon, Cheddar; Toledo Classic: Red Sauce + Pepperoni, Italian Sausage, Mushroom, Onion, Jalapeño, Bacon; Smokin' Samoan: Red Sauce + Canadian Bacon, Onion, Jalapeño, Pineapple, Mango Habanero; Bacon Double Cheese Burger: Red Sauce + Ground Beef, Onion, Bacon, Cheddar; Chicken Bacon Ranch: Alfredo + Grilled Chicken, Onion, Bacon, Ranch; BBQ Chicken: BBQ Sauce + Grilled Chicken, Onion, Bacon, Cheddar; Buffalo Blou: Hot Sauce + Grilled Chicken, Onion, Cheddar; Hot Chick: Hot Sauce + Grilled Chicken, Onion, Cheddar, Ranch
 DIPPING SAUCES: Ranch, Blue Cheese, Marinara, BBQ, Hot, Mild, Inferno, Tangy Garlic, Garlic Parmesan, Hot Honey, Sweet Mustard, Mango Habanero. SALAD DRESSINGS: House (Sweet Red Wine Vinaigrette), Ranch, French, Blue Cheese, Caesar.
 

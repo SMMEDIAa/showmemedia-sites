@@ -616,7 +616,6 @@ footer{background:var(--char);color:var(--cream);padding:28px 0 28px;border-top:
     </a>
     <nav class="main" id="nav">
       <a href="#menu">Menu</a>
-      <a href="#builder">Build a Pizza</a>
       <a href="#more">More Food</a>
       <a href="#seasonings">Seasonings</a>
       <a href="#locations">Locations</a>
@@ -654,7 +653,7 @@ footer{background:var(--char);color:var(--cream);padding:28px 0 28px;border-top:
     <div class="special" id="lunchCard">
       <div><div class="eyebrow">Mon–Fri · 11–2 <span class="live-pill">● Now</span></div><h3>Weekday Lunch</h3></div>
       <div class="sp-prices"><span>9" 2-topping + soda <b>$9.99</b></span><span>Hoagie + soda <b>$10.99</b></span></div>
-      <div class="sp-go-row"><button class="btn btn-light btn-sm sp-go" data-mi-name='Weekday Lunch: 9" 2-Topping Pizza + Soda'>Order pizza + soda</button><button class="btn btn-light btn-sm sp-go" data-mi-name="Weekday Lunch: Hoagie + Soda">Order hoagie + soda</button></div>
+      <div class="sp-go-row"><button class="btn btn-light btn-sm sp-go" data-order>Order lunch</button></div>
     </div>
   </div>
 </section>
@@ -669,44 +668,6 @@ footer{background:var(--char);color:var(--cream);padding:28px 0 28px;border-top:
     <div id="menuBody"></div>
     <div class="empty" id="empty">Nothing matches that. Try "chicken" or "pepperoni".</div>
     <p class="fineprint">Substitutions may be extra. Gluten-free pizzas are not made in a gluten-free environment, but we do our best to limit contamination.</p>
-  </div>
-</section>
-
-<section class="section builder-sec" id="builder">
-  <div class="wrap">
-    <div class="section-head">
-      <div><div class="eyebrow" style="color:var(--flame)">Build your own</div><h2>Build your pizza</h2></div>
-    </div>
-    <div class="builder">
-      <div class="stage-col">
-        <div class="pizza-stage">
-          <span class="pizza-size-label" id="bSizeLabel"></span>
-          <svg id="pizzaSvg" viewBox="0 0 400 400" aria-label="Your pizza preview"></svg>
-        </div>
-        <div class="picked-row" id="bPicked"></div>
-      </div>
-      <div>
-        <div class="b-step"><h4>Size</h4><div class="sizes" id="bSizes"></div></div>
-        <div class="b-step"><h4>Crust</h4><div class="choices" id="bCrust"></div></div>
-        <div class="b-step"><h4>Bake</h4><div class="choices" id="bBake"></div></div>
-        <div class="b-step"><h4>Half &amp; half specialty <small style="text-transform:none;letter-spacing:0;opacity:.7">(optional · pick the same on both for a whole specialty)</small></h4>
-          <div class="halves" id="bHalves"></div></div>
-        <div class="b-step"><h4>Sauce <small style="text-transform:none;letter-spacing:0;opacity:.7">(goes under the cheese · specialty sauces &amp; extra sauce count as a topping)</small></h4><div class="tiles" id="bBase"></div></div>
-        <div class="b-step"><h4>Cheese <small style="text-transform:none;letter-spacing:0;opacity:.7">(cheddar &amp; extra cheese count as a topping)</small></h4><div class="tiles" id="bCheese"></div></div>
-        <div class="b-step"><h4>Meats</h4><div class="tiles" id="bMeats"></div></div>
-        <div class="b-step"><h4>Veggies</h4><div class="tiles" id="bVeggies"></div></div>
-        <div class="b-step"><h4>Drizzle on top <small style="text-transform:none;letter-spacing:0;opacity:.7">(counts as a topping)</small></h4><div class="tiles" id="bDrizzle"></div></div>
-        <div class="b-total">
-          <div><div class="amt" id="bTotal">$0.00</div><div class="sum" id="bSum"></div></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-ghost btn-sm" id="bReset" style="color:#fff">Start over</button>
-            <button class="btn btn-ghost btn-sm" data-add-soda style="color:#fff">＋ 🥤 24 oz soda $2.50</button>
-            <button class="btn btn-light" id="bAdd">＋ Add to order</button>
-          </div>
-        </div>
-        <p class="b-note">Tap <b>+ Extra</b> for a double portion (charged as one more topping). Use the ◐ ● ◑ buttons to put a topping on the left half, whole pizza, or right half. Half toppings are half price. Estimated price before tax.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -875,34 +836,6 @@ footer{background:var(--char);color:var(--cream);padding:28px 0 28px;border-top:
   <p class="ask-note">AI answers can be wrong. For allergies, please call your store.</p>
 </div>
 <div class="post-toast" id="postToast" hidden></div>
-
-<button class="cart-fab" id="cartFab" aria-label="View your order"><span>🛒</span><b id="cartCount">0</b><span id="cartFabTotal"></span></button>
-
-<div class="modal" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="imTitle">
-  <div class="modal-card item-card">
-    <button class="modal-close" data-iclose aria-label="Close">×</button>
-    <h3 id="imTitle"></h3>
-    <p class="sub" id="imDesc"></p>
-    <div id="imBody"></div>
-    <div class="im-foot">
-      <div class="qty"><button data-q="-1" aria-label="Less">−</button><b id="imQty">1</b><button data-q="1" aria-label="More">+</button></div>
-      <button class="btn btn-fire" id="imAdd">Add to order · <span id="imPrice"></span></button>
-    </div>
-  </div>
-</div>
-
-<div class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
-  <div class="drawer-card">
-    <div class="drawer-head"><h3 id="cartTitle">Your order</h3><button class="modal-close" data-cclose aria-label="Close">×</button></div>
-    <div id="cartBody"></div>
-    <div class="soda-up" id="sodaUp"></div>
-    <div class="drawer-foot">
-      <div class="cart-total"><span>Subtotal</span><b id="cartTotal">$0.00</b></div>
-      <p class="b-note" style="color:var(--muted);margin:0 0 10px">Before tax.<span class="fee-online2"></span></p>
-      <button class="btn btn-fire" id="cartCheckout" style="width:100%">Checkout →</button>
-    </div>
-  </div>
-</div>
 
 <div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="omTitle">
   <div class="modal-card">
@@ -1240,22 +1173,19 @@ return { CARD_FEE, lunchOpen, LUNCH, FOOD_ADD, food, SPECIALTY_RECIPES, SPECIALT
 
 
 /* =====================================================================
-   EDIT HERE: online ordering switch + store info
+   EDIT HERE: online ordering links + store info
    ---------------------------------------------------------------------
-   ONLINE_ORDERING = false  -> customers build their order, then call it in.
-   ONLINE_ORDERING = true   -> checkout sends the order to Square (name,
-   phone, email, pickup time) and the customer pays on Square's secure page.
-   Turn it on only after the Square setup in SETUP-GUIDE.md is done.
+   Order buttons open a store picker. Each store shows Call and, if it has
+   a link below, Order online (that store's Square ordering page).
+   To turn on online ordering for Westphalia, add its link below.
    ===================================================================== */
-let ONLINE_ORDERING = false;   /* switches itself on when Square is connected on the server (GET /api/checkout says enabled) */
-/* Square online ordering pages. The Order buttons use these until website checkout is switched on. */
 const SQUARE_ORDER_LINKS = {
   stmartins:  "https://cash.app/$pizzahausus?a=OWG&rwg_token=ALcMQYYVt-FkzFsOvxUYVNfjfcPmyYAJUNCN9GOcKWiuqZJ4tIYbexfEYRLPgNio3vZXy8ZRBwzxPyAgDCStG5cNs4odrln1fw%3D%3D",
   wardsville: "https://cash.app/$pizzahausus?a=OWG&rwg_token=ALcMQYYSxzM9MR8i7f3MimEad8JS1ylektFIfbOuryPC4u9B5E9yxzVMCdAvVWbgtRNy1TJtB5YGZIhKJrW_7UwetYy9UJ1bTg%3D%3D",
   jeffcity:   "https://cash.app/$pizzahausus?a=OWG&rwg_token=ALcMQYYIK01T7j5sVpVRhNK4rFF6qqnuiXsxVBGUWkHYy_0KWwFPY_ct5H6EHJlAO9Zk_RFRa_CziAi5hP0WDSkKPcuttjbSbw%3D%3D",
   /* westphalia: not set up on Square yet */
 };
-const API = { checkout:"/api/checkout", wait:"/api/wait-time", ask:"/api/ask", latestPost:"/api/latest-post" };
+const API = { ask:"/api/ask", latestPost:"/api/latest-post" };
 
 /* EDIT HERE: "latest post" pop-up. It shows your newest Instagram post automatically once
    Instagram tokens are added to the private config.php on Hostinger. Until then (or if Instagram is down) it shows this instead.
@@ -1436,7 +1366,7 @@ function renderMenu(){
   $("#tabs").innerHTML = MENU.map(c=>`<button class="tab ${c.id===curCat?"on":""}" data-cat="${c.id}">${esc(c.name)}</button>`).join("");
   $("#menuBody").innerHTML = MENU.map(c=>{
     if (c.special==="pizza") return `<div class="menu-cat" id="cat-pizza" data-cat-sec="pizza">
-      <div class="cat-head"><p class="cat-note" style="margin:0">Cheese pizza plus any toppings. Specialty sauces count as a topping.</p><a class="btn btn-fire btn-sm" href="#builder">Build your own →</a></div>
+      <div class="cat-head"><p class="cat-note" style="margin:0">Cheese pizza plus any toppings. Specialty sauces count as a topping.</p><button class="btn btn-fire btn-sm" data-order>Order →</button></div>
       <div class="table-scroll" style="margin-top:12px"><table class="price-table">
         <tr><th></th>${SIZES.map(s=>`<th>${s.label}<br>${s.inch}</th>`).join("")}</tr>
         <tr><td>Cheese Pizza</td>${SIZES.map(s=>`<td>${money(s.cheese)}</td>`).join("")}</tr>
@@ -1472,230 +1402,6 @@ function filterMenu(){
 }
 
 /* ============================ BUILDER ============================ */
-const TOPPING_INFO = {
-  "Ground Beef":{sw:"#5e3822", n:150}, "Italian Sausage":{sw:"#7a4a2e", n:80}, "Pepperoni":{sw:"#a82a1a", n:34}, "Bacon":{sw:"#9c3b22", n:120},
-  "Canadian Bacon":{sw:"#e2998a", n:26}, "Grilled Chicken":{sw:"#e8cfa4", n:52}, "Anchovies":{sw:"#7b6b5a", n:20}, "Shrimp":{sw:"#f08a5d", n:22},
-  "Mushroom":{sw:"#cdb996", n:42}, "Onion":{sw:"#efe6dc", n:70}, "Green Pepper":{sw:"#3f8a2e", n:60}, "Black Olives":{sw:"#1d1b1a", n:60},
-  "Pineapple":{sw:"#f2c94c", n:44}, "Jalapeño":{sw:"#3d7a1f", n:36}, "Banana Pepper":{sw:"#d9c63a", n:40}, "Tomato":{sw:"#d23a2a", n:34},
-};
-const SAUCE_COL = {"Alfredo":"#fbf3de","Hot Honey":"#e3a21f","Ranch":"#fffdf5","Hot Sauce":"#d14a14","BBQ Sauce":"#5a1f0e","Mango Habanero":"#f07d1a","Inferno":"#b3140a"};
-const B = { size:"m", crust:"regular", bake:"Regular", halves:{L:"",R:""}, extraHot:new Set(), removed:{L:new Set(),R:new Set()}, base:"Red Sauce", mozz:true, tops:new Set(), extra:new Set(), side:new Map(), justAdded:null };
-const SIDE = k => B.side.get(k) || "W";   /* L = left half, W = whole, R = right half */
-const sideClip = k => SIDE(k)==="L" ? ` clip-path="url(#cLeft)"` : SIDE(k)==="R" ? ` clip-path="url(#cRight)"` : "";
-/* is "Extra" on for a selected item? (each extra = one more topping charge) */
-function X(k){ if(!B.extra.has(k)) return false; if(k==="Mozzarella") return B.mozz; if(BASES.includes(k)) return B.base===k; return B.tops.has(k); }
-function rng(seed){ let x = 7; for (const ch of seed) x = (x*31 + ch.charCodeAt(0))>>>0; return ()=>{ x = (x*1664525+1013904223)>>>0; return x/4294967296; }; }
-const f1 = n => Math.round(n*10)/10;
-function blob(x,y,rad,r,pts=7){ // irregular rounded blob path
-  const p=[]; for(let i=0;i<pts;i++){ const a=i/pts*Math.PI*2, rr=rad*(.7+r()*.5); p.push([x+Math.cos(a)*rr, y+Math.sin(a)*rr]); }
-  let d=`M${f1((p[0][0]+p[pts-1][0])/2)} ${f1((p[0][1]+p[pts-1][1])/2)}`;
-  for(let i=0;i<pts;i++){ const c=p[i], n=p[(i+1)%pts]; d+=` Q${f1(c[0])} ${f1(c[1])} ${f1((c[0]+n[0])/2)} ${f1((c[1]+n[1])/2)}`; }
-  return d+"Z";
-}
-/* one realistic piece of a topping at x,y */
-function piece(t,x,y,r){
-  const rot=f1(r()*360), s=.85+r()*.3, T=`transform="translate(${f1(x)} ${f1(y)}) rotate(${rot}) scale(${f1(s*100)/100})"`;
-  switch(t){
-    case "Pepperoni": return `<g ${T}><circle r="12.5" fill="url(#gPep)"/><circle r="11.5" fill="none" stroke="#6d170c" stroke-opacity=".55" stroke-width="1.6"/>
-      <circle cx="-4" cy="3" r="1.6" fill="#e27a5c" opacity=".7"/><circle cx="3" cy="-4" r="1.2" fill="#e27a5c" opacity=".7"/><circle cx="4" cy="4" r="1" fill="#e27a5c" opacity=".6"/><ellipse cx="-3" cy="-5" rx="4" ry="1.6" fill="#fff" opacity=".22"/></g>`;
-    case "Italian Sausage": return `<path d="${blob(x,y,6.2,r,8)}" fill="url(#gSaus)" stroke="#4a2a18" stroke-opacity=".4" stroke-width=".8"/><circle cx="${f1(x-1.5)}" cy="${f1(y-1)}" r=".8" fill="#d9c7a0"/><circle cx="${f1(x+2)}" cy="${f1(y+1.5)}" r=".6" fill="#e0d2ad"/>`;
-    case "Ground Beef": return `<path d="${blob(x,y,3.6,r,6)}" fill="${r()>.5?"#5e3822":"#72462b"}" stroke="#3a2012" stroke-opacity=".35" stroke-width=".6"/>`;
-    case "Bacon": return `<g ${T}><path d="${blob(0,0,4,r,6)}" fill="${r()>.5?"#8f3320":"#a8452a"}"/><path d="M-3 -.5 L3 .8" stroke="#e8b48f" stroke-width="1.2" stroke-linecap="round" opacity=".8"/></g>`;
-    case "Canadian Bacon": return `<g ${T}><ellipse rx="13.5" ry="12.5" fill="#e6a090"/><ellipse rx="13.5" ry="12.5" fill="none" stroke="#c46a55" stroke-width="2"/><ellipse cx="-3" cy="-2" rx="6" ry="4" fill="#f1b9aa" opacity=".6"/><ellipse cx="4" cy="4" rx="3" ry="2" fill="#d98c79" opacity=".5"/></g>`;
-    case "Grilled Chicken": return `<g ${T}><rect x="-7" y="-5" width="14" height="10" rx="3.5" fill="#ecd3a8" stroke="#c9a77a" stroke-width=".8"/><path d="M-4 -5 L-2 5 M1 -5 L3 5" stroke="#8a5a30" stroke-width="1.3" opacity=".7"/></g>`;
-    case "Anchovies": return `<g ${T}><ellipse rx="15" ry="2.8" fill="#6f5f50"/><path d="M-13 -.6 L13 -.6" stroke="#cfd4d6" stroke-width=".9" opacity=".7"/></g>`;
-    case "Shrimp": return `<g ${T}><path d="M-8 2 A8 8 0 1 1 3 8" fill="none" stroke="url(#gShrimp)" stroke-width="6.5" stroke-linecap="round"/><path d="M-6 -3 l2.5 1.5 M-2 -7 l1 2.5 M3 -7 l-.5 2.5 M7 -3 l-2 1.5" stroke="#fff" stroke-width=".9" opacity=".7"/></g>`;
-    case "Mushroom": return `<g ${T}><path d="M-10 1 C-10 -8 10 -8 10 1 L4 1 L4.5 8 C4.5 9.5 -4.5 9.5 -4.5 8 L-4 1 Z" fill="#d8c6a4" stroke="#8a7050" stroke-width="1.2"/><path d="M-7 0 C-5 -4 5 -4 7 0" fill="none" stroke="#a88e6a" stroke-width=".8"/></g>`;
-    case "Onion": return `<g ${T}><path d="M-9 3 Q0 -7 9 3" fill="none" stroke="#f3ece4" stroke-width="2.4" stroke-linecap="round" opacity=".92"/><path d="M-9 3 Q0 -7 9 3" fill="none" stroke="#d9c8e0" stroke-width=".7" opacity=".7"/></g>`;
-    case "Green Pepper": return `<g ${T}><path d="M-8 2 Q0 -5 8 2" fill="none" stroke="#2f7a22" stroke-width="3.6" stroke-linecap="round"/><path d="M-6 0.4 Q0 -4 6 0.4" fill="none" stroke="#7fc26a" stroke-width="1" opacity=".7"/></g>`;
-    case "Black Olives": return `<g transform="translate(${f1(x)} ${f1(y)})"><circle r="4.8" fill="none" stroke="#1a1817" stroke-width="3.4"/><path d="M-3 -3 A4.5 4.5 0 0 1 2 -4" stroke="#8a8580" stroke-width="1" fill="none" opacity=".8"/></g>`;
-    case "Pineapple": return `<g ${T}><path d="M-5 -5 L5 -5 L7 5 L-7 5 Z" fill="#f4cd52" stroke="#d6a62a" stroke-width="1" stroke-linejoin="round"/><path d="M-3 -3 L-4 3 M1 -3 L1 3 M4 -3 L5 3" stroke="#e6b83a" stroke-width=".7"/></g>`;
-    case "Jalapeño": return `<g ${T}><circle r="6.8" fill="#a9cf7a" stroke="#356f1a" stroke-width="2.6"/><circle r="2.8" fill="#e8f0c8"/><circle cx="-1" cy="-.5" r=".7" fill="#f7f3d8"/><circle cx="1" cy=".8" r=".7" fill="#f7f3d8"/></g>`;
-    case "Banana Pepper": return `<g ${T}><circle r="6.3" fill="#f3ea96" fill-opacity=".85" stroke="#cdb928" stroke-width="2.2"/><circle cx="-1" cy="0" r=".7" fill="#fff9d9"/><circle cx="1.3" cy=".6" r=".7" fill="#fff9d9"/></g>`;
-    case "Tomato": return `<g ${T}><rect x="-5" y="-5" width="10" height="10" rx="2" fill="#d23a2a" stroke="#a82618" stroke-width="1"/><circle cx="-1.5" cy="-1" r="1.2" fill="#f7c9a5"/><circle cx="2" cy="1.5" r="1.1" fill="#f7c9a5"/></g>`;
-  }
-  return "";
-}
-/* even, edge-to-edge spread (sunflower pattern + jitter) */
-function spread(t, R, mult=1, side="W"){
-  const info=TOPPING_INFO[t], r=rng(t), n=Math.round(info.n*mult), off=r()*Math.PI*2, gold=Math.PI*(3-Math.sqrt(5));
-  const pts=[]; for(let i=0;i<n;i++){ const rad=R*Math.sqrt((i+.5)/n), a=i*gold+off; pts.push([Math.cos(a)*rad+(r()-.5)*9, Math.sin(a)*rad+(r()-.5)*9]); }
-  // shuffle so overlap order looks natural
-  for(let i=pts.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [pts[i],pts[j]]=[pts[j],pts[i]]; }
-  return pts.filter(([x])=> side==="W" || (side==="L" ? x<-3 : x>3)).map(([x,y])=>{ const d=Math.hypot(x,y); if(d>R){x*=R/d;y*=R/d;} return piece(t,x,y,r); }).join("");
-}
-const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <radialGradient id="gPep" cx="45%" cy="40%"><stop offset="0" stop-color="#c8402c"/><stop offset=".7" stop-color="#a42716"/><stop offset="1" stop-color="#7a1a0e"/></radialGradient>
-  <radialGradient id="gSaus" cx="40%" cy="35%"><stop offset="0" stop-color="#9a6444"/><stop offset="1" stop-color="#5e3620"/></radialGradient>
-  <linearGradient id="gShrimp"><stop offset="0" stop-color="#f7a27a"/><stop offset="1" stop-color="#e5643c"/></linearGradient>
-  <radialGradient id="gCrust"><stop offset=".86" stop-color="#e9b56c"/><stop offset=".95" stop-color="#d0924a"/><stop offset="1" stop-color="#a8662a"/></radialGradient>
-  <linearGradient id="gKnuckle"><stop offset="0" stop-color="#e9b672"/><stop offset=".55" stop-color="#dc9f55"/><stop offset="1" stop-color="#b8752f"/></linearGradient>
-  <linearGradient id="gKnuckleGF"><stop offset="0" stop-color="#f0dcae"/><stop offset="1" stop-color="#c9a064"/></linearGradient>
-  <radialGradient id="gCrustGF"><stop offset=".86" stop-color="#ecd09a"/><stop offset="1" stop-color="#bf9557"/></radialGradient>
-  <radialGradient id="gCheese" cx="48%" cy="45%"><stop offset="0" stop-color="#ffe29a"/><stop offset=".7" stop-color="#f9cf6c"/><stop offset="1" stop-color="#eeb04c"/></radialGradient>
-  <radialGradient id="gSauce"><stop offset="0" stop-color="#c8401f"/><stop offset="1" stop-color="#9c2c14"/></radialGradient>
-  <filter id="fSauce" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .08  0 0 0 0 .02  0 0 0 -1.4 1"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-  <radialGradient id="gBrown"><stop offset="0" stop-color="#b8681f" stop-opacity=".75"/><stop offset="1" stop-color="#d98f35" stop-opacity="0"/></radialGradient>
-  <radialGradient id="gPan"><stop offset=".9" stop-color="#9aa0a5"/><stop offset=".96" stop-color="#d9dde0"/><stop offset="1" stop-color="#7c8287"/></radialGradient>
-  <filter id="fCheese" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="8"/>
-    <feColorMatrix values="0 0 0 0 .78  0 0 0 0 .47  0 0 0 0 .12  0 0 0 -1.6 1.05"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-  <filter id="fShadow" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#3a1a05" flood-opacity=".35"/></filter>
-  <filter id="fPie" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".55"/></filter>
-  <clipPath id="cCheese"><circle r="161"/></clipPath>
-</defs></svg>`;
-function drawPizza(){
-  const sz = SIZES.find(s=>s.k===B.size);
-  const scale = {xs:.66,s:.76,m:.85,l:.92,xl:1}[B.size];
-  const r = rng("crust"+B.crust);
-  // hand-crimped edge: base ring + rolled knuckles
-  let g = `<g transform="translate(200 200) scale(${scale})">
-    <circle r="196" fill="url(#gPan)" filter="url(#fPie)"/><circle r="189" fill="#f4efe6"/><circle r="189" fill="none" stroke="#e2d9c8" stroke-width="1"/>
-    <circle r="181" fill="url(#${B.crust==="regular"?"gCrust":"gCrustGF"})"/>`;
-  const K=54, gk = B.crust==="regular" ? "gKnuckle" : "gKnuckleGF";
-  for(let i=0;i<K;i++){ const ang=i/K*360+(r()-.5)*1.5, rr=172.5+r()*1.5;
-    g+=`<g transform="rotate(${f1(ang)}) translate(${f1(rr)} 0)"><ellipse rx="${f1(8+r()*1.5)}" ry="${f1(11+r()*2)}" fill="url(#${gk})" stroke="#9a5b24" stroke-opacity=".3" stroke-width=".9"/></g>`; }
-  for(let i=0;i<34;i++){ const a=r()*Math.PI*2, rr=168+r()*14; g+=`<ellipse cx="${f1(Math.cos(a)*rr)}" cy="${f1(Math.sin(a)*rr)}" rx="${f1(1.5+r()*3)}" ry="${f1(1+r()*1.4)}" fill="#6b3a15" opacity="${f1(.2+r()*.35)}"/>`; }
-  if (B.crust==="cauli") for(let i=0;i<50;i++){ const a=r()*Math.PI*2, rr=164+r()*16; g+=`<circle cx="${f1(Math.cos(a)*rr)}" cy="${f1(Math.sin(a)*rr)}" r="1" fill="#6a8a3a" opacity=".5"/>`; }
-  // sauce peeking at the rim, then melted cheese with an uneven edge
-  // everything that goes on the pizza: the customer's toppings + any specialty halves
-  const H=B.halves, whole = H.L && H.L===H.R;
-  const eff = [...B.tops].map(t=>({t, side:SIDE(t), extra:X(t), anim:t===B.justAdded||"x"+t===B.justAdded}));
-  ["L","R"].forEach(h=>{ const nm=H[h]; if(!nm || (whole && h==="R")) return; const rec=PH.SPECIALTY_RECIPES[nm];
-    rec.tops.map(t=> t==="Ranch" && nm==="Hot Chick" && B.extraHot.has(h) ? "Inferno" : t).filter(t=>!B.removed[h].has(t)).forEach(t=>eff.push({t, side:whole?"W":h, extra:(rec.extra||[]).includes(t), anim:B.justAdded==="half"+h})); });
-  const clipFor = sd => sd==="L" ? ` clip-path="url(#cLeft)"` : sd==="R" ? ` clip-path="url(#cRight)"` : "";
-  const baseL = H.L ? PH.SPECIALTY_RECIPES[H.L].base : B.base, baseR = H.R ? PH.SPECIALTY_RECIPES[H.R].base : B.base;
-  const rc=rng("cheese"); let cp=""; for(let i=0;i<=200;i++){ const a=i/200*Math.PI*2, rr=162.5+Math.sin(a*9)*1.2+(rc()-.5)*1.4; cp+=(i?"L":"M")+f1(Math.cos(a)*rr)+" "+f1(Math.sin(a)*rr); }
-  g += `<clipPath id="cLeft"><rect x="-200" y="-200" width="199" height="400"/></clipPath><clipPath id="cRight"><rect x="1" y="-200" width="199" height="400"/></clipPath>`;
-  g += `<circle r="166" fill="${BASE_COL[baseL]}" class="${B.justAdded===B.base||B.justAdded==="x"+B.base?"drop":""}"/>${baseR!==baseL?`<circle r="166" fill="${BASE_COL[baseR]}" clip-path="url(#cRight)"/>`:""}<clipPath id="cCheese2"><path d="${cp}Z" transform="scale(${X(B.base)?.965:1})"/></clipPath><g clip-path="url(#cCheese2)">`;
-  if (X(B.base)) { const rx=rng("xsauce"); for(let i=0;i<26;i++){ const a=rx()*Math.PI*2, rr=146+rx()*14; g+=`<path d="${blob(Math.cos(a)*rr,Math.sin(a)*rr,6+rx()*6,rx)}" fill="${BASE_COL[B.base]}" opacity=".85"/>`; } }
-  if (B.mozz) {
-    g += `<g class="${B.justAdded==="Mozzarella"?"drop":""}"><circle r="166" fill="url(#gCheese)"/><rect x="-166" y="-166" width="332" height="332" filter="url(#fCheese)" opacity=".75"/>`;
-    for(let i=0;i<70;i++){ const a=rc()*Math.PI*2, rr=Math.sqrt(rc())*158; g+=`<ellipse cx="${f1(Math.cos(a)*rr)}" cy="${f1(Math.sin(a)*rr)}" rx="${f1(4+rc()*10)}" ry="${f1(3+rc()*7)}" fill="url(#gBrown)"/>`; }
-    g += `</g>`;
-  } else { // no mozzarella: baked sauce shows
-    g += B.base==="Red Sauce" ? `<circle r="166" fill="url(#gSauce)"/><rect x="-166" y="-166" width="332" height="332" filter="url(#fSauce)" opacity=".6"/>` : `<circle r="166" fill="${BASE_COL[B.base]}"/><rect x="-166" y="-166" width="332" height="332" filter="url(#fSauce)" opacity="${B.base==="Alfredo"?.12:.35}"/>`;
-  }
-  eff.filter(e=>e.t==="Cheddar").forEach(e=>{ // melted cheddar patches + shreds
-    const rd=rng("cheddar"); g+=`<g class="${e.anim?"drop":""}"${clipFor(e.side)}>`;
-    for(let i=0;i<(e.extra?260:150);i++){ const a=rd()*Math.PI*2, rr=Math.sqrt(rd())*160; g+=`<path d="${blob(Math.cos(a)*rr,Math.sin(a)*rr,5+rd()*6,rd)}" fill="${rd()>.5?"#ee8f22":"#e67f14"}" opacity=".92"/>`; }
-    for(let i=0;i<60;i++){ const a=rd()*Math.PI*2, rr=Math.sqrt(rd())*156, x=Math.cos(a)*rr, y=Math.sin(a)*rr; g+=`<rect x="${f1(x-6)}" y="${f1(y-1.4)}" width="12" height="2.8" rx="1.4" fill="#f7b04a" transform="rotate(${f1(rd()*180)} ${f1(x)} ${f1(y)})"/>`; }
-    g+=`</g>`;
-  });
-  for(let i=0;i<0;i++){ const a=rc()*Math.PI*2, rr=Math.sqrt(rc())*158; g+=`<ellipse cx="${f1(Math.cos(a)*rr)}" cy="${f1(Math.sin(a)*rr)}" rx="${f1(4+rc()*10)}" ry="${f1(3+rc()*7)}" fill="url(#gBrown)"/>`; }
-  g += `</g>`;
-  // toppings, edge to edge
-  const tops=eff.filter(e=>!DRIZZLES.includes(e.t) && !CHEESES.includes(e.t));
-  const order=["Ground Beef","Italian Sausage","Bacon","Canadian Bacon","Pepperoni","Grilled Chicken","Shrimp","Anchovies","Pineapple","Tomato","Mushroom","Green Pepper","Onion","Jalapeño","Banana Pepper","Black Olives"];
-  tops.sort((a,b)=>order.indexOf(a.t)-order.indexOf(b.t)).forEach(e=>{ g+=`<g class="${e.anim?"drop":""}" filter="url(#fShadow)">${spread(e.t,154,e.extra?1.75:1,e.side)}</g>`; });
-  // melted cheese peeking over toppings
-  const extra=X("Mozzarella"), meltCol = (B.mozz||extra) ? "#fbd98a" : (eff.some(e=>e.t==="Cheddar") ? "#f2a23a" : null);
-  if (meltCol && (tops.length || extra)){ const rm=rng("melt"); const n=extra?190:75;
-    g+=`<g opacity="${extra?.72:.6}" class="${B.justAdded==="xMozzarella"?"drop":""}">`; for(let i=0;i<n;i++){ const a=rm()*Math.PI*2, rr=Math.sqrt(rm())*152; g+=`<path d="${blob(Math.cos(a)*rr,Math.sin(a)*rr,(extra?4:3)+rm()*(extra?6:4),rm)}" fill="${meltCol}"/>`; }
-    if (extra) for(let i=0;i<40;i++){ const a=rm()*Math.PI*2, rr=Math.sqrt(rm())*150; g+=`<ellipse cx="${f1(Math.cos(a)*rr)}" cy="${f1(Math.sin(a)*rr)}" rx="${f1(4+rm()*7)}" ry="${f1(3+rm()*5)}" fill="url(#gBrown)"/>`; }
-    g+=`</g>`; }
-  // sauce drizzles
-  eff.filter(e=>DRIZZLES.includes(e.t)).forEach((e,si)=>{ const sName=e.t;
-    const rs=rng(sName+e.side); let p=""; const xd=e.extra, rows=xd?14:9, ang=(si*37+15)*Math.PI/180;
-    for(let k=0;k<rows;k++){ const y=-150+k*(300/(rows-1)) + (rs()-.5)*8, w=Math.sqrt(Math.max(0,158*158-y*y))-6; if(w<20) continue;
-      p+=`M${f1(-w)} ${f1(y)} `; let x=-w; while(x<w){ const nx=Math.min(w,x+22+rs()*14); p+=`Q${f1((x+nx)/2)} ${f1(y+(rs()-.5)*16)} ${f1(nx)} ${f1(y+(rs()-.5)*4)} `; x=nx; } }
-    g+=`<g${clipFor(e.side)}><g class="${e.anim?"drop":""}" transform="rotate(${f1(ang*57.3)})" filter="url(#fShadow)"><path d="${p}" fill="none" stroke="${SAUCE_COL[sName]}" stroke-width="${xd?5.2:3.6}" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/><path d="${p}" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".25"/></g></g>`;
-  });
-  if (eff.some(e=>e.side!=="W")) g += `<line x1="0" y1="-178" x2="0" y2="178" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 5"/>`;
-  // glossy highlight
-  g += `<ellipse cx="-50" cy="-70" rx="90" ry="50" fill="#fff" opacity=".07" transform="rotate(-30 -50 -70)"/></g>`;
-  $("#pizzaSvg").innerHTML = g;
-  $("#bSizeLabel").textContent = `${sz.label} ${sz.inch}`;
-  B.justAdded = null;
-}
-/* small photo-like icon for each topping tile */
-function icon(t){
-  const r=rng("icon"+t);
-  if (t==="Mozzarella"||t==="Extra Cheese"||t==="Cheddar"){ const col=t==="Cheddar"?["#f2a23a","#f7b04a"]:["#fdf3d6","#f6e2b0"], n=t==="Extra Cheese"?14:8; let g="";
-    for(let i=0;i<n;i++){ const x=(r()-.5)*24, y=(r()-.5)*24; g+=`<rect x="${f1(x-6)}" y="${f1(y-1.6)}" width="12" height="3.2" rx="1.6" fill="${col[i%2]}" stroke="#c9a05a" stroke-opacity=".4" stroke-width=".5" transform="rotate(${f1(r()*180)} ${f1(x)} ${f1(y)})"/>`; }
-    return `<svg viewBox="-22 -22 44 44"><circle r="21" fill="url(#gSauce)"/><g filter="url(#fShadow)">${g}</g></svg>`; }
-  if (BASES.includes(t)) return `<svg viewBox="-22 -22 44 44"><circle r="21" fill="#e9b56c"/><circle r="17" fill="${BASE_COL[t]}"/><ellipse cx="-5" cy="-6" rx="7" ry="3.5" fill="#fff" opacity=".22" transform="rotate(-30 -5 -6)"/></svg>`;
-  if (SAUCES.includes(t)) return `<svg viewBox="-22 -22 44 44"><circle r="21" fill="url(#gCheese)"/><path d="M-16 -6 Q-8 -14 0 -6 T16 -6 M-16 6 Q-8 -2 0 6 T16 6" fill="none" stroke="${SAUCE_COL[t]}" stroke-width="3.6" stroke-linecap="round" filter="url(#fShadow)"/></svg>`;
-  const n={"Ground Beef":9,"Italian Sausage":5,"Bacon":7,"Onion":3,"Green Pepper":3,"Black Olives":4,"Pineapple":3,"Tomato":3}[t]||2;
-  let g=""; for(let i=0;i<n;i++){ const a=i/n*Math.PI*2+r(), rr=n>2?8+r()*4:6; g+=piece(t,Math.cos(a)*rr,Math.sin(a)*rr,r); }
-  return `<svg viewBox="-22 -22 44 44"><circle r="21" fill="url(#gCheese)"/><g filter="url(#fShadow)">${g}</g></svg>`;
-}
-/* the builder state as plain data (what gets priced, saved in the cart and sent to Square) */
-function toSpec(){ return { size:B.size, crust:B.crust, bake:B.bake, halves:{...(B.halves.L?{L:B.halves.L}:{}), ...(B.halves.R?{R:B.halves.R}:{})},
-  extraHot:["L","R"].filter(h=>B.halves[h]==="Hot Chick" && B.extraHot.has(h)),
-  removed:Object.fromEntries(["L","R"].filter(h=>B.halves[h] && B.removed[h].size).map(h=>[h,[...B.removed[h]]])), base:B.base, mozz:B.mozz, tops:[...B.tops],
-  extra:[...B.extra].filter(X), side:Object.fromEntries([...B.side].filter(([k,v])=>B.tops.has(k)&&v!=="W")) }; }
-const builderPrice = ()=> PH.byoPrice(toSpec());
-const units = ()=> PH.byoUnits(toSpec());
-const halfPrice = PH.halfPrice;
-function renderBuilder(){
-  const specialtyCrust = B.crust!=="regular";
-  const sz = SIZES.find(s=>s.k===B.size);
-  $("#bSizes").innerHTML = SIZES.map(s=>`<button class="size-btn ${B.size===s.k?"on":""}" data-size="${s.k}" ${specialtyCrust&&s.k!=="s"?"disabled":""}><span class="size-dot" style="width:${ {xs:18,s:23,m:27,l:31,xl:38}[s.k] }px;height:${ {xs:18,s:23,m:27,l:31,xl:38}[s.k] }px"></span><b>${s.inch}</b><small>${s.label}</small><small>${money(s.cheese)}</small></button>`).join("");
-  const hp = (sz.spec - sz.cheese)/2;
-  $("#bHalves").innerHTML = ["L","R"].map(h=>`<label class="half-pick"><span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="${h==="L"?"M10 4 A6 6 0 0 0 10 16 Z":"M10 4 A6 6 0 0 1 10 16 Z"}" fill="currentColor"/></svg>${h==="L"?"Left half":"Right half"}</span>
-    <select data-half="${h}"><option value="">Build your own</option>${PH.SPECIALTY_NAMES.map(n=>`<option ${B.halves[h]===n?"selected":""}>${esc(n)}</option>`).join("")}</select>
-    ${B.halves[h] && !(h==="R" && B.halves.L===B.halves.R) ? `<div class="rm-row"><small>Tap to remove${B.halves.L===B.halves.R?" (whole pizza)":""}:</small>${PH.SPECIALTY_RECIPES[B.halves[h]].tops.map(t=>`<button type="button" class="rm-chip ${B.removed[h].has(t)?"off":""}" data-rm-half="${h}" data-rm="${esc(t)}" aria-pressed="${B.removed[h].has(t)}">${esc(t)}</button>`).join("")}${B.halves[h]==="Hot Chick" ? `<button type="button" class="rm-chip hot ${B.extraHot.has(h)?"on":""}" data-xhot="${h}" aria-pressed="${B.extraHot.has(h)}">🌶 Extra hot (Inferno instead of ranch)</button>` : ""}</div>` : ""}</label>`).join("")
-    + `<p class="half-note">Each specialty half adds ${money(hp)} to the ${sz.label} cheese pizza price. You can still add toppings below.</p>`;
-  const bothSpec = !!(B.halves.L && B.halves.R);
-  $("#bBake").innerHTML = [["Regular","Regular"],["Well done","Well done <small>extra crispy</small>"]].map(([k,l])=>`<button class="choice ${B.bake===k?"on":""}" data-bake="${k}">${l}</button>`).join("");
-  $("#bCrust").innerHTML = [["regular","Hand-crimped thin",""],["gf","Gluten Free","+$2.50 · Small"],["cauli","Cauliflower GF","+$2.50 · Small"]]
-    .map(([k,l,n])=>`<button class="choice ${B.crust===k?"on":""}" data-crust="${k}">${l} ${n?`<small>${n}</small>`:""}</button>`).join("");
-  const wrap = (on,k,btn)=>`<div class="tile-wrap">${btn}${on?`<button class="xtra ${X(k)?"on":""}" data-extra="${esc(k)}" aria-pressed="${X(k)}">${X(k)?"Extra ✓":"+ Extra"}</button>`:""}</div>`;
-  const sideBar = t=> B.tops.has(t) ? `<div class="sides" role="group" aria-label="${esc(t)} placement">${[["L","Left half"],["W","Whole pizza"],["R","Right half"]].map(([v,l])=>`<button class="side ${SIDE(t)===v?"on":""}" data-side="${v}" data-for="${esc(t)}" title="${l}" aria-label="${l}" aria-pressed="${SIDE(t)===v}"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>${v==="W"?`<circle cx="10" cy="10" r="6" fill="currentColor"/>`:v==="L"?`<path d="M10 4 A6 6 0 0 0 10 16 Z" fill="currentColor"/>`:`<path d="M10 4 A6 6 0 0 1 10 16 Z" fill="currentColor"/>`}</svg></button>`).join("")}</div>` : "";
-  const tile = t=>wrap(B.tops.has(t), t, `<button class="tile ${B.tops.has(t)?"on":""}" data-top="${esc(t)}" aria-pressed="${B.tops.has(t)}">${icon(t)}<span>${esc(t)}</span></button>${sideBar(t)}`);
-  $("#bCheese").innerHTML = wrap(B.mozz,"Mozzarella",`<button class="tile ${B.mozz?"on":""}" data-mozz aria-pressed="${B.mozz}">${icon("Mozzarella")}<span>Mozzarella<small>${X("Mozzarella")?"Extra cheese":"Included"}</small></span></button>`) + CHEESES.map(tile).join("");
-  $("#bMeats").innerHTML = MEATS.map(tile).join("");
-  $("#bVeggies").innerHTML = VEGGIES.map(tile).join("");
-  $("#bBase").innerHTML = bothSpec ? `<p class="half-note" style="margin:0">Each specialty comes with its own sauce.</p>` : BASES.map(t=>wrap(B.base===t, t, `<button class="tile ${B.base===t?"on":""}" data-base="${esc(t)}" aria-pressed="${B.base===t}">${icon(t)}<span>${esc(t)}${t==="Red Sauce"?"<small>Included</small>":""}</span></button>`)).join("");
-  $("#bDrizzle").innerHTML = DRIZZLES.map(tile).join("");
-  $("#bTotal").textContent = money(builderPrice());
-  const tops=[...(B.base!=="Red Sauce"?[B.base]:[]), ...B.tops];
-  $("#bSum").innerHTML = `${sz.label} ${sz.inch}${B.crust==="gf"?" gluten-free":B.crust==="cauli"?" cauliflower":""} · ${(()=>{ const {full,half}=units(); const parts=[];
-    if (full) parts.push(`${full} topping${full>1?"s":""} × ${money(sz.top)}`);
-    if (half) parts.push(`${half} half topping${half>1?"s":""} × ${money(halfPrice(sz))}`);
-    return parts.length ? parts.join(" + ") : (B.mozz?"cheese pizza":"no toppings"); })()}`;
-  const xl = k=>X(k)?"Extra ":"";
-  const sl = k=>SIDE(k)==="L"?" (left)":SIDE(k)==="R"?" (right)":"";
-  $("#bPicked").innerHTML = (B.halves.L && B.halves.L===B.halves.R ? `<button class="picked" data-half-clear="LR">Whole: ${esc(B.halves.L)}${B.halves.L==="Hot Chick"&&B.extraHot.has("L")?" 🌶 extra hot":""}${B.removed.L.size?` (no ${[...B.removed.L].join(", ").toLowerCase()})`:""} ✕</button>` : ["L","R"].map(h=>B.halves[h]?`<button class="picked" data-half-clear="${h}">${h==="L"?"Left":"Right"}: ${esc(B.halves[h])}${B.halves[h]==="Hot Chick"&&B.extraHot.has(h)?" 🌶 extra hot":""}${B.removed[h].size?` (no ${[...B.removed[h]].join(", ").toLowerCase()})`:""} ✕</button>`:"").join("")) + (B.mozz?(X("Mozzarella")?`<button class="picked" data-extra="Mozzarella">Extra cheese ✕</button>`:""):`<button class="picked" data-mozz>No mozzarella ✕</button>`)
-    + (B.base==="Red Sauce"&&X("Red Sauce")?`<button class="picked" data-extra="Red Sauce">Extra red sauce ✕</button>`:"")
-    + tops.map(t=>BASES.includes(t)&&t===B.base ? `<button class="picked" data-base="Red Sauce">${xl(t)}${esc(t)} base ✕</button>` : `<button class="picked" data-top="${esc(t)}">${xl(t)}${esc(t)}${sl(t)} ✕</button>`).join("");
-  drawPizza();
-}
-function wireBuilder(){
-  document.body.insertAdjacentHTML("afterbegin", DEFS);
-  document.addEventListener("click",e=>{
-    const sb=e.target.closest("[data-side]"); if (sb){ B.side.set(sb.dataset.for, sb.dataset.side); B.justAdded=sb.dataset.for; renderBuilder(); return; }
-    const xh=e.target.closest("[data-xhot]"); if (xh){ e.preventDefault(); const h=xh.dataset.xhot, sets = B.halves.L===B.halves.R ? ["L","R"] : [h];
-      const on=!B.extraHot.has(h); sets.forEach(k=> on ? B.extraHot.add(k) : B.extraHot.delete(k)); B.justAdded="half"+h; renderBuilder(); return; }
-    const rm=e.target.closest("[data-rm-half]"); if (rm){ e.preventDefault(); const h=rm.dataset.rmHalf, t=rm.dataset.rm, sets = B.halves.L===B.halves.R ? ["L","R"] : [h];
-      const on = !B.removed[h].has(t); sets.forEach(k=> on ? B.removed[k].add(t) : B.removed[k].delete(t)); renderBuilder(); return; }
-    const hc=e.target.closest("[data-half-clear]"); if (hc){ [...hc.dataset.halfClear].forEach(h=>{ B.halves[h]=""; B.removed[h]=new Set(); }); renderBuilder(); return; }
-    const bk=e.target.closest("[data-bake]"); if (bk){ B.bake=bk.dataset.bake; renderBuilder(); return; }
-    const xb=e.target.closest("[data-extra]"); if (xb){ const k=xb.dataset.extra; if(B.extra.has(k)) B.extra.delete(k); else { B.extra.add(k); B.justAdded="x"+k; } renderBuilder(); return; }
-    const bs=e.target.closest("[data-base]"); if (bs){ B.extra.delete(B.base); B.base=bs.dataset.base; B.justAdded=B.base; renderBuilder(); return; }
-    if (e.target.closest("[data-mozz]")){ B.mozz=!B.mozz; if(!B.mozz) B.extra.delete("Mozzarella"); if(B.mozz) B.justAdded="Mozzarella"; renderBuilder(); return; }
-    const s=e.target.closest("[data-size]"), c=e.target.closest("[data-crust]"), t=e.target.closest("[data-top]");
-    if (s && !s.disabled){ B.size=s.dataset.size; renderBuilder(); }
-    else if (c){ B.crust=c.dataset.crust; if (B.crust!=="regular") B.size="s"; renderBuilder(); }
-    else if (t){ const k=t.dataset.top; if(B.tops.has(k)){ B.tops.delete(k); B.extra.delete(k); B.side.delete(k); } else { B.tops.add(k); B.justAdded=k; } renderBuilder(); }
-  });
-  document.addEventListener("change",e=>{ const sel=e.target.closest("[data-half]"); if(!sel) return;
-    B.halves[sel.dataset.half]=sel.value; B.justAdded="half"+sel.dataset.half;
-    B.removed[sel.dataset.half]=new Set(B.halves.L && B.halves.L===B.halves.R ? B.removed[sel.dataset.half==="L"?"R":"L"] : []);
-    if (B.halves.L && B.halves.R){ B.extra.delete(B.base); B.base="Red Sauce"; }
-    renderBuilder(); });
-  $("#bAdd").addEventListener("click",()=>{ const spec=toSpec(); addToCart({kind:"byo", spec, name:"Build Your Own Pizza", detail:PH.byoDetail(spec), price:PH.byoPrice(spec), qty:1}); });
-  $("#bReset").addEventListener("click",()=>{B.size="m";B.crust="regular";B.bake="Regular";B.halves={L:"",R:""};B.removed={L:new Set(),R:new Set()};B.extraHot=new Set();B.base="Red Sauce";B.mozz=true;B.tops.clear();B.extra.clear();B.side.clear();renderBuilder();});
-}
-
-
-/* ============================ MORE FOOD (orderable menu) ============================ */
-/* Option group types:
-   one  : pick one.  If "set" is true the option price REPLACES the base price (sizes); otherwise it's added.
-   many : pick any, each adds its price.
-   cups : extra sauce / dressing cups with Small and Large steppers.
-   tops : extra pizza toppings (price follows the chosen pizza size). */
-/* menu items, options and prices live in pricing.js (shared with the checkout server) */
 let moreCat = "specials";
 function fromPrice(it){ const set=(it.g||[]).find(g=>g.set); return set ? Math.min(...set.o.map(o=>o[1])) : it.p; }
 function renderMore(){
@@ -1703,102 +1409,10 @@ function renderMore(){
   $("#moreGrid").innerHTML = MORE.map((it,i)=>it.cat!==moreCat?"":`<div class="mf">
     <div class="mf-top"><h4>${esc(it.n)}${(it.tags||[]).includes("NEW")?' <span class="new-pill">NEW</span>':""}</h4><span class="p">${(it.g||[]).some(g=>g.set)?"from ":""}${money(fromPrice(it))}</span></div>
     ${it.d?`<p class="d">${esc(it.d)}</p>`:""}
-    <div class="tags">${(it.g||[]).filter(g=>g.t!=="one"||!g.set).slice(0,3).map(g=>`<span>${esc(g.t==="cups"?"Extra sauce":g.t==="tops"?"Add toppings":/crisp|toast|Bake|like/i.test(g.n+g.o?.map(o=>o[0]).join(""))?"Crispy option":g.n)}</span>`).join("")}</div>
-    ${it.lunch && !PH.lunchOpen() ? `<button class="btn btn-sm" disabled>Available Mon–Fri 11–2</button>` : `<button class="btn btn-fire btn-sm" data-mi="${i}">${(it.g||[]).length?"Customize & add":"＋ Add"}</button>`}</div>`).join("");
-}
-/* ---- item modal ---- */
-let IM = null;   /* {it, sel:[...], qty} */
-function openItem(i){
-  const it = MORE[i];
-  IM = { it, qty:1, sel:(it.g||[]).map(g=> g.t==="one" ? (g.def||0) : g.t==="many"||g.t==="tops"||g.t==="remove" ? new Set() : {}) };
-  if (!(it.g||[]).length){ addToCart({kind:"item", name:it.n, sel:[], detail:"", price:it.p, qty:1}); return; }
-  $("#imTitle").textContent = it.n; $("#imDesc").textContent = it.d || "";
-  renderItem(); $("#itemModal").classList.add("show"); document.body.style.overflow="hidden";
-}
-/* modal selections -> plain data */
-const selData = ()=> IM.sel.map(v=> v instanceof Set ? [...v] : v);
-const sizeIdx = ()=> PH.sizeIdx(IM.it, selData());
-const itemPrice = ()=> PH.itemPrice(IM.it, selData());
-const itemDetail = ()=> PH.itemDetail(IM.it, selData());
-function renderItem(){
-  const it=IM.it, specCrust = it.cat==="specialty";
-  $("#imBody").innerHTML = it.g.map((g,gi)=>{
-    const v=IM.sel[gi];
-    if (g.t==="one"||g.t==="many") return `<div class="og"><h5>${esc(g.n)}${g.note?`<small>${esc(g.note)}</small>`:""}</h5><div class="opts2">${g.o.map((o,oi)=>{
-      const on = g.t==="one" ? v===oi : v.has(oi);
-      const dis = specCrust && g.n==="Size" && IM.sel[1]!==0 && oi!==1;
-      const pr = o[1]!=null ? (g.set?` <small>${money(o[1])}</small>`:` <small>+${money(o[1])}</small>`) : "";
-      return `<button class="opt ${on?"on":""}" data-g="${gi}" data-o="${oi}" ${dis?"disabled":""}>${esc(o[0])}${pr}</button>`; }).join("")}</div></div>`;
-    if (g.t==="remove") return `<div class="og"><h5>${esc(g.n)}<small>Tap anything you don't want</small></h5><div class="opts2">${g.list.map(t=>`<button class="opt rm ${v.has(t)?"off":""}" data-g="${gi}" data-t="${esc(t)}" aria-pressed="${v.has(t)}">${v.has(t)?"No ":""}${esc(t)}</button>`).join("")}</div></div>`;
-    if (g.t==="tops"){ const tp=SIZES[sizeIdx()].top; return `<div class="og"><h5>${esc(g.n)}<small>+${money(tp)} each</small></h5><div class="opts2">${TOP_CHOICES.map(t=>`<button class="opt ${v.has(t)?"on":""}" data-g="${gi}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`; }
-    if (g.t==="cups") return `<div class="og"><h5>${esc(g.n)}<small>Small ${money(CUP.s)} · Large ${money(CUP.l)}</small></h5>
-      <div class="cup-head"><span></span><span>Small</span><span>Large</span></div><div class="cups">${g.list.map(k=>{ const q=v[k]||{};
-      const st=(sz)=>`<div class="stp ${q[sz]?"has":""}"><button data-g="${gi}" data-cup="${esc(k)}" data-sz="${sz}" data-d="-1" aria-label="Fewer ${sz==="s"?"small":"large"} ${esc(k)}">−</button><b>${q[sz]||0}</b><button data-g="${gi}" data-cup="${esc(k)}" data-sz="${sz}" data-d="1" aria-label="More ${sz==="s"?"small":"large"} ${esc(k)}">+</button></div>`;
-      return `<div class="cup"><span>${esc(k)}</span>${st("s")}${st("l")}</div>`; }).join("")}</div></div>`;
-    return "";
-  }).join("");
-  $("#imQty").textContent = IM.qty;
-  $("#imPrice").textContent = money(itemPrice()*IM.qty);
+    <div class="tags">${(it.g||[]).filter(g=>g.t!=="one"||!g.set).slice(0,3).map(g=>`<span>${esc(g.t==="cups"?"Extra sauce":g.t==="tops"?"Add toppings":/crisp|toast|Bake|like/i.test(g.n+g.o?.map(o=>o[0]).join(""))?"Crispy option":g.n)}</span>`).join("")}</div></div>`).join("");
 }
 function wireMore(){
-  document.addEventListener("click",e=>{
-    const mc=e.target.closest("[data-mc]"); if (mc){ moreCat=mc.dataset.mc; renderMore(); return; }
-    const mi=e.target.closest("[data-mi]"); if (mi){ openItem(+mi.dataset.mi); return; }
-    const mn=e.target.closest("[data-mi-name]"); if (mn){ e.preventDefault(); const i=MORE.findIndex(x=>x.n===mn.dataset.miName); if (i>=0){ const it=MORE[i]; if (it.lunch && !PH.lunchOpen()){ toast("Lunch specials are Mon–Fri, 11 AM–2 PM"); return; } openItem(i); } return; }
-    if (!IM || !e.target.closest("#itemModal")) return;
-    const b=e.target.closest("button"); if(!b) return;
-    if (b.dataset.q){ IM.qty=Math.max(1,Math.min(20,IM.qty+ +b.dataset.q)); renderItem(); return; }
-    if (b.dataset.cup){ const v=IM.sel[+b.dataset.g], k=b.dataset.cup, sz=b.dataset.sz; v[k]=v[k]||{}; v[k][sz]=Math.max(0,Math.min(9,(v[k][sz]||0)+ +b.dataset.d)); renderItem(); return; }
-    if (b.dataset.t){ const v=IM.sel[+b.dataset.g]; v.has(b.dataset.t)?v.delete(b.dataset.t):v.add(b.dataset.t); renderItem(); return; }
-    if (b.dataset.o!=null){ const gi=+b.dataset.g, oi=+b.dataset.o, g=IM.it.g[gi];
-      if (g.t==="one"){ IM.sel[gi]=oi; if (IM.it.cat==="specialty" && g.n==="Crust" && oi!==0) IM.sel[0]=1; }
-      else { const v=IM.sel[gi]; v.has(oi)?v.delete(oi):v.add(oi); }
-      renderItem(); return; }
-  });
-  $("#imAdd").addEventListener("click",()=>{ addToCart({kind:"item", name:IM.it.n, sel:selData(), detail:itemDetail(), price:itemPrice(), qty:IM.qty}); closeItem(); });
-  document.addEventListener("click",e=>{ if (e.target.matches("[data-iclose]")||e.target.id==="itemModal") closeItem(); if (e.target.matches("[data-cclose]")||e.target.id==="cart") closeCart(); });
-}
-function closeItem(){ $("#itemModal").classList.remove("show"); document.body.style.overflow=""; IM=null; }
-
-/* ============================ CART ============================ */
-let CART = []; try { CART = (JSON.parse(ls.get("ph_cart")||"[]") || []).flatMap(c=>{ try { const p=PH.priceLine(c); return [{...c, name:p.name, detail:p.detail, price:p.unit}]; } catch(e){ return []; } }); } catch(e){ CART=[]; }
-function saveCart(){ ls.set("ph_cart", JSON.stringify(CART)); }
-const cartTotal = ()=> Math.round(CART.reduce((a,c)=>a+c.price*c.qty,0)*100)/100;
-function addToCart(item){
-  CART.push(item); saveCart(); renderCart();
-  const f=$("#cartFab"); f.classList.remove("bump"); void f.offsetWidth; f.classList.add("bump");
-  toast(`Added ${item.qty>1?item.qty+" × ":""}${item.name}`);
-}
-function toast(msg){ $$(".toast").forEach(x=>x.remove()); const t=document.createElement("div"); t.className="toast"; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),1800); }
-/* one tap to add a 24 oz soda; more sodas just raise the quantity */
-function addSoda(){
-  const line = CART.find(c=>c.kind==="item" && c.name==="Soda");
-  if (line){ line.qty = Math.min(20, line.qty+1); saveCart(); renderCart(); toast(`Soda × ${line.qty}`); }
-  else addToCart({kind:"item", name:"Soda", sel:[], detail:"24 oz fountain drink", price:PH.findItem("Soda").p, qty:1});
-}
-function renderCart(){
-  const n=CART.reduce((a,c)=>a+c.qty,0);
-  $("#cartFab").classList.toggle("show", n>0); $("#cartCount").textContent=n; $("#cartFabTotal").textContent=money(cartTotal());
-  $("#cartTotal").textContent = money(cartTotal());
-  $("#cartBody").innerHTML = CART.length ? CART.map((c,i)=>`<div class="ci"><b>${esc(c.name)}</b><span class="p">${money(c.price*c.qty)}</span>
-    ${c.detail?`<div class="d">${esc(c.detail)}</div>`:""}
-    <div class="row"><div class="qty"><button data-cq="${i}" data-d="-1" aria-label="Less">−</button><b>${c.qty}</b><button data-cq="${i}" data-d="1" aria-label="More">+</button></div><button class="rm" data-crm="${i}">Remove</button></div></div>`).join("")
-    : `<div class="empty-cart">Your order is empty.<br><br><a class="btn btn-fire btn-sm" href="#builder" data-cclose>Build a pizza</a></div>`;
-  $("#cartCheckout").disabled = !CART.length;
-  const sodas = (CART.find(c=>c.kind==="item" && c.name==="Soda")||{}).qty || 0;
-  $("#sodaUp").innerHTML = CART.length ? `<span>🥤 <b>Add a drink?</b> 24 oz fountain soda · $2.50${sodas?` <small>(${sodas} in your order)</small>`:""}</span><button class="btn btn-fire btn-sm" data-add-soda>＋ Add soda</button>` : "";
-}
-function openCart(){ renderCart(); $("#cart").classList.add("show"); document.body.style.overflow="hidden"; }
-function closeCart(){ $("#cart").classList.remove("show"); document.body.style.overflow=""; }
-function orderText(){ return CART.map(c=>`${c.qty} × ${c.name} — ${money(c.price*c.qty)}${c.detail?"\n    "+c.detail:""}`).join("\n") + `\n\nSubtotal: ${money(cartTotal())} (before tax)`; }
-function wireCart(){
-  document.addEventListener("click",e=>{ if (e.target.closest("[data-add-soda]")){ e.preventDefault(); addSoda(); } });
-  $("#cartFab").addEventListener("click",openCart);
-  document.addEventListener("click",e=>{
-    const q=e.target.closest("[data-cq]"); if (q){ const c=CART[+q.dataset.cq]; c.qty=Math.max(1,Math.min(20,c.qty+ +q.dataset.d)); saveCart(); renderCart(); return; }
-    const r=e.target.closest("[data-crm]"); if (r){ CART.splice(+r.dataset.crm,1); saveCart(); renderCart(); }
-  });
-  $("#cartCheckout").addEventListener("click",()=>{ closeCart(); if (ONLINE_ORDERING) openCheckout(); else openOrder(); });
+  document.addEventListener("click",e=>{ const mc=e.target.closest("[data-mc]"); if (mc){ moreCat=mc.dataset.mc; renderMore(); } });
 }
 
 /* ============================ SEASONINGS ============================ */
@@ -1862,14 +1476,13 @@ function updateCall(){ const s=store(curLoc); $("#mCall").onclick=()=>location.h
 
 /* ============================ ORDER MODAL ============================ */
 function openOrder(preset){
-  if (ONLINE_ORDERING){ if (preset && store(preset)) { curLoc=preset; ls.set("ph_store",preset); } if (CART.length) openCheckout(); else { openCart(); } return; }
   if (preset && store(preset)) showStore(preset);
   else {
     $("#omTitle").textContent = "Pick your store";
     $("#omSub").textContent = "Where are you picking up?";
     $("#omBody").innerHTML = STORES.map(s=>`<button class="pick" data-om="${s.id}">
       <span><b>${esc(s.name)}</b><small>${esc(s.street)}</small></span>
-      <span class="go">Call →</span></button>`).join("");
+      <span class="go">${SQUARE_ORDER_LINKS[s.id] ? "Call or order online →" : "Call →"}</span></button>`).join("");
     $$("#omBody [data-om]").forEach(b=>b.addEventListener("click",()=>showStore(b.dataset.om)));
   }
   showOrderModal();
@@ -1877,85 +1490,14 @@ function openOrder(preset){
 function showOrderModal(){ $("#orderModal").classList.add("show"); document.body.style.overflow="hidden"; }
 function showStore(id){
   const s = store(id); ls.set("ph_store",id); curLoc=id;
-  $("#omTitle").textContent = `Pizza Haus ${s.name}`;
   const sq = SQUARE_ORDER_LINKS[id];
-  $("#omSub").textContent = sq ? (CART.length ? "Order online on our Square ordering page, or call this store and read them your order below." : "Order online for pickup, or give us a call.")
-    : (CART.length ? "Online ordering for this store is coming soon. Call this store and read them your order below." : "Online ordering for this store is coming soon. Call and we'll have it ready for pickup.");
-  $("#omBody").innerHTML = (CART.length ? `<div class="order-sum">${esc(orderText())}</div><button class="btn btn-ghost btn-sm" style="color:var(--char);margin-bottom:10px" id="omCopy">Copy order</button>` : "") + `<div style="display:grid;gap:10px">
+  $("#omTitle").textContent = `Pizza Haus ${s.name}`;
+  $("#omSub").textContent = sq ? "Call the store or order online for pickup." : "Online ordering for this store is coming soon. Call and we'll have it ready for pickup.";
+  $("#omBody").innerHTML = `<div style="display:grid;gap:10px">
       ${sq ? `<a class="btn btn-fire" href="${esc(sq)}" target="_blank" rel="noopener">🛒 Order online</a>` : ""}
       <a class="btn ${sq?"btn-ghost":"btn-fire"}" ${sq?'style="color:var(--char)"':""} href="${telHref(s.phone)}">📞 Call ${esc(s.phone)}</a>
       <button class="btn btn-ghost" style="color:var(--char)" id="omBack">← Different store</button></div>`;
   $("#omBack").addEventListener("click",()=>openOrder());
-  const cp=$("#omCopy"); if (cp) cp.addEventListener("click",()=>{ try{ navigator.clipboard.writeText(orderText()); cp.textContent="Copied ✓"; }catch(e){} });
-}
-
-/* ---------- Online checkout (sends the order to Square) ---------- */
-const CO = { name:"", phone:"", email:"", note:"" };
-try { Object.assign(CO, JSON.parse(ls.get("ph_customer")||"{}")); } catch(e){}
-async function fetchWait(id){
-  try { const r = await fetch(`${API.wait}?store=${encodeURIComponent(id)}`, {cache:"no-store"}); if (r.ok) return await r.json(); } catch(e){}
-  return { ...PH.waitRange(0), canOrder: PH.canOrderNow(PH.WAIT.baseMax) };
-}
-function openCheckout(){
-  $("#omTitle").textContent = "Checkout";
-  $("#omSub").textContent = "Pickup order. You'll pay on Square's secure checkout page.";
-  $("#omBody").innerHTML = `
-    <div class="og" style="margin-top:0"><h5>Pickup store</h5><div class="opts2" id="coStores">${STORES.map(s=>`<button class="opt ${s.id===curLoc?"on":""}" data-co-store="${s.id}">${esc(s.name)}</button>`).join("")}</div></div>
-    <div class="wait-box" id="coWait">Checking the kitchen…</div>
-    <form id="coForm" class="co-form" novalidate>
-      <label>Name<input name="name" autocomplete="name" required maxlength="60" value="${esc(CO.name)}"></label>
-      <label>Phone<input name="phone" type="tel" autocomplete="tel" required inputmode="tel" placeholder="573-555-0123" value="${esc(CO.phone)}"></label>
-      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254" value="${esc(CO.email)}"></label>
-      <label>Notes for the kitchen <small>(optional)</small><textarea name="note" rows="2" maxlength="300">${esc(CO.note)}</textarea></label>
-      <div class="co-sum"><span>${CART.reduce((a,c)=>a+c.qty,0)} item(s)</span><b>${money(cartTotal())}</b></div>
-      <p class="b-note" style="color:var(--muted);margin:0">Subtotal before tax. Tax<span class="fee-online"></span> added on the next page.</p>
-      <p class="co-err" id="coErr" role="alert"></p>
-      <button class="btn btn-fire" id="coGo" type="submit" style="width:100%">Continue to secure payment →</button>
-      <button class="btn btn-ghost btn-sm" type="button" id="coBack" style="color:var(--char);width:100%">← Back to my order</button>
-    </form>`;
-  const loadWait = async ()=>{ const box=$("#coWait"); box.className="wait-box"; box.textContent="Checking the kitchen…";
-    const w = await fetchWait(curLoc); if (!$("#coWait")) return;
-    if (w.online===false){ box.classList.add("closed"); box.innerHTML = `<b>${esc(store(curLoc).name)} doesn't take online orders yet.</b><br>Call <a href="${telHref(store(curLoc).phone)}">${esc(store(curLoc).phone)}</a> to order, or pick another store.`; $("#coGo").disabled=true; }
-    else if (w.canOrder===false){ box.classList.add("closed"); box.innerHTML = `<b>${esc(store(curLoc).name)} isn't taking online orders right now.</b><br>Online ordering runs during store hours, until about ${PH.WAIT.baseMax} minutes before close.`; $("#coGo").disabled=true; }
-    else { box.innerHTML = `⏱ Ready for pickup in about <b>${w.min}–${w.max} minutes</b>${w.active?` <small>(${w.active} order${w.active>1?"s":""} ahead of you)</small>`:""}`; $("#coGo").disabled=false; } };
-  $$("#coStores [data-co-store]").forEach(b=>b.addEventListener("click",()=>{ curLoc=b.dataset.coStore; ls.set("ph_store",curLoc); $$("#coStores .opt").forEach(x=>x.classList.toggle("on",x===b)); loadWait(); }));
-  $("#coBack").addEventListener("click",()=>{ closeOrder(); openCart(); });
-  $("#coForm").addEventListener("submit", submitCheckout);
-  loadWait(); showOrderModal();
-}
-async function submitCheckout(e){
-  e.preventDefault();
-  const f=e.target, err=$("#coErr"), go=$("#coGo");
-  const d = { name:f.name.value.trim(), phone:f.phone.value.trim(), email:f.email.value.trim(), note:f.note.value.trim() };
-  const digits = d.phone.replace(/\D/g,"");
-  err.textContent = !d.name ? "Please enter your name." : !(digits.length===10 || (digits.length===11 && digits[0]==="1")) ? "Please enter a 10-digit phone number." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) ? "Please enter a valid email." : "";
-  if (!err.textContent && CART.some(c=>{ const it=c.kind==="item" && PH.findItem(c.name); return it && it.lunch; }) && !PH.lunchOpen())
-    err.textContent = "Lunch specials are only available Monday–Friday, 11 AM–2 PM. Please remove them from your order.";
-  if (err.textContent) return;
-  Object.assign(CO, d); ls.set("ph_customer", JSON.stringify({name:d.name, phone:d.phone, email:d.email}));
-  go.disabled=true; go.textContent="Sending your order to Square…";
-  try {
-    const r = await fetch(API.checkout, { method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({ store:curLoc, customer:{name:d.name, phone:d.phone, email:d.email}, note:d.note,
-        cart: CART.map(c=> c.kind==="byo" ? {kind:"byo", spec:c.spec, qty:c.qty} : {kind:"item", name:c.name, sel:c.sel, qty:c.qty}) }) });
-    const data = await r.json().catch(()=>({}));
-    if (r.ok && data.url){ ls.set("ph_pending", JSON.stringify({store:curLoc, wait:data.wait})); location.href = data.url; return; }
-    err.innerHTML = `${esc(data.error || "Something went wrong.")} <a href="${telHref(store(curLoc).phone)}">Call ${esc(store(curLoc).phone)}</a>`;
-  } catch(ex){ err.innerHTML = `We couldn't reach online ordering. <a href="${telHref(store(curLoc).phone)}">Call ${esc(store(curLoc).phone)}</a>`; }
-  go.disabled=false; go.textContent="Continue to secure payment →";
-}
-/* back from Square after paying */
-function checkReturn(){
-  const q = new URLSearchParams(location.search); if (q.get("order")!=="success") return;
-  const st = store(q.get("store")) || store(curLoc), w = (q.get("wait")||"").match(/^(\d+)-(\d+)$/);
-  CART=[]; saveCart(); renderCart(); try{ localStorage.removeItem("ph_pending"); }catch(e){}
-  history.replaceState(null,"",location.pathname);
-  $("#omTitle").textContent = "Thank you! Your order is in 🍕";
-  $("#omSub").textContent = "";
-  $("#omBody").innerHTML = `<div class="wait-box">Pickup at <b>Pizza Haus ${esc(st.name)}</b>, ${esc(st.street)}${w?`<br>⏱ Ready in about <b>${w[1]}–${w[2]} minutes</b>`:""}</div>
-    <p style="color:var(--muted);font-size:.9rem">Questions about your order? <a href="${telHref(st.phone)}">Call ${esc(st.phone)}</a></p>
-    <button class="btn btn-fire" data-close style="width:100%">Done</button>`;
-  showOrderModal();
 }
 function closeOrder(){ $("#orderModal").classList.remove("show"); document.body.style.overflow=""; }
 
@@ -2301,7 +1843,7 @@ function renderFooter(){
 }
 
 /* ============================ INIT ============================ */
-renderStatus(); renderMenu(); filterMenu(); wireBuilder(); renderBuilder(); renderMore(); wireMore(); wireCart(); renderCart(); renderSeasonings(); renderLocs(); updateCall(); renderGallery(); renderFooter(); renderCatering(); wireCatering(); wireParty(); renderJobs(); wireJobs(); renderAbout(); wireAsk(); route(); checkReturn(); showLatestPost();
+renderStatus(); renderMenu(); filterMenu(); renderMore(); wireMore(); renderSeasonings(); renderLocs(); updateCall(); renderGallery(); renderFooter(); renderCatering(); wireCatering(); wireParty(); renderJobs(); wireJobs(); renderAbout(); wireAsk(); route(); showLatestPost();
 /* credit card fee notes (numbers come from CARD_FEE in pricing.js) */
 (function(){ const F=PH.CARD_FEE, n=[];
   if (F.inStore>0) n.push(`${F.inStore}% credit card fee in store`);
@@ -2316,15 +1858,14 @@ if (location.protocol === "file:") document.addEventListener("click", e=>{ const
 $("#q").addEventListener("input",filterMenu);
 $("#qClear").addEventListener("click",()=>{$("#q").value="";filterMenu();$("#q").focus();});
 document.addEventListener("click",e=>{
-  const o=e.target.closest("[data-order]"); if(o){ e.preventDefault(); if (!o.dataset.order && CART.length) openCart(); else openOrder(o.dataset.order || null); }
+  const o=e.target.closest("[data-order]"); if(o){ e.preventDefault(); openOrder(o.dataset.order || null); }
   if (e.target.matches("[data-close]") || e.target.id==="orderModal") closeOrder();
 });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeOrder(); closeCart(); if(IM) closeItem(); $("#lb").classList.remove("show"); } });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeOrder(); $("#lb").classList.remove("show"); } });
 $("#menuToggle").addEventListener("click",()=>$("#nav").classList.toggle("open"));
 $$("#nav a").forEach(a=>a.addEventListener("click",()=>$("#nav").classList.remove("open")));
 window.addEventListener("scroll",()=>{ const y=window.scrollY; if(y<900) $("#heroBg").style.transform=`scale(1.05) translateY(${y*.25}px)`; },{passive:true});
 setInterval(renderStatus, 60000);
-if (location.protocol !== "file:") fetch(API.checkout, {cache:"no-store"}).then(r=>r.json()).then(d=>{ if (d && d.enabled) ONLINE_ORDERING = true; }).catch(()=>{});
 if (location.protocol !== "file:") fetch(API.ask, {cache:"no-store"}).then(r=>r.json()).then(d=>{ if (!d.enabled) $("#askFab").style.display="none"; }).catch(()=>{});
 </script>
 </body>
