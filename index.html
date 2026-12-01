@@ -20,6 +20,7 @@
   "name": "ShowMeMedia",
   "url": "https://show-me-media.com/",
   "telephone": "+1-573-798-8254",
+  "priceRange": "$$",
   "email": "alex@show-me-media.com",
   "description": "Website development and social media management for small businesses in Jefferson City and Mid-Missouri.",
   "address": {"@type": "PostalAddress", "addressLocality": "Jefferson City", "addressRegion": "MO", "addressCountry": "US"},
@@ -161,6 +162,33 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:500;font-size:15px;margi
 .panel ol{margin:0;padding-left:22px;display:grid;gap:6px}
 .panel textarea{min-height:150px;font-size:15px}
 .panel .row{display:flex;gap:10px;flex-wrap:wrap}
+/* testimonial */
+.quote{margin:0;background:var(--trim);color:#f3eee9;border-radius:22px;padding:clamp(28px,4vw,52px);display:grid;gap:18px}
+.quote svg{width:44px;height:44px}
+.quote blockquote{margin:0}.quote blockquote p{font:400 clamp(20px,2.2vw,26px)/1.45 "Work Sans",system-ui,sans-serif;max-width:900px;color:#fff}
+.quote figcaption{font-size:16px;color:#d9d2dc}.quote figcaption strong{display:block;color:#fff;font-size:18px}
+/* pricing */
+.pricing{background:var(--card)}
+.group{font:600 21px/1.2 "Work Sans",system-ui,sans-serif;margin:36px 0 18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.group span{font-weight:500;font-size:15px;color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.plans.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:840px}
+.plan{background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:10px;position:relative}
+.plan.pick-me{border-color:var(--brick);box-shadow:var(--shadow)}
+.plan .badge{position:absolute;top:-13px;left:22px;background:var(--brick);color:#fff;font-size:13px;font-weight:600;padding:3px 12px;border-radius:999px}
+.plan h4{margin:0;font:600 18px/1.2 "Work Sans",system-ui,sans-serif}
+.price{font:400 42px/1 "Alfa Slab One",Rockwell,Georgia,serif;white-space:nowrap}.price small{font:500 15px/1 "Work Sans",system-ui,sans-serif;color:var(--muted)}
+.blurb{color:var(--muted)}
+.plan ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;flex:1;align-content:start}
+.plan li{padding-left:24px;position:relative;font-size:16px}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--brick);font-weight:700}
+.plan .btn{margin-top:10px}
+.addon{margin-top:18px;color:var(--muted);max-width:880px}.addon strong{color:var(--ink)}
+/* founder */
+.person{display:flex;gap:14px;align-items:center;margin-top:26px}
+.person img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:3px solid var(--bg);box-shadow:var(--shadow);flex:none}
+.person span{font-size:15px;color:var(--muted);line-height:1.45}.person strong{display:block;font-size:18px;color:var(--ink)}
+.person a{color:var(--brick);font-weight:600;text-decoration:none}
 /* sign-off street + footer */
 .signoff{background:linear-gradient(var(--bg),var(--sky-top));padding-top:24px}
 .scene{display:block;width:100%;height:clamp(170px,33.4vw,430px)}
@@ -179,8 +207,8 @@ footer .fine{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,
 /* phone action bar */
 .mbar{display:none}
 @media(prefers-reduced-motion:reduce){.heart,.bubble{animation:none}.bubble{opacity:0}html{scroll-behavior:auto}}
-@media(max-width:980px){.hero-grid,.how-top,.local{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.contact .grid,.work{grid-template-columns:minmax(0,1fr)}.collage{max-width:620px}.navphone{display:none}}
-@media(max-width:700px){.links{order:3;width:100%;margin:0;overflow-x:auto;gap:18px;font-size:15px}.links a{flex:none}.nav .btn{margin-left:auto}.svc{grid-template-columns:minmax(0,1fr)}footer .cols{grid-template-columns:minmax(0,1fr)}
+@media(max-width:980px){.plans{grid-template-columns:minmax(0,1fr)}.hero-grid,.how-top,.local{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.contact .grid,.work{grid-template-columns:minmax(0,1fr)}.collage{max-width:620px}.navphone{display:none}}
+@media(max-width:700px){.plans.two{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%;margin:0;overflow-x:auto;gap:18px;font-size:15px}.links a{flex:none}.nav .btn{margin-left:auto}.svc{grid-template-columns:minmax(0,1fr)}footer .cols{grid-template-columns:minmax(0,1fr)}
   .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);transition:transform .25s}
   .mbar .btn{flex:1}.mbar.hide{transform:translateY(110%)}body{padding-bottom:72px}}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.logo{font-size:19px}.sticker{right:0;top:4%;max-width:200px;font-size:14px;padding:10px 12px}.collage .small{border-width:4px}}
@@ -194,7 +222,7 @@ footer .fine{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,
       ShowMeMedia
     </a>
     <div class="links">
-      <a href="#services">Services</a><a href="#how">How it works</a><a href="#work">Work</a><a href="#faq">Questions</a>
+      <a href="#services">Services</a><a href="#how">How it works</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a>
     </div>
     <a class="navphone" href="tel:+15737988254">(573) 798-8254</a>
     <a class="btn main" href="#contact">Free mockup</a>
@@ -239,7 +267,7 @@ footer .fine{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,
         <div class="body">
           <h3>Social media management</h3>
           <p>Regular posts that sound like you, so your pages stay active without you having to think about them every day.</p>
-          <ul><li>Content calendar and posting on Facebook, Instagram and TikTok</li><li>Short videos and Reels edited from your photos and clips</li><li>Comment and message replies</li><li>A plain-English results report every month</li></ul>
+          <ul><li>Content calendar and posting on Facebook, Instagram and TikTok</li><li>Short videos and Reels edited from your photos and clips</li><li>Comment and message replies</li><li>Local Facebook and Instagram ads that get your phone ringing</li><li>A plain-English results report every month</li></ul>
         </div>
       </article>
     </div>
@@ -268,6 +296,7 @@ footer .fine{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,
       <h2>Built for the businesses on your street</h2>
       <p>ShowMeMedia is based right here in Jefferson City. You work directly with Alex from your first mockup to launch day, so nothing gets lost in a hand-off, and you always know who to call.</p>
       <div class="chips"><span>Restaurants and cafes</span><span>Salons and barbers</span><span>Contractors and trades</span><span>Auto shops</span><span>Retail shops</span><span>Churches and nonprofits</span><span>Farms and ag businesses</span><span>Gyms and studios</span></div>
+      <div class="person"><img src="assets/alex.webp" width="495" height="619" alt="Alex, founder of ShowMeMedia" loading="lazy"><span><strong>Alex</strong>Founder, ShowMeMedia<br><a href="tel:+15737988254">(573) 798-8254</a></span></div>
     </div>
   </div>
 </section>
@@ -328,10 +357,71 @@ footer .fine{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,
   </div>
 </section>
 
+<section class="band" id="clients" style="padding-top:0">
+  <div class="wrap">
+    <figure class="quote">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="var(--brick)" d="M6 38V26c0-9 4-15 13-18l2 4c-5 2-7 5-7 10h7v16zm24 0V26c0-9 4-15 13-18l2 4c-5 2-7 5-7 10h7v16z"/></svg>
+      <blockquote><p>He did a fabulous job getting customers to my phone. The ads and videos got many views in the area and brought in clients I would have never had. All I had to do was send him pictures and videos, and the rest was taken care of. I'm looking into the website next!</p></blockquote>
+      <figcaption><strong>Max Pope</strong>Max Pressure Washing Co.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band pricing" id="pricing">
+  <div class="wrap">
+    <div class="head"><h2>Simple, flat pricing</h2><p>Launch prices for Mid-Missouri businesses. Your free mockup always comes first, and you get a flat price before any work starts.</p></div>
+    <h3 class="group">Websites <span>one-time price</span></h3>
+    <div class="plans">
+      <article class="plan">
+        <h4>Starter</h4>
+        <p class="price">$750</p>
+        <p class="blurb">A clean, fast site that gets you found.</p>
+        <ul><li>Up to 3 pages</li><li>Looks great on every phone</li><li>Contact form that emails you</li><li>Google Business Profile setup</li></ul>
+        <a class="btn ghost" href="#contact" data-need="A website">Get my free mockup</a>
+      </article>
+      <article class="plan pick-me"><span class="badge">Recommended</span>
+        <h4>Business</h4>
+        <p class="price">$1,500</p>
+        <p class="blurb">For businesses that take bookings or orders.</p>
+        <ul><li>Up to 6 pages</li><li>Online booking, ordering or payments, including Square</li><li>Photo gallery and reviews section</li><li>Local search setup for your town</li></ul>
+        <a class="btn ghost" href="#contact" data-need="A website">Get my free mockup</a>
+      </article>
+      <article class="plan">
+        <h4>Custom</h4>
+        <p class="price">$2,500<small> and up</small></p>
+        <p class="blurb">Multiple locations or custom features, like the Pizza Haus site.</p>
+        <ul><li>Several locations or menus</li><li>Online ordering and booking calendars</li><li>Custom tools built around how you work</li><li>Everything in Business</li></ul>
+        <a class="btn ghost" href="#contact" data-need="A website">Get my free mockup</a>
+      </article>
+    </div>
+    <p class="addon"><strong>Care plan, $49 a month:</strong> hosting, security, backups and small updates whenever you need them. Month to month.</p>
+    <h3 class="group">Social media <span>monthly, no contract</span></h3>
+    <div class="plans two">
+      <article class="plan">
+        <h4>Starter</h4>
+        <p class="price">$350<small> /month</small></p>
+        <p class="blurb">Stay active without thinking about it.</p>
+        <ul><li>Facebook and Instagram</li><li>8 posts a month</li><li>Captions and hashtags written for you</li><li>Monthly results report</li></ul>
+        <a class="btn ghost" href="#contact" data-need="Social media management">Get started</a>
+      </article>
+      <article class="plan pick-me"><span class="badge">Recommended</span>
+        <h4>Growth</h4>
+        <p class="price">$650<small> /month</small></p>
+        <p class="blurb">More reach, more calls.</p>
+        <ul><li>Facebook, Instagram and TikTok</li><li>12 posts and 4 short videos or Reels a month</li><li>Comment and message replies</li><li>Monthly results report</li></ul>
+        <a class="btn ghost" href="#contact" data-need="Social media management">Get started</a>
+      </article>
+    </div>
+    <p class="addon"><strong>Local ads add-on, $150 a month plus your ad budget:</strong> we set up and run Facebook and Instagram ads aimed at your area. Your ad budget is paid straight to Meta.</p>
+    <p class="addon"><strong>Bundle:</strong> get a website and any social plan together, and your first 3 months of the care plan are free.</p>
+  </div>
+</section>
+
 <section class="band" id="faq" style="padding-top:0">
   <div class="wrap"><div class="faq">
     <div class="head"><h2>Questions we get</h2></div>
-    <details><summary>How much does a website cost?</summary><p>It depends on what you need, so you get a flat price up front, after you've seen your free mockup.</p></details>
+    <details><summary>How much does a website cost?</summary><p>Websites start at $750 and social media management starts at $350 a month (see <a href="#pricing">Pricing</a>). You get a flat price up front, after you've seen your free mockup.</p></details>
+    <details><summary>Do I have to sign a long contract?</summary><p>No. Website builds are a one-time price. Social media and care plans are month to month.</p></details>
     <details><summary>Is the mockup really free?</summary><p>Yes. If you don't love it, you don't owe us anything.</p></details>
     <details><summary>What if I don't have a website at all?</summary><p>No problem. We'll start from scratch using your photos, your logo and your Facebook page if you have them.</p></details>
     <details><summary>Can you just run our Facebook and Instagram?</summary><p>Yes. Social media management works on its own or together with a website.</p></details>
@@ -469,7 +559,7 @@ footer .fine{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,
       </div>
       <div>
         <h3>Explore</h3>
-        <ul><li><a href="#services">Services</a></li><li><a href="#how">How it works</a></li><li><a href="#work">Recent work</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Free mockup</a></li></ul>
+        <ul><li><a href="#services">Services</a></li><li><a href="#how">How it works</a></li><li><a href="#work">Recent work</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Free mockup</a></li></ul>
       </div>
       <div>
         <h3>Contact</h3>
@@ -581,6 +671,12 @@ footer .fine{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,
   });
   document.getElementById("edit").addEventListener("click", () => { done.hidden = true; form.hidden = false; document.getElementById("copy-note").textContent = ""; });
   document.getElementById("again").addEventListener("click", () => { sent.hidden = true; form.hidden = false; form.elements.name.focus(); });
+
+  /* plan buttons pick the matching "What do you need?" option */
+  document.querySelectorAll("[data-need]").forEach(a => a.addEventListener("click", () => {
+    const r = form.querySelector('input[name=need][value="' + CSS.escape(a.dataset.need) + '"]');
+    if (r) r.checked = true;
+  }));
 
   /* phone action bar: hide it while the form is on screen */
   const bar = document.getElementById("mbar");
