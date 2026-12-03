@@ -661,7 +661,28 @@ nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 .75r
 
 /* hero: flat char, real photos, giant sentence */
 .hero{min-height:calc(100svh - 72px);display:flex;flex-direction:column}
-.hero-bg{background:var(--char)!important;transform:none!important}
+/* outer space behind the hero (Alex's request, Dec 2026) */
+.hero{background:#0b0a10}
+.hero-bg{inset:-6% 0;background:
+  radial-gradient(42% 46% at 80% 40%,rgba(168,50,30,.42),transparent 72%),radial-gradient(70% 22% at 40% 30%,rgba(140,90,200,.12),transparent 70%),
+  radial-gradient(30% 34% at 64% 70%,rgba(224,117,31,.16),transparent 70%),
+  radial-gradient(38% 40% at 6% 96%,rgba(120,70,160,.16),transparent 72%),
+  url(/assets/space/stars-far.svg) 0 0/700px 700px repeat,#0b0a10!important;will-change:transform}
+.hero-bg::before,.hero-bg::after{content:"";position:absolute;inset:0;pointer-events:none}
+.hero-bg::before{background:url(/assets/space/stars-near.svg) 120px 40px/1100px 1100px repeat;animation:twinkle 5s ease-in-out infinite alternate}
+.hero-bg::after{background:url(/assets/space/stars-far.svg) 300px 260px/980px 980px repeat;opacity:.55;animation:drift 240s linear infinite}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+@keyframes drift{to{background-position:-680px 260px}}
+.comet{position:absolute;z-index:1;top:12%;left:58%;width:180px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,236,214,.95));transform:rotate(-24deg) translateX(0);opacity:0;animation:comet 11s ease-in 3s infinite;pointer-events:none}
+@keyframes comet{0%,86%{opacity:0;transform:rotate(-24deg) translateX(0)}88%{opacity:1}97%{opacity:0;transform:rotate(-24deg) translateX(-520px)}100%{opacity:0}}
+.planet{position:absolute;z-index:1;pointer-events:none;width:min(980px,92vw);aspect-ratio:1;right:-18%;bottom:-62%;background:url(/assets/space/planet.svg) center/contain no-repeat;animation:spin 180s linear infinite}
+.moon{position:absolute;z-index:1;pointer-events:none;width:clamp(40px,5vw,72px);aspect-ratio:1;left:56%;top:10%;background:url(/assets/space/moon.svg) center/contain no-repeat;animation:bob 9s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hero .wrap,.ticker{position:relative;z-index:2}
+.ticker{background:rgba(11,10,16,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (max-width:980px){.planet{width:150vw;right:-70%;bottom:-38%}.moon{left:auto;right:8%;top:4%}}
+@media (prefers-reduced-motion:reduce){.hero-bg{transform:none!important}.comet{display:none}}
 .hero::after{display:none}
 .hero .wrap{flex:1;width:100%;align-items:center;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,6vw,88px);gap:clamp(36px,5vw,80px)}
 @media (min-width:981px){.hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
@@ -677,7 +698,8 @@ nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 .75r
 .hp img{width:100%;height:100%;object-fit:cover}
 .hp-pie{aspect-ratio:427/468;margin-top:22%}
 .hp-sign{aspect-ratio:382/510}
-.hero-art .hero-logo{position:absolute;width:42%;left:-12%;bottom:-9%;order:0;box-shadow:0 0 0 5px var(--brick),0 24px 40px rgba(0,0,0,.55)}
+.hero-art .hero-logo{position:absolute;width:44%;left:-13%;bottom:-10%;order:0;background:#fff;box-shadow:0 0 0 5px var(--brick),0 0 0 11px rgba(245,236,220,.12),0 24px 44px rgba(0,0,0,.6)}
+.hero-art .hero-logo img{width:100%;border-radius:50%}
 @media (max-width:980px){
   .hero{min-height:0}
   .hero .wrap{padding-top:44px;padding-bottom:64px}
@@ -741,7 +763,7 @@ footer .wrap{container-type:inline-size}
 <div class="page" id="page-home">
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-bg" id="heroBg"></div><span class="comet" aria-hidden="true"></span><span class="planet" aria-hidden="true"></span><span class="moon" aria-hidden="true"></span>
   <div class="wrap">
     <div>
       <div class="tag">Hand crimped · Baked on the bricks</div>
@@ -756,7 +778,7 @@ footer .wrap{container-type:inline-size}
     <div class="hero-art">
       <figure class="hp hp-pie"><img src="/assets/pie.webp" width="427" height="468" alt="A Pizza Haus thin crust pizza, hand crimped and baked on the bricks" fetchpriority="high"></figure>
       <figure class="hp hp-sign"><img src="/assets/sign-night.webp" width="382" height="510" alt="The lit Pizza Haus sign at dusk"></figure>
-      <div class="hero-logo"><img src="/assets/pizza-haus-30-years.webp" width="554" height="554" alt="Pizza Haus celebrates 30 years, est. 1993"></div>
+      <div class="hero-logo"><img src="/assets/pizza-haus-badge.webp" width="600" height="600" alt="Pizza Haus logo: hand crimped, baked on the bricks"></div>
     </div>
   </div>
   <div class="ticker" aria-hidden="true"><div class="ticker-track"><div><span>Hand crimped</span><i>✦</i><span>Baked on the bricks</span><i>✦</i><span>Est. 1993</span><i>✦</i><span>Wardsville</span><i>✦</i><span>St. Martins</span><i>✦</i><span>Westphalia</span><i>✦</i><span>Jefferson City</span><i>✦</i></div><div><span>Hand crimped</span><i>✦</i><span>Baked on the bricks</span><i>✦</i><span>Est. 1993</span><i>✦</i><span>Wardsville</span><i>✦</i><span>St. Martins</span><i>✦</i><span>Westphalia</span><i>✦</i><span>Jefferson City</span><i>✦</i></div></div></div>
