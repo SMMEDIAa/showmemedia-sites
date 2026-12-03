@@ -219,6 +219,7 @@ p{margin:0;text-wrap:pretty}
 .chips li{padding:10px 16px;border:1px solid var(--line);border-radius:999px;font-size:16px;background:var(--paper)}
 .person{padding:clamp(24px,3vw,36px);border-radius:28px;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
 .person img{width:120px;height:120px;border-radius:50%;object-fit:cover}
+.person img.badge-img{object-fit:contain}
 .person strong{display:block;margin-top:20px;font:400 28px/1.1 var(--display)}
 .person p{margin-top:8px;color:var(--muted)}
 .person .link{margin-top:12px;color:var(--brick)}
@@ -362,6 +363,7 @@ html,body{overflow-x:clip}
 .tape i{font:italic 400 1em/1 var(--serif);color:var(--cream);opacity:.8}
 @keyframes tape{to{transform:translateX(-50%)}}
 .person img{width:150px;height:200px;border-radius:999px;object-fit:cover}
+.person img.badge-img{width:150px;height:150px;border-radius:50%;object-fit:contain;filter:drop-shadow(0 14px 24px rgba(31,27,46,.25))}
 
 /* phone action bar */
 .mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:none;gap:10px;padding:8px;border-radius:999px;background:rgba(22,19,31,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .3s var(--ease),opacity .3s}
@@ -577,7 +579,7 @@ html,body{overflow-x:clip}
       <ul class="chips"><li>Restaurants and cafes</li><li>Salons and barbers</li><li>Contractors and trades</li><li>Auto shops</li><li>Retail shops</li><li>Churches and nonprofits</li><li>Farms and ag businesses</li><li>Gyms and studios</li></ul>
     </div>
     <div class="person">
-      <img src="assets/alex.webp" width="360" height="360" alt="Alex, founder of ShowMeMedia" loading="lazy">
+      <img class="badge-img" src="assets/logo-badge.webp" width="360" height="360" alt="ShowMeMedia logo" loading="lazy">
       <strong>Alex</strong>
       <p>Founder, ShowMeMedia. Your mockup, your launch and your calls all go through me.</p>
       <a class="link" href="tel:+15737988254">(573) 798-8254 <span class="ar" aria-hidden="true">↗</span></a>
