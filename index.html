@@ -809,7 +809,7 @@ html,body{overflow-x:clip}
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 20000);
-      const res = await fetch("/api/quote", {
+      const res = await fetch("api/quote", {
         method: "POST", headers: { "Content-Type": "application/json" }, signal: ctrl.signal,
         body: JSON.stringify({ ...d, company_site: form.elements.company_site.value, elapsed: Date.now() - loadedAt })
       });
