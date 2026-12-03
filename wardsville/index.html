@@ -3,8 +3,7 @@
 <title>Pizza Haus Wardsville | Thin Crust Pizza in Jefferson City, MO</title><meta name="description" content="Hand-crimped thin crust pizza baked on the bricks at Pizza Haus Wardsville, 6324 State Hwy B, Jefferson City, MO 65101. Call 573-635-8411. Open Sun–Thu 11 AM–9 PM, Fri–Sat 11 AM–10 PM.">
 <link rel="canonical" href="https://pizzahaus.org/wardsville/"><link rel="icon" href="/assets/logo-dark.png">
 <meta property="og:title" content="Pizza Haus Wardsville | Thin Crust Pizza in Jefferson City, MO"><meta property="og:description" content="Hand-crimped thin crust pizza baked on the bricks at Pizza Haus Wardsville, 6324 State Hwy B, Jefferson City, MO 65101. Call 573-635-8411. Open Sun–Thu 11 AM–9 PM, Fri–Sat 11 AM–10 PM."><meta property="og:image" content="https://pizzahaus.org/assets/pie.webp"><meta property="og:url" content="https://pizzahaus.org/wardsville/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1c1816">
 <script type="application/ld+json">{"@type": "Restaurant", "@id": "https://pizzahaus.org/wardsville/#restaurant", "name": "Pizza Haus - Wardsville", "url": "https://pizzahaus.org/wardsville/", "telephone": "+15736358411", "priceRange": "$", "servesCuisine": ["Pizza", "Italian", "Wings", "Sandwiches"], "image": ["https://pizzahaus.org/assets/pie.webp", "https://pizzahaus.org/assets/crew.webp"], "logo": "https://pizzahaus.org/assets/logo-dark.png", "address": {"@type": "PostalAddress", "streetAddress": "6324 State Hwy B", "addressLocality": "Jefferson City", "addressRegion": "MO", "postalCode": "65101", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 38.4896735, "longitude": -92.1767941}, "hasMap": "https://maps.google.com/?cid=3082130665615093530", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "11:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "11:00", "closes": "22:00"}], "hasMenu": "https://pizzahaus.org/menu/", "sameAs": ["https://www.instagram.com/pizzahaus_wardsville/"], "parentOrganization": {"@id": "https://pizzahaus.org/#org"}}</script>
 <style>:root{--char:#1c1816;--brick:#a8321e;--brick-dk:#86270f;--flame:#e0751f;--cream:#f5ecdc;--paper:#fbf6ec;--ink:#221c19;--muted:#6f625a;--line:#e4d7c1;--green:#2f8a4c;
 --slab:'Alfa Slab One',Georgia,serif;--sans:'Work Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -23,11 +22,32 @@ nav a{color:var(--cream);text-decoration:none;font-weight:600;margin-left:16px;f
 .card h2{font-size:1.4rem;margin-bottom:10px}table{border-collapse:collapse;width:100%}td{padding:6px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:600}
 ul{padding-left:18px;margin:6px 0}.others{padding:0 0 40px}.others a{margin-right:14px;font-weight:700}
 footer{background:var(--char);color:var(--cream);padding:22px 0;font-size:.9rem}footer a{color:var(--cream)}
-@media(max-width:720px){.grid{grid-template-columns:1fr}nav{display:none}}</style></head>
+@media(max-width:720px){.grid{grid-template-columns:1fr}nav{display:none}}
+/* v7 */
+@font-face{font-family:"Alfa Slab One";font-display:swap;src:url(/assets/fonts/alfa-slab-one.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:400;font-display:swap;src:url(/assets/fonts/work-sans-400.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:600;font-display:swap;src:url(/assets/fonts/work-sans-600.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:700 900;font-display:swap;src:url(/assets/fonts/work-sans-700.woff2) format("woff2")}
+:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+header .wrap{min-height:72px}nav a{display:inline-flex;align-items:center;min-height:44px;margin-left:10px;padding:0 6px}
+.brand{min-height:44px}
+.hero .wrap{padding:clamp(56px,9vw,110px) 20px clamp(48px,7vw,88px)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.8rem);line-height:1;margin:14px 0 16px}
+.hero img{opacity:.3}
+.btn{min-height:48px;transition:background-color .15s,color .15s}
+.btn-ghost:hover{background:rgba(245,236,220,.1)}
+.grid{gap:20px;padding:clamp(40px,6vw,72px) 0}
+.card{border-radius:20px;padding:24px}.card h2{font-size:1.6rem}
+.others a{display:inline-flex;align-items:center;min-height:44px}
+footer{padding:28px 0}footer a{display:inline-flex;align-items:center;min-height:44px}
+.brand img{background:var(--cream);border-radius:50%;padding:3px;box-shadow:0 0 0 2px var(--brick)}
+@media(min-width:900px){.hero{min-height:520px;display:flex;align-items:center}.hero .wrap{width:100%}.hero .wrap>*{max-width:560px}
+.hero img{inset:auto;right:max(20px,calc(50% - 470px));top:50%;width:min(360px,34vw);height:auto;aspect-ratio:427/468;transform:translateY(-50%);opacity:1;border-radius:22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}}
+</style></head>
 <body>
-<header><div class="wrap"><a class="brand" href="/"><img src="/assets/logo-dark.png" alt="">PIZZA HAUS</a>
+<header><div class="wrap"><a class="brand" href="/"><img src="/assets/logo-dark.png" width="44" height="44" alt="">PIZZA HAUS</a>
 <nav><a href="/#menu">Menu</a><a href="/#locations">Locations</a><a href="/#catering">Catering</a><a href="/#jobs">Jobs</a></nav></div></header>
-<section class="hero"><img src="/assets/pie.webp" alt="Hand-crimped sausage and bacon pizza"><div class="wrap">
+<section class="hero"><img src="/assets/pie.webp" width="427" height="468" alt="Hand-crimped sausage and bacon pizza"><div class="wrap">
 <div class="tag">Hand crimped · Baked on the bricks</div><h1>Pizza Haus Wardsville</h1><p>6324 State Hwy B, Jefferson City, MO 65101</p>
 <div class="btns"><a class="btn btn-fire" href="https://cash.app/$pizzahausus?a=OWG&amp;rwg_token=ALcMQYYSxzM9MR8i7f3MimEad8JS1ylektFIfbOuryPC4u9B5E9yxzVMCdAvVWbgtRNy1TJtB5YGZIhKJrW_7UwetYy9UJ1bTg%3D%3D" target="_blank" rel="noopener">🛒 Order online</a><a class="btn btn-ghost" href="tel:+15736358411">📞 Call 573-635-8411</a><a class="btn btn-ghost" href="/#menu">View menu</a><a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=Pizza%20Haus%206324%20State%20Hwy%20B,%20Jefferson%20City,%20MO%2065101" target="_blank" rel="noopener">Directions</a></div></div></section>
 <main class="wrap"><div class="grid">
