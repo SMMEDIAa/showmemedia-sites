@@ -10,6 +10,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') ph_json(['enabled' => $key 
 if ($key === '') ph_json(['error' => "Our online helper isn't available right now. Please call your closest store!"], 503);
 
 try {
+  ph_same_origin();
+  if (!ph_rate_ok('ask-all', 400, 86400, true)) ph_json(['error' => "Our helper is taking a break for today. Please call your closest store!"], 429);   // daily cap protects the API bill
   if (!ph_rate_ok('ask', 30, 3600)) ph_json(['error' => "You've asked a lot of questions! Please call your closest store for more help."], 429);
 
   $in = ph_body_json();
@@ -56,7 +58,8 @@ try {
     if (($b['type'] ?? '') !== 'text') continue;
     $answer .= $b['text'];
     foreach ((array)($b['citations'] ?? []) as $c) {
-      if (!empty($c['url'])) $sources[$c['url']] = ['url' => $c['url'], 'title' => (string)($c['title'] ?? $c['url'])];
+      $u = ph_https_url($c['url'] ?? '');
+      if ($u !== '') $sources[$u] = ['url' => $u, 'title' => ph_one_line((string)($c['title'] ?? $u), 120)];
     }
   }
   $answer = trim($answer);

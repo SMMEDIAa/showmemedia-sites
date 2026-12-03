@@ -26,8 +26,8 @@ try {
     if (!$best || strtotime($p['timestamp']) > strtotime($best['timestamp'])) $best = $p;
   }
   $out = $best ? ['source' => 'instagram', 'id' => (string)$best['id'], 'caption' => mb_substr((string)($best['caption'] ?? ''), 0, 280),
-    'url' => (string)($best['permalink'] ?? ''), 'image' => (string)(($best['media_type'] ?? '') === 'VIDEO' ? ($best['thumbnail_url'] ?? '') : ($best['media_url'] ?? '')),
-    'timestamp' => (string)$best['timestamp'], 'username' => (string)($best['username'] ?? '')] : ['id' => ''];
+    'url' => ph_https_url($best['permalink'] ?? ''), 'image' => ph_https_url(($best['media_type'] ?? '') === 'VIDEO' ? ($best['thumbnail_url'] ?? '') : ($best['media_url'] ?? '')),
+    'timestamp' => (string)$best['timestamp'], 'username' => ph_one_line((string)($best['username'] ?? ''), 60)] : ['id' => ''];
   @file_put_contents($cache, json_encode($out));
   if (!$best) { http_response_code(204); exit; }
   ph_json($out);

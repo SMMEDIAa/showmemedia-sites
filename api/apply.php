@@ -11,6 +11,7 @@ const PH_RESUME_TYPES = ['pdf' => 'application/pdf', 'doc' => 'application/mswor
 
 try {
   if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') ph_json(['error' => 'Method not allowed.'], 405);
+  ph_same_origin();
   if (!empty($_POST['bot-field'])) ph_json(['ok' => true]);
 
   $storeId = preg_replace('/^application-/', '', (string)($_POST['form-name'] ?? ''));
@@ -27,6 +28,15 @@ try {
     $ext = strtolower(pathinfo((string)$up['name'], PATHINFO_EXTENSION));
     if ($up['error'] !== UPLOAD_ERR_OK || $up['size'] > 8 * 1024 * 1024) ph_json(['error' => 'That resume file is too big. Please keep it under 8 MB.'], 422);
     if (!isset(PH_RESUME_TYPES[$ext])) ph_json(['error' => 'Resume must be a PDF, Word file or photo.'], 422);
+    if (!is_uploaded_file((string)$up['tmp_name'])) ph_json(['error' => 'Sorry, that resume didn\'t upload. Please try again.'], 422);
+    /* check what the file really is, not just its name */
+    if (class_exists('finfo')) {
+      $real = (string)(new finfo(FILEINFO_MIME_TYPE))->file((string)$up['tmp_name']);
+      $okTypes = ['pdf' => ['application/pdf'], 'doc' => ['application/msword', 'application/vnd.ms-office', 'application/CDFV2', 'application/x-ole-storage'],
+        'docx' => ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/zip', 'application/octet-stream'],
+        'jpg' => ['image/jpeg'], 'jpeg' => ['image/jpeg'], 'png' => ['image/png'], 'heic' => ['image/heic', 'image/heif', 'application/octet-stream']];
+      if (!in_array($real, $okTypes[$ext], true)) ph_json(['error' => 'Resume must be a PDF, Word file or photo.'], 422);
+    }
     $attach[] = ['name' => 'Resume - ' . preg_replace('/[^A-Za-z0-9 ]/', '', $name) . '.' . $ext, 'type' => PH_RESUME_TYPES[$ext],
                  'data' => (string)file_get_contents($up['tmp_name'])];
   }

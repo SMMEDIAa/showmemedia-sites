@@ -5,6 +5,8 @@ DirectoryIndex index.html index.php
 RewriteEngine On
 # Files and folders starting with "_" are private (server code, data)
 RewriteRule (^|/)_ - [F,L]
+# Hidden files and folders (.git, .env and the like) are never served
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
 # Old menu page -> menu section of the home page
 RewriteRule ^menu/?$ /#menu [R=301,NE,L]
 # Pretty API addresses: /api/bookings -> api/bookings.php
@@ -20,4 +22,28 @@ RewriteRule ^api/([a-z-]+)/?$ api/$1.php [L,QSA]
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# ---- Security (Dec 2026 audit) ----
+ServerSignature Off
+# Notes, logs and backups are never served (robots.txt and sitemap.xml still are)
+<FilesMatch "(?i)\.(md|log|bak|old|orig|sql|sqlite|jsonl|ini|sh|lock|dist|swp)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+</IfModule>
+# Preview copies on *.hostingersite.com stay out of search results
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Host "hostingersite\.com$" SMM_PREVIEW
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow" env=SMM_PREVIEW
 </IfModule>

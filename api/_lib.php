@@ -2,6 +2,9 @@
 /* Pizza Haus website: shared server helpers.
    Files whose names start with "_" can't be opened from the web (see .htaccess). */
 declare(strict_types=1);
+/* Never show PHP errors to visitors; they go to the server log instead */
+ini_set('display_errors', '0'); ini_set('display_startup_errors', '0'); ini_set('log_errors', '1');
+header_remove('X-Powered-By');
 date_default_timezone_set('America/Chicago');
 
 /* ---------- Settings (can be overridden in the private config.php) ---------- */
@@ -105,10 +108,24 @@ function ph_clean(?string $s, int $max): string {
 function ph_one_line(?string $s, int $max): string { return ph_clean(str_replace(["\r", "\n"], ' ', (string)$s), $max); }
 function ph_ip(): string { return (string)($_SERVER['REMOTE_ADDR'] ?? '0'); }
 
+/* Form posts must come from our own pages: refuse posts sent from other websites */
+function ph_same_origin(): void {
+  $origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
+  if ($origin === '') return;   // same-origin form posts and older browsers may leave it out
+  $host = strtolower((string)parse_url($origin, PHP_URL_HOST));
+  $self = strtolower(preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')));
+  if ($host === '' || $host !== $self) ph_json(['error' => 'Not allowed.'], 403);
+}
+/* Only keep plain https links that came from outside (search sources, Instagram) */
+function ph_https_url(?string $u): string {
+  $u = trim((string)$u);
+  return preg_match('#^https://[^\s"<>]+$#i', $u) ? $u : '';
+}
+
 /* Simple per-IP limit: max $max hits per $window seconds for a given action */
-function ph_rate_ok(string $action, int $max, int $window): bool {
+function ph_rate_ok(string $action, int $max, int $window, bool $everyone = false): bool {
   $file = ph_private_dir() . '/ratelimit.json';
-  $now = time(); $key = $action . ':' . hash('sha256', ph_ip());
+  $now = time(); $key = $action . ':' . ($everyone ? 'all' : hash('sha256', ph_ip()));
   $ok = true;
   ph_locked_json($file, function (array $d) use ($key, $now, $max, $window, &$ok) {
     foreach ($d as $k => $times) { $d[$k] = array_values(array_filter((array)$times, fn($t) => $t > $now - 86400)); if (!$d[$k]) unset($d[$k]); }
@@ -122,8 +139,10 @@ function ph_rate_ok(string $action, int $max, int $window): bool {
 
 /* Read-modify-write a JSON file under an exclusive lock, so two visitors can't clash */
 function ph_locked_json(string $file, callable $fn) {
+  $new = !is_file($file);
   $fh = fopen($file, 'c+');
   if (!$fh) throw new RuntimeException('Cannot open data file');
+  if ($new) @chmod($file, 0640);   // private data: owner and group only
   try {
     flock($fh, LOCK_EX);
     $raw = stream_get_contents($fh);

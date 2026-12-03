@@ -40,6 +40,7 @@ try {
 
   if ($method !== 'POST') ph_json(['error' => 'Method not allowed.'], 405);
 
+  ph_same_origin();
   $in = ph_body_json();
   if (!empty($in['website'])) ph_json(['ok' => true, 'id' => 'x']);   // spam bot filled the hidden field: pretend it worked
 
