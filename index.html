@@ -35,10 +35,12 @@
 </script>
 <link rel="preload" href="assets/fonts/alfa-slab-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/work-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Alfa Slab One";font-weight:400;font-display:swap;src:url(assets/fonts/alfa-slab-one.woff2) format("woff2")}
 @font-face{font-family:"Work Sans";font-weight:400;font-display:swap;src:url(assets/fonts/work-sans-400.woff2) format("woff2")}
 @font-face{font-family:"Work Sans";font-weight:500;font-display:swap;src:url(assets/fonts/work-sans-500.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/instrument-serif-italic.woff2) format("woff2")}
 @font-face{font-family:"Work Sans";font-weight:600;font-display:swap;src:url(assets/fonts/work-sans-600.woff2) format("woff2")}
 
 :root{
@@ -46,7 +48,7 @@
   --brick:#b8342a; --brick-d:#8f2820; --brick-l:#ec7a6e;
   --muted:#5b5568; --muted-l:#b9b1c2; --line:#e2dad3; --line-d:rgba(243,238,233,.14);
   --ok:#1f7a4d;
-  --display:"Alfa Slab One",Rockwell,Georgia,serif; --text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Alfa Slab One",Rockwell,Georgia,serif; --serif:"Instrument Serif",Georgia,"Times New Roman",serif; --text:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --wrap:1240px; --gut:clamp(20px,5vw,64px); --sec:clamp(88px,11vw,150px);
   --ease:cubic-bezier(.2,.7,.2,1);
 }
@@ -68,7 +70,7 @@ p{margin:0;text-wrap:pretty}
 /* type */
 .d1{font:400 clamp(42px,5.6vw,86px)/1 var(--display);letter-spacing:-.012em}
 .d2{font:400 clamp(36px,5vw,68px)/1.02 var(--display);letter-spacing:-.01em}
-.acc{color:var(--brick)} .dark .acc{color:var(--brick-l)}
+.acc{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.16em;line-height:.9;letter-spacing:-.005em;color:var(--brick)} .dark .acc{color:var(--brick-l)}
 .eyebrow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font:600 14px/1.3 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--brick)}
 .eyebrow b{font-weight:600;color:var(--muted);letter-spacing:.06em}
 .dark .eyebrow{color:var(--brick-l)} .dark .eyebrow b{color:var(--muted-l)}
@@ -309,6 +311,58 @@ footer{padding:clamp(64px,8vw,110px) 0 40px;border-top:1px solid var(--line-d)}
 .fine{margin-top:40px;font-size:14px;color:var(--muted-l)}
 @media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
 
+
+/* v4: services rows */
+.paper{background:var(--paper)}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1.3fr) minmax(0,.75fr);gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
+.big{font:400 clamp(72px,9.5vw,150px)/.82 var(--display);color:transparent;-webkit-text-stroke:2px var(--brick);transition:color .35s var(--ease)}
+.row:hover .big{color:var(--brick)}
+.tagline{font:italic 400 clamp(26px,2.4vw,34px)/1 var(--serif);color:var(--brick)}
+.row h3{margin-top:10px;font:400 clamp(28px,3vw,42px)/1.05 var(--display)}
+.row-copy>p:not(.tagline){margin-top:14px;color:var(--muted);max-width:34em}
+.row ul{margin:20px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.row li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}
+.row li::before{content:"↗";color:var(--brick);font-weight:600}
+.obj{justify-self:end;width:100%;max-width:260px}
+.obj svg{display:block;width:100%;height:auto;transition:transform .5s var(--ease)}
+.row:hover .obj svg{transform:translateY(-8px) rotate(-2deg)}
+@media (max-width:820px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"num obj" "copy copy";row-gap:8px}.big{grid-area:num;align-self:end}.obj{grid-area:obj;max-width:170px}.row-copy{grid-area:copy}}
+@media (hover:none){.big{color:var(--brick)}}
+
+/* v4: start-here picker */
+.picker{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.opts{display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start}
+.opt{min-height:56px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:500 17px/1.2 var(--text);cursor:pointer;text-align:left;transition:background-color .2s,color .2s,transform .15s var(--ease)}
+.opt:hover{background:rgba(31,27,46,.06)}
+.opt:active{transform:scale(.97)}
+.opt[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.answer{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:clamp(24px,3vw,40px);border-radius:28px;background:var(--ink);color:var(--cream)}
+.a-kicker{font:italic 400 28px/1 var(--serif);color:var(--brick-l)}
+.a-text{font-size:clamp(18px,1.6vw,21px);line-height:1.5;min-height:4.5em}
+.answer .btn{margin-top:auto}
+@media (max-width:820px){.picker{grid-template-columns:minmax(0,1fr)}.opt{flex:1 1 auto}}
+
+/* v4: ribbon that draws itself down the page as you scroll */
+main{position:relative}
+.ribbon{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
+.ribbon path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+main>section>.wrap{position:relative;z-index:2}
+
+
+/* v4: floating glass nav pill (idea from Solano Way), tilted tape band (VaynerMedia), capsule portrait (COMO) */
+html,body{overflow-x:clip}
+.nav{padding:12px clamp(10px,2vw,22px) 0}
+.nav .wrap{height:64px;max-width:1240px;padding:0 10px 0 clamp(14px,2vw,22px);border-radius:999px;background:rgba(243,238,233,.05);box-shadow:0 0 0 1px rgba(243,238,233,.1);transition:background-color .3s,box-shadow .3s}
+.nav.solid{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav.solid .wrap{background:rgba(22,19,31,.8);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 0 0 1px rgba(243,238,233,.12),0 14px 34px -14px rgba(0,0,0,.6)}
+.tape{position:relative;z-index:3;margin:-18px -3% -8px;padding:16px 0;background:var(--brick);color:var(--paper);overflow:hidden;transform:rotate(-1.4deg);box-shadow:0 14px 30px -14px rgba(0,0,0,.55)}
+.tape-track{display:flex;width:max-content;animation:tape 38s linear infinite}
+.tape-track>div{display:flex;align-items:center;gap:26px;padding-right:26px;font:400 clamp(22px,2.8vw,38px)/1 var(--display);white-space:nowrap}
+.tape i{font:italic 400 1em/1 var(--serif);color:var(--cream);opacity:.8}
+@keyframes tape{to{transform:translateX(-50%)}}
+.person img{width:150px;height:200px;border-radius:999px;object-fit:cover}
+
 /* phone action bar */
 .mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:none;gap:10px;padding:8px;border-radius:999px;background:rgba(22,19,31,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .3s var(--ease),opacity .3s}
 .mbar .btn{flex:1;min-height:48px}
@@ -362,7 +416,10 @@ footer{padding:clamp(64px,8vw,110px) 0 40px;border-top:1px solid var(--line-d)}
   <a class="scrollcue" href="#work">Scroll <span aria-hidden="true">↓</span></a>
 </header>
 
+<div class="tape" aria-hidden="true"><div class="tape-track"><div><span>Websites</span><i>✦</i><span>Social media</span><i>✦</i><span>Reels</span><i>✦</i><span>Local ads</span><i>✦</i><span>Google Business Profile</span><i>✦</i><span>Free mockup first</span><i>✦</i><span>Jefferson City, MO</span><i>✦</i></div><div><span>Websites</span><i>✦</i><span>Social media</span><i>✦</i><span>Reels</span><i>✦</i><span>Local ads</span><i>✦</i><span>Google Business Profile</span><i>✦</i><span>Free mockup first</span><i>✦</i><span>Jefferson City, MO</span><i>✦</i></div></div></div>
+
 <main id="main">
+<svg class="ribbon" id="ribbon" aria-hidden="true" focusable="false"><path id="rib-sh" stroke="#1f1b2e" stroke-opacity=".14"/><path id="rib-main" stroke="#b8342a"/><path id="rib-hi" stroke="#ec7a6e" stroke-opacity=".55"/></svg>
 <section class="sec dark" id="work">
   <div class="wrap">
     <div class="sec-head">
@@ -422,21 +479,74 @@ footer{padding:clamp(64px,8vw,110px) 0 40px;border-top:1px solid var(--line-d)}
     <div class="sec-head">
       <p class="eyebrow">(02) <b>What we do</b></p>
       <h2 class="d2">Your website and your social media, <span class="acc">handled.</span></h2>
-      <p class="lead">Two services, done properly. Pick one or let us run both so everything looks like one business.</p>
+      <p class="lead">Pick one or let us run all of it, so everything looks like one business.</p>
     </div>
-    <div class="svc">
-      <article>
-        <span class="n">A</span>
-        <h3>Website development</h3>
-        <p>A fast, good-looking site that works on every phone and is built around how your customers find you and buy from you.</p>
-        <ul><li>Custom design that looks like your business, not a template</li><li>Online ordering, booking and payments, including Square</li><li>Google Business Profile setup so you show up in local searches</li><li>Hosting, updates and fixes when you need them</li></ul>
+    <div class="rows">
+      <article class="row">
+        <span class="big" aria-hidden="true">01</span>
+        <div class="row-copy">
+          <p class="tagline">Get found.</p>
+          <h3>Websites</h3>
+          <p>A fast, good-looking site that works on every phone and is built around how your customers find you and buy from you.</p>
+          <ul><li>Custom design that looks like your business, not a template</li><li>Online ordering, booking and payments, including Square</li><li>Hosting, updates and fixes when you need them</li></ul>
+        </div>
+        <div class="obj"><svg viewBox="0 0 240 200" aria-hidden="true"><ellipse cx="120" cy="188" rx="88" ry="8" fill="#1f1b2e" opacity=".14"/><g transform="rotate(-6 120 96)"><rect x="36" y="30" width="172" height="132" rx="16" fill="#1f1b2e"/><rect x="28" y="22" width="172" height="132" rx="16" fill="#fffdfb" stroke="#1f1b2e" stroke-width="3"/><path d="M28 38a16 16 0 0 1 16-16h140a16 16 0 0 1 16 16v12H28z" fill="#b8342a" stroke="#1f1b2e" stroke-width="3"/><circle cx="46" cy="36" r="4" fill="#fffdfb"/><circle cx="60" cy="36" r="4" fill="#fffdfb"/><circle cx="74" cy="36" r="4" fill="#fffdfb"/><rect x="44" y="66" width="86" height="13" rx="6.5" fill="#1f1b2e"/><rect x="44" y="86" width="62" height="8" rx="4" fill="#b9b1c2"/><rect x="44" y="98" width="72" height="8" rx="4" fill="#b9b1c2"/><rect x="44" y="118" width="56" height="22" rx="11" fill="#b8342a"/><rect x="142" y="66" width="44" height="74" rx="10" fill="#ec7a6e" opacity=".55"/><path d="M152 130l10-16 8 10 6-6 10 12z" fill="#b8342a"/></g></svg></div>
       </article>
-      <article>
-        <span class="n">B</span>
-        <h3>Social media management</h3>
-        <p>Regular posts that sound like you, so your pages stay active without you having to think about them every day.</p>
-        <ul><li>Content calendar and posting on Facebook, Instagram and TikTok</li><li>Short videos and Reels edited from your photos and clips</li><li>Comment and message replies</li><li>Local Facebook and Instagram ads that get your phone ringing</li><li>A plain-English results report every month</li></ul>
+      <article class="row">
+        <span class="big" aria-hidden="true">02</span>
+        <div class="row-copy">
+          <p class="tagline">Show up on the map.</p>
+          <h3>Google Business Profile</h3>
+          <p>When someone nearby searches for what you sell, your hours, photos and phone number should be right there.</p>
+          <ul><li>Google Business Profile setup so you show up in local searches</li><li>Your site and your listing say the same thing</li><li>Included with every website plan</li></ul>
+        </div>
+        <div class="obj"><svg viewBox="0 0 240 200" aria-hidden="true"><ellipse cx="120" cy="188" rx="92" ry="8" fill="#1f1b2e" opacity=".14"/><path d="M30 70l58-22 64 22 58-22v112l-58 22-64-22-58 22z" fill="#fffdfb" stroke="#1f1b2e" stroke-width="3" stroke-linejoin="round"/><path d="M88 48v112M152 70v112" stroke="#1f1b2e" stroke-width="3"/><path d="M88 48v112l64 22V70z" fill="#efe6df"/><path d="M40 120c22-10 40 6 62-6s38-2 60 4 30-6 40-10" fill="none" stroke="#ec7a6e" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 11"/><g transform="translate(0 -6)"><path d="M120 36c-24 0-42 18-42 41 0 30 42 70 42 70s42-40 42-70c0-23-18-41-42-41z" fill="#b8342a" stroke="#1f1b2e" stroke-width="3"/><circle cx="120" cy="77" r="15" fill="#fffdfb" stroke="#1f1b2e" stroke-width="3"/><path d="M98 62c4-10 12-16 22-18" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" fill="none"/></g></svg></div>
       </article>
+      <article class="row">
+        <span class="big" aria-hidden="true">03</span>
+        <div class="row-copy">
+          <p class="tagline">Stay seen.</p>
+          <h3>Social media</h3>
+          <p>Regular posts that sound like you, so your pages stay active without you having to think about them every day.</p>
+          <ul><li>Content calendar and posting on Facebook, Instagram and TikTok</li><li>Short videos and Reels edited from your photos and clips</li><li>Comment and message replies, and a plain-English report every month</li></ul>
+        </div>
+        <div class="obj"><svg viewBox="0 0 240 200" aria-hidden="true"><ellipse cx="120" cy="190" rx="70" ry="7" fill="#1f1b2e" opacity=".14"/><g transform="rotate(7 120 100)"><rect x="80" y="14" width="96" height="172" rx="20" fill="#1f1b2e"/><rect x="74" y="8" width="96" height="172" rx="20" fill="#1f1b2e"/><rect x="82" y="22" width="80" height="146" rx="12" fill="#fffdfb"/><circle cx="96" cy="36" r="7" fill="#ec7a6e"/><rect x="108" y="32" width="38" height="7" rx="3.5" fill="#1f1b2e"/><rect x="88" y="50" width="68" height="64" rx="8" fill="#b8342a"/><path d="M96 104l16-22 12 14 8-8 16 16z" fill="#fffdfb" opacity=".85"/><circle cx="140" cy="66" r="6" fill="#fffdfb" opacity=".85"/><path d="M96 130c0-6 9-8 11-2 2-6 11-4 11 2 0 6-11 12-11 12s-11-6-11-12z" fill="#b8342a"/><rect x="126" y="128" width="28" height="7" rx="3.5" fill="#b9b1c2"/><rect x="88" y="148" width="58" height="7" rx="3.5" fill="#b9b1c2"/></g><g transform="translate(176 40)"><path d="M0 14c0-10 15-13 18-3 3-10 18-7 18 3 0 11-18 22-18 22S0 25 0 14z" fill="#ec7a6e" stroke="#1f1b2e" stroke-width="3"/></g></svg></div>
+      </article>
+      <article class="row">
+        <span class="big" aria-hidden="true">04</span>
+        <div class="row-copy">
+          <p class="tagline">Ring the phone.</p>
+          <h3>Local ads</h3>
+          <p>Facebook and Instagram ads aimed at your area, built from the photos and videos you already have.</p>
+          <ul><li>Ads set up and run for your town</li><li>Your ad budget is paid straight to Meta</li><li>Pairs with any social plan</li></ul>
+        </div>
+        <div class="obj"><svg viewBox="0 0 240 200" aria-hidden="true"><ellipse cx="116" cy="188" rx="84" ry="8" fill="#1f1b2e" opacity=".14"/><g transform="rotate(-10 110 100)"><path d="M58 82h26l70-42v124l-70-42H58a14 14 0 0 1-14-14v-12a14 14 0 0 1 14-14z" fill="#b8342a" stroke="#1f1b2e" stroke-width="3" stroke-linejoin="round"/><rect x="150" y="36" width="16" height="132" rx="8" fill="#1f1b2e"/><path d="M70 122l12 44h22l-10-42" fill="#fffdfb" stroke="#1f1b2e" stroke-width="3" stroke-linejoin="round"/><path d="M64 90h18" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></g><path d="M188 70c12 10 12 36 0 46M204 56c20 18 20 56 0 74" fill="none" stroke="#1f1b2e" stroke-width="5" stroke-linecap="round"/></svg></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper" id="start">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">(03) <b>Start here</b></p>
+      <h2 class="d2">What's going on with your business <span class="acc">online?</span></h2>
+      <p class="lead">Pick the one that sounds most like you. We'll tell you straight what we'd do first.</p>
+    </div>
+    <div class="picker">
+      <div class="opts" role="group" aria-label="Pick what sounds like you">
+        <button type="button" class="opt" aria-pressed="false" data-i="0">I don't have a website</button>
+        <button type="button" class="opt" aria-pressed="false" data-i="1">My website looks old</button>
+        <button type="button" class="opt" aria-pressed="false" data-i="2">People can't find me on Google</button>
+        <button type="button" class="opt" aria-pressed="false" data-i="3">My Facebook and Instagram are quiet</button>
+        <button type="button" class="opt" aria-pressed="false" data-i="4">I want my phone to ring more</button>
+        <button type="button" class="opt" aria-pressed="false" data-i="5">I'm not sure</button>
+      </div>
+      <div class="answer" aria-live="polite">
+        <p class="a-kicker">Here's what we'd do</p>
+        <p class="a-text" id="a-text">Tap the one that sounds like you.</p>
+        <a class="btn main" id="a-go" href="#contact">Get my free mockup <span class="ar" aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -444,7 +554,7 @@ footer{padding:clamp(64px,8vw,110px) 0 40px;border-top:1px solid var(--line-d)}
 <section class="sec dark" id="how">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">(03) <b>How it works</b></p>
+      <p class="eyebrow">(04) <b>How it works</b></p>
       <h2 class="d2">See it before you <span class="acc">pay for it.</span></h2>
       <p class="lead">Most agencies ask for a deposit before you've seen anything. We design your homepage first, for free. Here's how it goes, start to finish.</p>
     </div>
@@ -461,7 +571,7 @@ footer{padding:clamp(64px,8vw,110px) 0 40px;border-top:1px solid var(--line-d)}
 <section class="sec" id="local">
   <div class="wrap local">
     <div>
-      <p class="eyebrow">(04) <b>Local</b></p>
+      <p class="eyebrow">(05) <b>Local</b></p>
       <h2 class="d2" style="margin-top:24px">Built for the businesses on <span class="acc">your street.</span></h2>
       <p class="lead">ShowMeMedia is based right here in Jefferson City. You work directly with Alex from your first mockup to launch day, so nothing gets lost in a hand-off, and you always know who to call.</p>
       <ul class="chips"><li>Restaurants and cafes</li><li>Salons and barbers</li><li>Contractors and trades</li><li>Auto shops</li><li>Retail shops</li><li>Churches and nonprofits</li><li>Farms and ag businesses</li><li>Gyms and studios</li></ul>
@@ -478,7 +588,7 @@ footer{padding:clamp(64px,8vw,110px) 0 40px;border-top:1px solid var(--line-d)}
 <section class="sec" id="pricing" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">(05) <b>Pricing</b></p>
+      <p class="eyebrow">(06) <b>Pricing</b></p>
       <h2 class="d2">Simple, <span class="acc">flat pricing.</span></h2>
       <p class="lead">Launch prices for Mid-Missouri businesses. Your free mockup always comes first, and you get a flat price before any work starts.</p>
     </div>
@@ -533,7 +643,7 @@ footer{padding:clamp(64px,8vw,110px) 0 40px;border-top:1px solid var(--line-d)}
 <section class="sec" id="faq" style="padding-top:0">
   <div class="wrap faq">
     <div>
-      <p class="eyebrow">(06) <b>Questions</b></p>
+      <p class="eyebrow">(07) <b>Questions</b></p>
       <h2 class="d2" style="margin-top:24px">Questions <span class="acc">we get.</span></h2>
     </div>
     <div>
@@ -551,7 +661,7 @@ footer{padding:clamp(64px,8vw,110px) 0 40px;border-top:1px solid var(--line-d)}
 <section class="sec dark contact" id="contact">
   <div class="wrap grid">
     <div>
-      <p class="eyebrow">(07) <b>Free mockup</b></p>
+      <p class="eyebrow">(08) <b>Free mockup</b></p>
       <h2 class="d2" style="margin-top:24px">Get your <span class="acc">free mockup.</span></h2>
       <p class="lead">Tell us a little about your business. We'll take a look and come back with a design and a few ideas.</p>
       <ul class="ticks"><li>No cost, no obligation</li><li>Websites, social media, or both</li><li>Local to Mid-Missouri</li></ul>
@@ -748,6 +858,101 @@ footer{padding:clamp(64px,8vw,110px) 0 40px;border-top:1px solid var(--line-d)}
     const io = new IntersectionObserver(es => es.forEach(e => bar.classList.toggle("hide", e.isIntersecting)), { threshold: 0.15 });
     io.observe(document.getElementById("contact"));
   }
+}
+
+{
+  /* start here picker */
+  const OPTS = [
+    ["We'd build your first site from scratch with your photos, your logo and your Facebook page, and show you the homepage before you pay a thing.", "A website"],
+    ["We'd redesign it around how people find you today, fast on every phone, and show you the new homepage first, for free.", "A website"],
+    ["We'd set up your Google Business Profile and build a site made for local search, so your hours and phone number show up when people look nearby.", "A website"],
+    ["We'd post for you every week, with Reels edited from your own photos and clips, and answer comments and messages.", "Social media management"],
+    ["We'd run Facebook and Instagram ads aimed at your town and make sure your site has a tap-to-call button on every screen.", "A website and social media"],
+    ["Send us your business name. We'll take a look and tell you honestly what we'd do first.", "Not sure yet"]
+  ];
+  const opts = [...document.querySelectorAll(".opt")], text = document.getElementById("a-text"), go = document.getElementById("a-go");
+  let pick = -1;
+  opts.forEach(b => b.addEventListener("click", () => {
+    pick = +b.dataset.i;
+    opts.forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+    text.textContent = OPTS[pick][0];
+  }));
+  go.addEventListener("click", () => {
+    if (pick < 0) return;
+    const f = document.getElementById("mockup-form");
+    const r = f.querySelector('input[name=need][value="' + CSS.escape(OPTS[pick][1]) + '"]'); if (r) r.checked = true;
+    const msg = f.elements.message; if (!msg.value.trim()) msg.value = "Start here: " + opts[pick].textContent;
+  });
+}
+{
+  /* ribbon: one brick line that weaves down the margins and crosses between sections, drawn as you scroll */
+  const svg = document.getElementById("ribbon"), main = document.getElementById("main");
+  const pm = document.getElementById("rib-main"), ph = document.getElementById("rib-hi"), psh = document.getElementById("rib-sh");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let len = 0, top = 0, H = 0;
+  const build = () => {
+    const W = main.clientWidth; H = main.scrollHeight; top = main.getBoundingClientRect().top + scrollY;
+    svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    const gut = Math.min(64, Math.max(20, W * .05));
+    const textLeft = (W - Math.min(1240, W)) / 2 + gut;
+    const sw = Math.max(6, Math.min(22, textLeft * .42));
+    const L = textLeft / 2, R = W - L;
+    const amp = Math.max(0, (L - sw / 2 - 6) * .6), wide = W > 1100;
+    const secs = [...main.querySelectorAll(":scope > section")];
+    const f = n => n.toFixed(1);
+    /* a run down one margin: gentle waves, smoothed with Catmull-Rom */
+    const run = (x0, ya, yb, phase) => {
+      const pts = [], n = Math.max(2, Math.round((yb - ya) / 360));
+      for (let k = 0; k <= n; k++) { const y = ya + (yb - ya) * k / n; pts.push([x0 + (k === 0 || k === n ? 0 : amp * Math.sin(k * 1.7 + phase)), y]); }
+      let out = "";
+      for (let k = 0; k < pts.length - 1; k++) {
+        const p0 = pts[Math.max(0, k - 1)], p1 = pts[k], p2 = pts[k + 1], p3 = pts[Math.min(pts.length - 1, k + 2)];
+        out += " C" + f(p1[0] + (p2[0] - p0[0]) / 6) + " " + f(p1[1] + (p2[1] - p0[1]) / 6) + " " + f(p2[0] - (p3[0] - p1[0]) / 6) + " " + f(p2[1] - (p3[1] - p1[1]) / 6) + " " + f(p2[0]) + " " + f(p2[1]);
+      }
+      return out;
+    };
+    let x = R, d = "M" + f(W * .66) + " -20 C" + f(W * .9) + " 10 " + f(R) + " 40 " + f(R) + " 110";
+    let y = 110;
+    secs.forEach((sec, i) => {
+      const cs = getComputedStyle(sec), pb = parseFloat(cs.paddingBottom) || 0;
+      const bottom = sec.offsetTop + sec.offsetHeight;
+      const yEnd = bottom - Math.max(30, pb * .45);
+      d += run(x, y, yEnd, i);
+      if (i === secs.length - 1) return;
+      const next = secs[i + 1], pt = parseFloat(getComputedStyle(next).paddingTop) || 0;
+      const yStart = next.offsetTop + Math.max(30, pt * .45);
+      const nx = x === R ? L : R, dy = yStart - yEnd, mx = (x + nx) / 2, my = (yEnd + yStart) / 2;
+      if (wide && (i === 0 || i === 4) && dy > 120) {
+        /* a curl in the gap between sections */
+        const dir = nx > x ? 1 : -1, r = Math.min(70, dy * .42);
+        d += " C" + f(x) + " " + f(yEnd + dy * .35) + " " + f(mx - dir * 160) + " " + f(my) + " " + f(mx) + " " + f(my);
+        d += " C" + f(mx + dir * r * 1.6) + " " + f(my) + " " + f(mx + dir * r * 1.2) + " " + f(my - r * 1.7) + " " + f(mx) + " " + f(my - r * 1.7);
+        d += " C" + f(mx - dir * r * 1.2) + " " + f(my - r * 1.7) + " " + f(mx - dir * r * 1.6) + " " + f(my) + " " + f(mx) + " " + f(my);
+        d += " C" + f(mx + dir * 160) + " " + f(my) + " " + f(nx) + " " + f(yStart - dy * .35) + " " + f(nx) + " " + f(yStart);
+      } else {
+        d += " C" + f(x) + " " + f(yEnd + dy * .6) + " " + f(nx) + " " + f(yStart - dy * .6) + " " + f(nx) + " " + f(yStart);
+      }
+      x = nx; y = yStart;
+    });
+    [pm, ph, psh].forEach(p => p.setAttribute("d", d));
+    pm.setAttribute("stroke-width", sw); ph.setAttribute("stroke-width", Math.max(1.5, sw * .2)); psh.setAttribute("stroke-width", sw);
+    ph.setAttribute("transform", "translate(" + f(-sw * .2) + " " + f(-sw * .2) + ")");
+    psh.setAttribute("transform", "translate(" + f(sw * .3) + " " + f(sw * .5) + ")");
+    len = pm.getTotalLength();
+    [pm, ph, psh].forEach(p => { p.style.strokeDasharray = len; p.style.strokeDashoffset = still ? 0 : len; });
+    draw();
+  };
+  let ticking = false;
+  const draw = () => {
+    ticking = false; if (still) return;
+    const prog = Math.min(1, Math.max(0, (scrollY + innerHeight * .8 - top) / H));
+    const off = len * (1 - prog);
+    pm.style.strokeDashoffset = off; ph.style.strokeDashoffset = off; psh.style.strokeDashoffset = off;
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
+  addEventListener("load", build);
 }
 </script>
 </body>
