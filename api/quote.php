@@ -7,6 +7,7 @@ const SMM_NEEDS = ['A website', 'Social media management', 'A website and social
 
 try {
   if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') smm_json(['error' => 'Method not allowed.'], 405);
+  smm_same_origin();
   $in = smm_body_json();
 
   // Spam traps: a hidden field people never see, and forms sent faster than a person can type

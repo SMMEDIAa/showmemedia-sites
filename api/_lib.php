@@ -2,6 +2,9 @@
 /* ShowMeMedia website: shared server helpers.
    Files whose names start with "_" can't be opened from the web (see .htaccess). */
 declare(strict_types=1);
+/* Never show PHP errors to visitors; they go to the server log instead */
+ini_set('display_errors', '0'); ini_set('display_startup_errors', '0'); ini_set('log_errors', '1');
+header_remove('X-Powered-By');
 date_default_timezone_set('America/Chicago');
 
 /* ---------- Settings (can be overridden in the private config.php) ---------- */
@@ -63,12 +66,24 @@ function smm_clean($s, int $max): string {
 function smm_one_line($s, int $max): string { return smm_clean(str_replace(["\r", "\n"], ' ', (string)$s), $max); }
 function smm_ip(): string { return (string)($_SERVER['REMOTE_ADDR'] ?? '0'); }
 
+/* Form posts must come from our own pages: refuse posts sent from other websites */
+function smm_same_origin(): void {
+  $origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
+  if ($origin === '') return;
+  $host = strtolower((string)parse_url($origin, PHP_URL_HOST));
+  $self = strtolower(preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')));
+  $self = preg_replace('/^www\./', '', $self); $host = preg_replace('/^www\./', '', $host);
+  if ($host === '' || $host !== $self) smm_json(['error' => 'Not allowed.'], 403);
+}
+
 /* Simple per-IP limit: max $max hits per $window seconds for a given action */
 function smm_rate_ok(string $action, int $max, int $window): bool {
   $file = smm_private_dir() . '/ratelimit.json';
   $now = time(); $key = $action . ':' . hash('sha256', smm_ip());
+  $new = !is_file($file);
   $fh = fopen($file, 'c+');
   if (!$fh) return true;
+  if ($new) @chmod($file, 0640);
   try {
     flock($fh, LOCK_EX);
     $d = json_decode(stream_get_contents($fh) ?: '[]', true);
@@ -86,7 +101,10 @@ function smm_rate_ok(string $action, int $max, int $window): bool {
 function smm_log_lead(array $lead): bool {
   try {
     $line = json_encode($lead + ['received' => date('c')], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n";
-    return @file_put_contents(smm_private_dir() . '/leads.jsonl', $line, FILE_APPEND | LOCK_EX) !== false;
+    $file = smm_private_dir() . '/leads.jsonl'; $new = !is_file($file);
+    $ok = @file_put_contents($file, $line, FILE_APPEND | LOCK_EX) !== false;
+    if ($new) @chmod($file, 0640);   // leads hold names and phone numbers: owner and group only
+    return $ok;
   } catch (Throwable $e) { return false; }
 }
 
