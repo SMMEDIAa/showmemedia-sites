@@ -14,9 +14,9 @@ ErrorDocument 404 /404.html
   RewriteRule (^|/)_ - [F,L]
   RewriteRule \.(md|log|bak|sql|json|py|sh|ini|env|lock)$ - [F,L,NC]
   # Clean URL: /menu -> menu.html
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^menu/?$ menu.html [L]
+  RewriteRule ^menu/$ /menu [R=301,L]
+  RewriteRule ^menu$ menu.html [L]
+  RewriteRule ^index\.html$ / [R=301,L]
 </IfModule>
 
 <IfModule mod_setenvif.c>
