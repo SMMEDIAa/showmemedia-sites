@@ -16,6 +16,7 @@ ErrorDocument 404 /404.html
   # Clean URL: /menu -> menu.html
   RewriteRule ^menu/$ /menu [R=301,L]
   RewriteRule ^menu$ menu.html [L]
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
   RewriteRule ^index\.html$ / [R=301,L]
 </IfModule>
 
