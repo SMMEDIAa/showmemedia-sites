@@ -31,21 +31,23 @@ try {
   $lead = compact('name', 'business', 'reach', 'town', 'need', 'link', 'message');
   $saved = smm_log_lead($lead);
 
-  $text = "New free mockup request from show-me-media.com\n\n"
+  $core = "New free mockup request from show-me-media.com\n\n"
     . "Name: $name\nBusiness: $business\nContact: $reach\n"
     . ($town !== '' ? "Town: $town\n" : '')
     . "Looking for: $need\n"
     . ($link !== '' ? "Current site or page: $link\n" : '')
     . ($message !== '' ? "\nNotes:\n$message\n" : '')
-    . "\nSent " . date('l, F j, Y \a\t g:i A') . " (Central)\n"
-    . ($isEmail ? "Reply to this email to answer them directly.\n" : "Call or text them back at the number above.\n");
+    . "\nSent " . date('l, F j, Y \a\t g:i A') . " (Central)\n";
+  $text = $core . ($isEmail ? "Reply to this email to answer them directly.\n" : "Call or text them back at the number above.\n");
 
   $subject = 'New mockup request: ' . $business . ($town !== '' ? " ($town)" : '');
   $sent = 0;
   foreach ((array)smm_config()['notify_emails'] as $to) {
     if (filter_var($to, FILTER_VALIDATE_EMAIL) && smm_mail((string)$to, $subject, $text, $isEmail ? $reach : null)) $sent++;
   }
-  if ($sent === 0) {
+  // Start the Front Desk task right away when Alex has switched that on (see _lib.php). The email stays as the backup.
+  $started = smm_start_frontdesk($core);
+  if ($sent === 0 && !$started) {
     error_log('[quote] email failed' . ($saved ? ' (saved to leads.jsonl)' : ''));
     smm_json(['error' => 'Sorry, that didn\'t go through.'], 502);
   }

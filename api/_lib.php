@@ -76,10 +76,11 @@ function smm_same_origin(): void {
   if ($host === '' || $host !== $self) smm_json(['error' => 'Not allowed.'], 403);
 }
 
-/* Simple per-IP limit: max $max hits per $window seconds for a given action */
-function smm_rate_ok(string $action, int $max, int $window): bool {
+/* Simple limit: max $max hits per $window seconds for a given action.
+   Counted per visitor (IP) unless $who names one shared counter for everyone. */
+function smm_rate_ok(string $action, int $max, int $window, ?string $who = null): bool {
   $file = smm_private_dir() . '/ratelimit.json';
-  $now = time(); $key = $action . ':' . hash('sha256', smm_ip());
+  $now = time(); $key = $action . ':' . hash('sha256', $who ?? smm_ip());
   $new = !is_file($file);
   $fh = fopen($file, 'c+');
   if (!$fh) return true;
@@ -120,4 +121,69 @@ function smm_mail(string $to, string $subject, string $text, ?string $replyTo = 
   $ok = @mail($to, $subj, $body, $h, '-f' . $from);
   if (!$ok) $ok = @mail($to, $subj, $body, $h);
   return $ok;
+}
+
+/* ---------- Front Desk instant start (optional) ----------
+   A mockup request can start Alex's "ShowMeMedia Front Desk" task on claude.ai right away,
+   so he gets the call script within minutes instead of at the next hourly check.
+   It is switched on by a small text file in the private folder, front-desk-trigger.txt:
+     line 1: the Fire URL      line 2: the token
+   Alex pastes both himself. The token never goes in the website's code, in Drive or in a chat.
+   With no file, or anything wrong in it, nothing is started and the request still reaches Alex by email. */
+function smm_frontdesk_trigger(): ?array {
+  try {
+    $cfg = smm_config();
+    $url = trim((string)($cfg['frontdesk_fire_url'] ?? ''));
+    $token = trim((string)($cfg['frontdesk_fire_token'] ?? ''));
+    if ($url === '' || $token === '') {
+      $file = smm_private_dir() . '/front-desk-trigger.txt';
+      if (!is_file($file)) {
+        @file_put_contents($file, "# Front Desk instant start. Lines that begin with # are ignored.\n"
+          . "# Paste the Fire URL on its own line under this one, then the token on the line after it, and save.\n");
+        @chmod($file, 0640);
+        return null;
+      }
+      $url = ''; $token = '';
+      $raw = (string)preg_replace('/^\xEF\xBB\xBF/', '', (string)@file_get_contents($file, false, null, 0, 4000));
+      foreach (preg_split('/\R/', $raw) ?: [] as $line) {
+        $line = trim($line, " \t\"'");
+        if ($line === '' || $line[0] === '#') continue;
+        if (stripos($line, 'http') === 0) { if ($url === '') $url = $line; }
+        elseif ($token === '') $token = $line;
+      }
+    }
+    $token = trim((string)preg_replace('/^(Authorization:\s*)?Bearer\s+/i', '', $token));
+    $p = parse_url($url);
+    if (!is_array($p) || ($p['scheme'] ?? '') !== 'https' || strtolower((string)($p['host'] ?? '')) !== 'api.anthropic.com') return null;
+    if (!str_ends_with(rtrim((string)($p['path'] ?? ''), '/'), '/fire')) return null;
+    if (!preg_match('/^[\x21-\x7E]{20,400}$/', $token)) return null;
+    return ['url' => $url, 'token' => $token];
+  } catch (Throwable $e) { return null; }
+}
+
+/* Returns true only when the Front Desk task really started */
+function smm_start_frontdesk(string $text): bool {
+  try {
+    $t = smm_frontdesk_trigger();
+    if ($t === null) return false;
+    if (!smm_rate_ok('frontdesk', 12, 3600, 'everyone')) return false;   // never more than 12 starts an hour, whoever sends them
+    $text = mb_substr($text, 0, 4000);
+    if (function_exists('smm_test_fire')) return smm_test_fire($t['url'], $text);  // local tests only
+    if (!function_exists('curl_init')) return false;
+    $ch = curl_init($t['url']);
+    curl_setopt_array($ch, [
+      CURLOPT_POST => true,
+      CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $t['token'], 'anthropic-beta: experimental-cc-routine-2026-04-01',
+                             'anthropic-version: 2023-06-01', 'Content-Type: application/json'],
+      CURLOPT_POSTFIELDS => json_encode(['text' => $text], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
+      CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => false,
+      CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_TIMEOUT => 7,
+    ]);
+    curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+    if ($code >= 200 && $code < 300) return true;
+    error_log('[frontdesk] start failed: HTTP ' . $code);   // the token is never logged
+    return false;
+  } catch (Throwable $e) { error_log('[frontdesk] ' . $e->getMessage()); return false; }
 }
