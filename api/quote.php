@@ -45,13 +45,18 @@ try {
   foreach ((array)smm_config()['notify_emails'] as $to) {
     if (filter_var($to, FILTER_VALIDATE_EMAIL) && smm_mail((string)$to, $subject, $text, $isEmail ? $reach : null)) $sent++;
   }
-  // Start the Front Desk task right away when Alex has switched that on (see _lib.php). The email stays as the backup.
-  $started = smm_start_frontdesk($core);
-  if ($sent === 0 && !$started) {
-    error_log('[quote] email failed' . ($saved ? ' (saved to leads.jsonl)' : ''));
-    smm_json(['error' => 'Sorry, that didn\'t go through.'], 502);
+  // Front Desk instant start (see _lib.php): when Alex has switched it on, this request also starts his Front Desk task.
+  if ($sent > 0) {
+    // The email is out, so thank the visitor first. The start runs right after, and they never wait for it.
+    smm_json_then(['ok' => true], function () use ($core) { smm_start_frontdesk($core); });
   }
-  smm_json(['ok' => true]);
+  // No email went out: starting the Front Desk is now the only way this request reaches Alex today
+  if (smm_start_frontdesk($core)) {
+    error_log('[quote] email failed; the Front Desk was started instead' . ($saved ? ' (saved to leads.jsonl)' : ''));
+    smm_json(['ok' => true]);
+  }
+  error_log('[quote] email failed' . ($saved ? ' (saved to leads.jsonl)' : ''));
+  smm_json(['error' => 'Sorry, that didn\'t go through.'], 502);
 } catch (Throwable $e) {
   error_log('[quote] ' . $e->getMessage());
   smm_json(['error' => 'Sorry, that didn\'t go through.'], 500);

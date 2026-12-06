@@ -54,6 +54,21 @@ function smm_json($data, int $code = 200): never {
   echo json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
   exit;
 }
+/* Send the answer now, then run $after once the visitor already has it (for slow follow-up work).
+   On a server that can't hand the answer over early, $after simply runs first and the answer follows. */
+function smm_json_then($data, callable $after, int $code = 200): never {
+  http_response_code($code);
+  header('Content-Type: application/json; charset=utf-8');
+  header('Cache-Control: no-store');
+  echo json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+  try {
+    ignore_user_abort(true);
+    if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+    elseif (function_exists('litespeed_finish_request')) litespeed_finish_request();
+    $after();
+  } catch (Throwable $e) { error_log('[after] ' . get_class($e)); }
+  exit;
+}
 function smm_body_json(): array {
   $raw = file_get_contents('php://input', false, null, 0, 100000);
   $d = json_decode((string)$raw, true);
@@ -125,11 +140,11 @@ function smm_mail(string $to, string $subject, string $text, ?string $replyTo = 
 
 /* ---------- Front Desk instant start (optional) ----------
    A mockup request can start Alex's "ShowMeMedia Front Desk" task on claude.ai right away,
-   so he gets the call script within minutes instead of at the next hourly check.
-   It is switched on by a small text file in the private folder, front-desk-trigger.txt:
-     line 1: the Fire URL      line 2: the token
-   Alex pastes both himself. The token never goes in the website's code, in Drive or in a chat.
-   With no file, or anything wrong in it, nothing is started and the request still reaches Alex by email. */
+   so he has the call script within minutes instead of at the next hourly check.
+   It is switched on by a small text file in the private folder, front-desk-trigger.txt,
+   holding the task's Fire URL and its token. Alex pastes both himself: the token never goes
+   in the website's code, in Drive or in a chat. With no file, or anything wrong in it,
+   nothing is started and the request still reaches Alex by email. */
 function smm_frontdesk_trigger(): ?array {
   try {
     $cfg = smm_config();
@@ -139,22 +154,32 @@ function smm_frontdesk_trigger(): ?array {
       $file = smm_private_dir() . '/front-desk-trigger.txt';
       if (!is_file($file)) {
         @file_put_contents($file, "# Front Desk instant start. Lines that begin with # are ignored.\n"
-          . "# Paste the Fire URL on its own line under this one, then the token on the line after it, and save.\n");
+          . "# Paste the Fire URL on the next line and the token on the line after it. Then save.\n");
         @chmod($file, 0640);
         return null;
       }
-      $url = ''; $token = '';
+      $perm = @fileperms($file);
+      if ($perm !== false && ($perm & 0777) !== 0640) @chmod($file, 0640);   // it holds a token: owner and group only
       $raw = (string)preg_replace('/^\xEF\xBB\xBF/', '', (string)@file_get_contents($file, false, null, 0, 4000));
+      $keep = [];
       foreach (preg_split('/\R/', $raw) ?: [] as $line) {
-        $line = trim($line, " \t\"'");
-        if ($line === '' || $line[0] === '#') continue;
-        if (stripos($line, 'http') === 0) { if ($url === '') $url = $line; }
-        elseif ($token === '') $token = $line;
+        $line = trim($line);
+        if ($line !== '' && $line[0] !== '#') $keep[] = $line;
+      }
+      $text = implode("\n", $keep);
+      $url = ''; $token = '';
+      // The URL is the first https address; the token is what looks like one, wherever Alex pasted it
+      if (preg_match('~https://[^\s"\'<>]+~i', $text, $m)) { $url = rtrim($m[0], '.,;'); $text = str_replace($m[0], ' ', $text); }
+      if (preg_match('/sk-ant-[A-Za-z0-9_\-]{16,}/', $text, $m)) $token = $m[0];
+      else foreach (preg_split('/\R/', $text) ?: [] as $line) {
+        $line = trim((string)preg_replace('/^(?:(?:authorization|bearer|token)\b[\s:=]*)+/i', '', trim($line, " \t\"'")), " \t\"'");
+        if ($line !== '' && stripos($line, 'http') !== 0) { $token = $line; break; }
       }
     }
-    $token = trim((string)preg_replace('/^(Authorization:\s*)?Bearer\s+/i', '', $token));
+    $token = trim((string)preg_replace('/^(?:(?:authorization|bearer)\b[\s:=]*)+/i', '', $token));
     $p = parse_url($url);
     if (!is_array($p) || ($p['scheme'] ?? '') !== 'https' || strtolower((string)($p['host'] ?? '')) !== 'api.anthropic.com') return null;
+    if (isset($p['user']) || isset($p['pass']) || isset($p['port'])) return null;
     if (!str_ends_with(rtrim((string)($p['path'] ?? ''), '/'), '/fire')) return null;
     if (!preg_match('/^[\x21-\x7E]{20,400}$/', $token)) return null;
     return ['url' => $url, 'token' => $token];
@@ -166,10 +191,14 @@ function smm_start_frontdesk(string $text): bool {
   try {
     $t = smm_frontdesk_trigger();
     if ($t === null) return false;
-    if (!smm_rate_ok('frontdesk', 12, 3600, 'everyone')) return false;   // never more than 12 starts an hour, whoever sends them
+    // Shared limits, whoever sends the requests: at most 6 starts an hour and 20 a day
+    if (!smm_rate_ok('frontdesk', 6, 3600, 'all') || !smm_rate_ok('frontdesk-day', 20, 86400, 'all')) {
+      error_log('[frontdesk] start skipped: the hourly or daily limit is reached');
+      return false;
+    }
     $text = mb_substr($text, 0, 4000);
     if (function_exists('smm_test_fire')) return smm_test_fire($t['url'], $text);  // local tests only
-    if (!function_exists('curl_init')) return false;
+    if (!function_exists('curl_init')) { error_log('[frontdesk] start skipped: this server has no curl'); return false; }
     $ch = curl_init($t['url']);
     curl_setopt_array($ch, [
       CURLOPT_POST => true,
@@ -177,13 +206,14 @@ function smm_start_frontdesk(string $text): bool {
                              'anthropic-version: 2023-06-01', 'Content-Type: application/json'],
       CURLOPT_POSTFIELDS => json_encode(['text' => $text], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
       CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => false,
-      CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_TIMEOUT => 7,
+      CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_TIMEOUT => 6,
     ]);
     curl_exec($ch);
     $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-    curl_close($ch);
+    $errno = curl_errno($ch);
+    unset($ch);
     if ($code >= 200 && $code < 300) return true;
-    error_log('[frontdesk] start failed: HTTP ' . $code);   // the token is never logged
+    error_log('[frontdesk] start failed: HTTP ' . $code . ($errno ? ' (curl ' . $errno . ')' : ''));   // the token is never logged
     return false;
-  } catch (Throwable $e) { error_log('[frontdesk] ' . $e->getMessage()); return false; }
+  } catch (Throwable $e) { error_log('[frontdesk] ' . get_class($e)); return false; }
 }
