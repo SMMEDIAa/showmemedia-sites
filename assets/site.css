@@ -132,7 +132,7 @@ footer{padding:clamp(64px,8vw,110px) 0 40px;border-top:1px solid var(--line-d)}
 .prose p,.prose li{max-width:38em}
 .prose ul{margin:16px 0 0;padding-left:22px}
 .prose li+li{margin-top:8px}
-.prose a{color:var(--brick);font-weight:600}
+.prose a{color:var(--brick);font-weight:600;padding:12px 0}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
 .cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:920px){.cards,.cards.two{grid-template-columns:minmax(0,1fr)}}
