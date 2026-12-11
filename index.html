@@ -21,16 +21,171 @@
 <meta property="og:image:alt" content="ShowMeMedia logo: websites and social media for Mid-Missouri businesses">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "ShowMeMedia",
-  "url": "https://show-me-media.com/",
-  "telephone": "+1-573-798-8254",
-  "priceRange": "$$",
-  "email": "alex@show-me-media.com",
-  "description": "Website development and social media management for small businesses in Jefferson City and Mid-Missouri.",
-  "address": {"@type": "PostalAddress", "addressLocality": "Jefferson City", "addressRegion": "MO", "addressCountry": "US"},
-  "areaServed": [{"@type": "City", "name": "Jefferson City"}, {"@type": "Place", "name": "Mid-Missouri"}]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://show-me-media.com/#business",
+   "name": "ShowMeMedia",
+   "url": "https://show-me-media.com/",
+   "telephone": "+1-573-798-8254",
+   "email": "alex@show-me-media.com",
+   "priceRange": "$$",
+   "description": "Website development and social media management for small businesses in Jefferson City and Mid-Missouri.",
+   "image": "https://show-me-media.com/assets/og-image.png",
+   "logo": "https://show-me-media.com/assets/favicon-192.png",
+   "founder": {
+    "@type": "Person",
+    "name": "Alex",
+    "jobTitle": "Founder"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Jefferson City",
+    "addressRegion": "MO",
+    "addressCountry": "US"
+   },
+   "areaServed": [
+    {
+     "@type": "City",
+     "name": "Jefferson City"
+    },
+    {
+     "@type": "City",
+     "name": "Columbia"
+    },
+    {
+     "@type": "Place",
+     "name": "Lake of the Ozarks"
+    },
+    {
+     "@type": "Place",
+     "name": "Mid-Missouri"
+    }
+   ],
+   "sameAs": [
+    "https://www.instagram.com/showmemediallc/",
+    "https://www.tiktok.com/@showmemediallc"
+   ],
+   "knowsAbout": [
+    "Website design",
+    "Social media management",
+    "Google Business Profile",
+    "Local advertising"
+   ],
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Websites and social media",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "name": "Starter website",
+      "price": "750",
+      "priceCurrency": "USD",
+      "description": "Up to 3 pages, contact form, Google Business Profile setup. One-time price."
+     },
+     {
+      "@type": "Offer",
+      "name": "Business website",
+      "price": "1500",
+      "priceCurrency": "USD",
+      "description": "Up to 6 pages with online booking, ordering or payments. One-time price."
+     },
+     {
+      "@type": "Offer",
+      "name": "Custom website",
+      "price": "2500",
+      "priceCurrency": "USD",
+      "description": "Multiple locations or custom features. Starting price, one time."
+     },
+     {
+      "@type": "Offer",
+      "name": "Starter social media plan",
+      "price": "350",
+      "priceCurrency": "USD",
+      "description": "Facebook and Instagram, 8 posts a month. Monthly, no contract."
+     },
+     {
+      "@type": "Offer",
+      "name": "Growth social media plan",
+      "price": "650",
+      "priceCurrency": "USD",
+      "description": "Facebook, Instagram and TikTok, 12 posts and 4 short videos or Reels a month. Monthly, no contract."
+     }
+    ]
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://show-me-media.com/#website",
+   "url": "https://show-me-media.com/",
+   "name": "ShowMeMedia",
+   "publisher": {
+    "@id": "https://show-me-media.com/#business"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much does a website cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Websites start at $750 and social media management starts at $350 a month (see Pricing). You get a flat price up front, after you've seen your free mockup."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I have to sign a long contract?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Website builds are a one-time price. Social media and care plans are month to month."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the mockup really free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. If you don't love it, you don't owe us anything."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if I don't have a website at all?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No problem. We'll start from scratch using your photos, your logo and your Facebook page if you have them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can you just run our Facebook and Instagram?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Social media management works on its own or together with a website."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where do you work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We're based in Jefferson City and work with businesses across Mid-Missouri, in person or over the phone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens after I send the form?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your request goes straight to Alex. We look at your business online, start on your mockup, and reach out at the phone number or email you gave us to set up a quick call."
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
 <link rel="preload" href="assets/fonts/alfa-slab-one.woff2" as="font" type="font/woff2" crossorigin>
@@ -757,7 +912,7 @@ html,body{overflow-x:clip}
         <div class="trap" aria-hidden="true"><label for="f-site">Leave this empty<input type="text" id="f-site" name="company_site" tabindex="-1" autocomplete="off"></label></div>
         <p class="err" id="f-err" role="alert"></p>
         <button class="btn main" type="submit" id="f-send">Request my free mockup</button>
-        <p class="note">We only use your info to get back to you about your mockup.</p>
+        <p class="note">We only use your info to get back to you about your mockup. <a href="privacy.html">Privacy</a></p>
       </form>
 
       <div class="panel ok" id="sent" tabindex="-1" hidden>
@@ -793,10 +948,10 @@ html,body{overflow-x:clip}
       </div>
       <div>
         <h3>Contact</h3>
-        <ul><li><a href="tel:+15737988254">(573) 798-8254</a></li><li><a href="mailto:alex@show-me-media.com">alex@show-me-media.com</a></li><li><a href="https://www.instagram.com/showmemediallc/" target="_blank" rel="noopener">Instagram @showmemediallc</a></li></ul>
+        <ul><li><a href="tel:+15737988254">(573) 798-8254</a></li><li><a href="mailto:alex@show-me-media.com">alex@show-me-media.com</a></li><li><a href="https://www.instagram.com/showmemediallc/" target="_blank" rel="noopener">Instagram @showmemediallc</a></li><li><a href="https://www.tiktok.com/@showmemediallc" target="_blank" rel="noopener">TikTok @showmemediallc</a></li></ul>
       </div>
     </div>
-    <p class="fine">© 2026 ShowMeMedia · Jefferson City, MO</p>
+    <p class="fine">© 2026 ShowMeMedia · Jefferson City, MO · <a href="privacy.html">Privacy</a></p>
   </div>
 </footer>
 
